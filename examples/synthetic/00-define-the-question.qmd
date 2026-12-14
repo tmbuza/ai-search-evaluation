@@ -1,0 +1,28 @@
+# Define the question
+
+## One question throughout
+
+How often is a fictional target resource recommended, and how reliable are the claims and citations in simulated AI responses?
+
+We will evaluate FICTIVE and OTHER, two invented educational resources. Their reference descriptions are deliberately simple:
+
+- FICTIVE offers practice exercises.
+- OTHER does not offer practice exercises.
+
+Neither resource represents a real website. The two simulated systems are not actual AI platforms.
+
+## Design
+
+Two prompt variants × two simulated systems × three repetitions = 12 responses. The study asks whether the target is named or recommended, whether claims are supported, and whether recommendations are consistent.
+
+| Unit | What is counted |
+|---|---|
+| Response | Target mention or recommendation |
+| Resource recommendation | Relevance |
+| Atomic factual claim | Evidence verdict |
+| Citation–claim link | Citation support |
+| Pair of repeated responses | Recommendation-set similarity |
+
+A resource may be recommended frequently even when its description is inaccurate. Never use these measures interchangeably.
+
+**Output:** a small, independently checkable evaluation of the fictional responses.

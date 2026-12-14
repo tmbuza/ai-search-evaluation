@@ -1,0 +1,59 @@
+project:
+  type: book
+  output-dir: docs
+  render:
+    - index.qmd
+    - 00-setup.qmd
+    - 01-run-the-workflow.qmd
+    - examples/**/*.qmd
+    - 99-inputs-and-checks.qmd
+book:
+  title: "AI Search, Discoverability, and Recommendation Evaluation"
+  author: "Complex Data Insights (CDI)"
+  chapters:
+    - index.qmd
+    - 00-setup.qmd
+    - 01-run-the-workflow.qmd
+    - part: "Synthetic example"
+      chapters:
+        - examples/synthetic/00-define-the-question.qmd
+        - examples/synthetic/01-preview-the-analysis.qmd
+        - examples/synthetic/02-meet-the-data.qmd
+        - examples/synthetic/03-check-the-data.qmd
+        - examples/synthetic/04-run-the-analysis.qmd
+        - examples/synthetic/05-verify-and-explain.qmd
+        - examples/synthetic/06-write-the-report.qmd
+    - part: "Real example: CDI"
+      chapters:
+        - examples/cdi/00-define-the-question.qmd
+        - examples/cdi/01-preview-the-analysis.qmd
+        - examples/cdi/02-meet-the-data.qmd
+        - examples/cdi/03-check-the-data.qmd
+        - examples/cdi/04-run-the-analysis.qmd
+        - examples/cdi/05-verify-and-explain.qmd
+        - examples/cdi/06-write-the-report.qmd
+    - part: "My study"
+      chapters:
+        - examples/my-study/00-define-the-question.qmd
+        - examples/my-study/01-preview-the-analysis.qmd
+        - examples/my-study/02-meet-the-data.qmd
+        - examples/my-study/03-check-the-data.qmd
+        - examples/my-study/04-run-the-analysis.qmd
+        - examples/my-study/05-verify-and-explain.qmd
+        - examples/my-study/06-write-the-report.qmd
+  appendices:
+    - 99-inputs-and-checks.qmd
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    css: assets/css/cdi.css
+    code-tools: false
+    mermaid:
+      theme: forest
+execute:
+  eval: false
+  warning: false
+  message: false

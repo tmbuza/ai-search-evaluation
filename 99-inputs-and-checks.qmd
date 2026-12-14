@@ -1,0 +1,30 @@
+# Inputs and checks
+
+All input tables are tab-separated UTF-8 files. IDs must be unique within their table.
+
+- `prompts.tsv`: prompt ID, category, variant (A/B), text; variants belong to the same conceptual category.
+- `runs.tsv`: one scheduled execution per run; completed, failed or pending; date/time, platform, model, search mode and raw response path.
+- `mentions.tsv`: one distinct resource per completed run; rank is first recommendation position (blank for unranked mentions); recommended is yes/no. Relevance is relevant, not_relevant or unclear.
+- `claims.tsv`: atomic factual claims; verdict supported, contradicted or unclear, with independent evidence and reviewer.
+- `citations.tsv`: one citation–claim relationship per run; verdict supports, does_not_support or unclear; verify that the source exists and supports the associated claim.
+- `study.json`: target resource ID and study label.
+
+Record identifiers such as `CDI` consistently. The full response must be preserved before coding. Only completed runs enter visibility denominators; claim and citation denominators include reviewed instances and retain unclear counts. CDI visibility is stratified by prompt and platform. Pairwise Jaccard similarity compares recommendation sets within the same exact prompt and platform, excluding pairs where both are empty. This is descriptive, not an inference about overall AI reliability.
+
+For real data, manually audit coding completeness and evidence against original responses. A script cannot establish factual truth or determine whether a reviewer missed a claim.
+
+## Coding completion and additional outputs
+
+The run-level `review_status` field is pending until a human confirms all in-scope records have been coded, including a genuinely empty response; set it to reviewed only after that check. The workflow rejects completed but unreviewed responses. A completed response is not necessarily an accurate response.
+
+`resources.tsv` includes the target and all resources observed in the input, with per-stratum completed response denominators. `evidence.tsv` records counts for relevance, claim and citation verdicts by resource and stratum; absent verdict rows represent zero coded instances, not absence of missing data. Calculate rates using all verdict counts for the same measure and stratum.
+
+The citation table uses one row per citation–claim relationship, not one row per unique URL. If a source is reused across claims, evaluate each relationship separately. Record source existence and access conditions in evidence notes.
+
+## Human–AI–Human workflow
+
+1. Human: define question, sampling design, prompts and evidence rubric.
+2. AI: generate responses under the specified conditions.
+3. Human: preserve responses, code and independently verify evidence.
+4. Python: compute reproducible summaries.
+5. Human: check calculations, explain results and disclose limitations.

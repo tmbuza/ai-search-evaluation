@@ -1,0 +1,284 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "AI Search, Discoverability, and Recommendation Evaluation",
+    "section": "",
+    "text": "One workflow for every study\nThis guide shows how to evaluate what AI assistants discover, describe, and recommend, rather than how to manipulate their recommendations.\nStart with simulated responses, collect a real CDI baseline, then adapt the workflow to another domain.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Evaluate AI recommendations</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#one-workflow-for-every-study",
+    "href": "index.html#one-workflow-for-every-study",
+    "title": "AI Search, Discoverability, and Recommendation Evaluation",
+    "section": "",
+    "text": "Define the question.\nPreview the analysis.\nMeet the data.\nCheck the data.\nRun the analysis.\nVerify and explain the results.\nWrite the report with evidence and limitations.\n\n\n\n\n\n\n\n\nNote\n\n\n\nHuman → AI → Human: people define the protocol and verify the evidence; AI responses are the objects of evaluation. AI may assist with coding, but human reviewers retain responsibility.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Evaluate AI recommendations</span>"
+    ]
+  },
+  {
+    "objectID": "00-setup.html",
+    "href": "00-setup.html",
+    "title": "Set up the project",
+    "section": "",
+    "text": "Open the extracted project folder containing _quarto.yml in VS Code. Install Python 3.10+ and Quarto. In the terminal:\npython3 -m venv .venv\nsource .venv/bin/activate\npython -m pip install -r requirements.txt\npython scripts/python/run_workflow.py data/synthetic results/synthetic\npython scripts/python/verify_results.py data/synthetic results/synthetic\nquarto preview\nOn Windows, activate with .venv\\Scripts\\activate. No AI API key is needed. Collect real responses manually in fresh chats.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Set up the project</span>"
+    ]
+  },
+  {
+    "objectID": "01-run-the-workflow.html",
+    "href": "01-run-the-workflow.html",
+    "title": "Run the workflow",
+    "section": "",
+    "text": "Freeze the prompt set, target resources, platform settings, rubrics, and collection schedule before collecting responses. Record changes as a new study wave. Preserve the complete original response separately from the coded data.\nDo not count failed or uncollected runs as non-discovery. Do not treat uncertain or unverified statements as false. Compare only comparable prompts and settings, and retain the denominators.\nThe synthetic example runs without network access. The CDI and my-study inputs are intentionally empty until observations are collected.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Run the workflow</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/00-define-the-question.html",
+    "href": "examples/synthetic/00-define-the-question.html",
+    "title": "Define the question",
+    "section": "",
+    "text": "How often is a fictional target resource recommended, and how reliable are simulated claims and citations?\nDocument the resource, prompt categories, comparison criteria, and assumptions.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/01-preview-the-analysis.html",
+    "href": "examples/synthetic/01-preview-the-analysis.html",
+    "title": "Preview the analysis",
+    "section": "",
+    "text": "These are the expected results from the fictional dataset, not observations from actual AI systems.\n\n\n\nCheck\nExpected result\n\n\n\n\nCompleted responses\n12\n\n\nResponses recommending FICTIVE\n8 of 12 (66.7%)\n\n\nSupported claims\n8 of 19\n\n\nContradicted claims\n11 of 19\n\n\nCitations that do not support the claim\n19 of 19\n\n\n\nThe target appears in 8 responses, while the other fictional resource appears in 11. A frequent recommendation is not necessarily an accurate or relevant one.\nInspect data/synthetic/reference-key.md. The workflow produces summary.json and visibility.tsv; the latter separates exact prompts and platforms and includes recommendation-set similarity.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Preview the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/02-meet-the-data.html",
+    "href": "examples/synthetic/02-meet-the-data.html",
+    "title": "Meet the data",
+    "section": "",
+    "text": "Inspect data/synthetic/: prompts, runs, mentions, claims, citations and study configuration. Original responses live under raw/ relative to that data directory.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Meet the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/03-check-the-data.html",
+    "href": "examples/synthetic/03-check-the-data.html",
+    "title": "Check the data",
+    "section": "",
+    "text": "Confirm unique IDs, run status, valid labels, complete raw text for completed runs, and linked claim/citation records. Check coding against the original response and record missing evidence.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Check the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/04-run-the-analysis.html",
+    "href": "examples/synthetic/04-run-the-analysis.html",
+    "title": "Run the analysis",
+    "section": "",
+    "text": "python scripts/python/run_workflow.py data/synthetic results/synthetic\nRead the summary and stratified tables. Do not interpret an empty denominator as zero prevalence.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Run the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/05-verify-and-explain.html",
+    "href": "examples/synthetic/05-verify-and-explain.html",
+    "title": "Verify and explain",
+    "section": "",
+    "text": "python scripts/python/verify_results.py data/synthetic results/synthetic\nManually recompute a selected rate from the raw records, compare response sets, and check claim and citation evidence. Distinguish observation from interpretation.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/06-write-the-report.html",
+    "href": "examples/synthetic/06-write-the-report.html",
+    "title": "Write the report",
+    "section": "",
+    "text": "Use templates/report.qmd. Document question, versions/settings, actual denominators, results, evidence, limitations, investigator relationship and AI use. Keep drafts in reports/.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/00-define-the-question.html",
+    "href": "examples/cdi/00-define-the-question.html",
+    "title": "Define the question",
+    "section": "",
+    "text": "How accurately, consistently, and appropriately do AI assistants discover, describe, and recommend Complex Data Insights and its educational resources?\nFreeze the protocol in templates/protocol.md before collecting any baseline.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/01-preview-the-analysis.html",
+    "href": "examples/cdi/01-preview-the-analysis.html",
+    "title": "12  Preview the analysis",
+    "section": "",
+    "text": "Expected outputs: run coverage, target visibility by platform and prompt, claim and citation verdict counts, and recommendation consistency. No results are available until data collection and review are complete.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Preview the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/02-meet-the-data.html",
+    "href": "examples/cdi/02-meet-the-data.html",
+    "title": "Meet the data",
+    "section": "",
+    "text": "Inspect data/cdi/: prompts, runs, mentions, claims, citations and study configuration. Original responses live under raw/ relative to that data directory.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Meet the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/03-check-the-data.html",
+    "href": "examples/cdi/03-check-the-data.html",
+    "title": "Check the data",
+    "section": "",
+    "text": "Confirm unique IDs, run status, valid labels, complete raw text for completed runs, and linked claim/citation records. Check coding against the original response and record missing evidence.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Check the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/04-run-the-analysis.html",
+    "href": "examples/cdi/04-run-the-analysis.html",
+    "title": "Run the analysis",
+    "section": "",
+    "text": "python scripts/python/run_workflow.py data/cdi results/cdi\nRead the summary and stratified tables. Do not interpret an empty denominator as zero prevalence.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Run the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/05-verify-and-explain.html",
+    "href": "examples/cdi/05-verify-and-explain.html",
+    "title": "16  Verify and explain",
+    "section": "",
+    "text": "python scripts/python/verify_results.py data/cdi results/cdi\nManually recompute a selected rate from the raw records, compare response sets, and check claim and citation evidence. Distinguish observation from interpretation.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/06-write-the-report.html",
+    "href": "examples/cdi/06-write-the-report.html",
+    "title": "Write the report",
+    "section": "",
+    "text": "Use templates/report.qmd. Document question, versions/settings, actual denominators, results, evidence, limitations, investigator relationship and AI use. Keep drafts in reports/.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/00-define-the-question.html",
+    "href": "examples/my-study/00-define-the-question.html",
+    "title": "Define the question",
+    "section": "",
+    "text": "Write a domain-specific question identifying the target, audience and evaluation criteria.\nDocument the resource, prompt categories, comparison criteria, and assumptions.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/01-preview-the-analysis.html",
+    "href": "examples/my-study/01-preview-the-analysis.html",
+    "title": "19  Preview the analysis",
+    "section": "",
+    "text": "Expected outputs: run coverage, target visibility by platform and prompt, claim and citation verdict counts, and recommendation consistency. No results are available until data collection and review are complete.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Preview the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/02-meet-the-data.html",
+    "href": "examples/my-study/02-meet-the-data.html",
+    "title": "Meet the data",
+    "section": "",
+    "text": "Inspect data/my-study/: prompts, runs, mentions, claims, citations and study configuration. Original responses live under raw/ relative to that data directory.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Meet the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/03-check-the-data.html",
+    "href": "examples/my-study/03-check-the-data.html",
+    "title": "21  Check the data",
+    "section": "",
+    "text": "Confirm unique IDs, run status, valid labels, complete raw text for completed runs, and linked claim/citation records. Check coding against the original response and record missing evidence.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Check the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/04-run-the-analysis.html",
+    "href": "examples/my-study/04-run-the-analysis.html",
+    "title": "22  Run the analysis",
+    "section": "",
+    "text": "python scripts/python/run_workflow.py data/my-study results/my-study\nRead the summary and stratified tables. Do not interpret an empty denominator as zero prevalence.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>Run the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/05-verify-and-explain.html",
+    "href": "examples/my-study/05-verify-and-explain.html",
+    "title": "Verify and explain",
+    "section": "",
+    "text": "python scripts/python/verify_results.py data/my-study results/my-study\nManually recompute a selected rate from the raw records, compare response sets, and check claim and citation evidence. Distinguish observation from interpretation.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/06-write-the-report.html",
+    "href": "examples/my-study/06-write-the-report.html",
+    "title": "24  Write the report",
+    "section": "",
+    "text": "Use templates/report.qmd. Document question, versions/settings, actual denominators, results, evidence, limitations, investigator relationship and AI use. Keep drafts in reports/.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>24</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "99-inputs-and-checks.html",
+    "href": "99-inputs-and-checks.html",
+    "title": "Appendix A — Inputs and checks",
+    "section": "",
+    "text": "All input tables are tab-separated UTF-8 files. IDs must be unique within their table.\n\nprompts.tsv: prompt ID, category, variant (A/B), text; variants belong to the same conceptual category.\nruns.tsv: one scheduled execution per run; completed, failed or pending; date/time, platform, model, search mode and raw response path.\nmentions.tsv: one distinct resource per completed run; rank is first recommendation position (blank for unranked mentions); recommended is yes/no. Relevance is relevant, not_relevant or unclear.\nclaims.tsv: atomic factual claims; verdict supported, contradicted or unclear, with independent evidence and reviewer.\ncitations.tsv: one cited source per run; verdict supports, does_not_support or unclear; verify that the source exists and supports the associated claim.\nstudy.json: target resource ID and study label.\n\nRecord identifiers such as CDI consistently. The full response must be preserved before coding. Only completed runs enter visibility denominators; claim and citation denominators include reviewed instances and retain unclear counts. CDI visibility is stratified by prompt and platform. Pairwise Jaccard similarity compares recommendation sets within the same exact prompt and platform, excluding pairs where both are empty. This is descriptive, not an inference about overall AI reliability.\nFor real data, manually audit coding completeness and evidence against original responses. A script cannot establish factual truth or determine whether a reviewer missed a claim.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Inputs and checks</span>"
+    ]
+  }
+]

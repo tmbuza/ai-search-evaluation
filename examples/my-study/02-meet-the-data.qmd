@@ -1,0 +1,9 @@
+# Meet the data
+
+## Prepare your inputs
+
+Copy the empty tables from `data/my-study/` and keep the originals as a template. Set your study label and target resource ID in study.json. For a broad domain study select a clearly defined target for the visibility calculation; resources.tsv also covers other observed providers.
+
+Populate prompts.tsv, then runs.tsv with one planned execution per row and pending status. Use distinct IDs and stable resource identifiers. Preserve original responses under raw/ and collect dated supporting evidence.
+
+Copy the protocol, resource registry and review log templates. Follow the coding workflow in the CDI worked example. Do not include private account information or personal identifiers in public datasets.

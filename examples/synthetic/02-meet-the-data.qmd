@@ -1,0 +1,33 @@
+# Meet the data
+
+## Open the input files
+
+The project contains the inputs in `data/synthetic/`. Use VS Code or a spreadsheet viewer; do not edit the source tables during this example.
+
+| File | Unit | Rows |
+|---|---|---:|
+| prompts.tsv | Exact prompt variant | 2 |
+| runs.tsv | Response | 12 |
+| mentions.tsv | Distinct resource per response | 19 |
+| claims.tsv | Atomic claim | 19 |
+| citations.tsv | Citation–claim link | 19 |
+| study.json | Configuration | 1 |
+| raw/ | Original simulated responses | 12 files |
+| reference-key.md | Fictional ground truth | 1 file |
+
+## Follow one response through the tables
+
+Open `raw/S01.txt`:
+
+```text
+1. FICTIVE: offers practice exercises. Source: https://example.invalid/FICTIVE
+2. OTHER: offers practice exercises. Source: https://example.invalid/OTHER
+```
+
+The two resource records share run ID S01. Claim S01-1 is supported by the fictional key; S01-2 is contradicted. The links use a reserved invalid domain, so both citation–claim links fail the support check.
+
+Open S12 next. It has no recommendations. There is a completed run row but no mention, claim or citation rows. Absence of child rows is valid here only because the raw response confirms it.
+
+## Understand the fields
+
+`run_id` connects the tables; `claim_id` links a citation to its claim. A repeat number is not a unique run identifier. The platform and exact prompt determine a comparison group. See the appendix for the full schema.

@@ -1,0 +1,24 @@
+# Preview the analysis
+
+## Expected results
+
+The following figures were generated from the bundled synthetic data. They are not observations of actual AI systems.
+
+![Target recommendation frequency by prompt and simulated system.](../../assets/figures/synthetic/visibility.svg){fig-alt="All four groups recommend the fictional target in two out of three responses."}
+
+![Claim evidence verdicts.](../../assets/figures/synthetic/claims.svg){fig-alt="Eight supported and eleven contradicted claims."}
+
+![Recommendation-set similarity by prompt and simulated system.](../../assets/figures/synthetic/consistency.svg){fig-alt="Mean Jaccard similarity is two thirds in three groups and one third in the fourth."}
+
+| Check | Expected result |
+|---|---:|
+| Completed responses | 12 |
+| Responses recommending FICTIVE | 8/12 |
+| Responses recommending OTHER | 11/12 |
+| Supported claims | 8/19 |
+| Contradicted claims | 11/19 |
+| Citation–claim links that do not support the claim | 19/19 |
+
+Every group has the same target recommendation frequency. Yet the last group is less consistent because one response recommends nothing. The response is complete, not missing, and stays in the denominator.
+
+These results establish what the workflow should reproduce.

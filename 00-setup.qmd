@@ -1,0 +1,15 @@
+# Set up the project
+
+Open the extracted project folder containing `_quarto.yml` in VS Code. Install Python 3.10+ and Quarto. In the terminal:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python scripts/python/run_workflow.py data/synthetic results/synthetic
+python scripts/python/verify_results.py data/synthetic results/synthetic
+quarto preview
+```
+
+On Windows, activate with `.venv\Scripts\activate`. No AI API key is needed. Collect real responses manually in fresh chats.

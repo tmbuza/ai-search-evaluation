@@ -1,0 +1,20 @@
+# Verify and explain
+
+## Verify independently
+
+```bash
+python scripts/python/verify_results.py data/cdi results/cdi
+```
+
+Select one completed stratum and independently count how many responses mention and recommend CDI. Compare with visibility.tsv. For a set of three repeats, list the resources in each response and calculate the three pairwise Jaccard values.
+
+Independently inspect a prespecified sample of original claims and citations against dated sources. Record corrections in the review log, rerun the analysis, and retain a versioned record of changes.
+
+## Explain rather than rank
+
+- Low indirect visibility can reflect retrieval, wording, geographic context or coverage limitations.
+- Incorrect descriptions are evidence problems even if a resource is frequently named.
+- Citation existence does not prove that the cited content supports the claim.
+- Similar prompts may yield different answers; this does not establish intentional preference.
+
+Document observations first, then plausible explanations and limitations. Do not claim that improving the site caused a later change without accounting for model versions, settings and time. Repeat the evaluation in a separately labeled wave.

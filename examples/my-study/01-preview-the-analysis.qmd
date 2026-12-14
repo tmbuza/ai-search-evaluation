@@ -1,0 +1,9 @@
+# Preview the analysis
+
+## Preview the intended output
+
+Review the synthetic example to understand the expected tables and plots. Create a design table with prompt categories, exact variants, platforms, repeats and expected run count.
+
+Choose your primary measure before collection, such as the proportion of completed responses recommending a target. Treat claim accuracy, relevance, citation support and repeat similarity as distinct measures.
+
+Specify how failed requests, empty recommendations, inaccessible references and uncertain judgments will be handled. Do not assign missing measurements a value of zero.

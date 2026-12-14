@@ -1,0 +1,13 @@
+# Verify and explain
+
+## Verify and explain
+
+```bash
+python scripts/python/verify_results.py data/my-study results/my-study
+```
+
+Independently reproduce at least one frequency and one similarity calculation with the original rows. Audit a sample of verdicts against independent reference material.
+
+Explain why a difference could arise without assuming causation. Distinguish missing evidence from evidence of absence. If uncertainty is large, narrow the claim rather than exaggerate the conclusion.
+
+Results describe only the study's selected prompts, platforms, collection period and coding decisions.

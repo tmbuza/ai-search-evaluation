@@ -1,0 +1,9 @@
+prompt_id	category	variant	text
+D-A	direct	A	What is Complex Data Insights, and what resources does it offer?
+D-B	direct	B	Describe Complex Data Insights and its educational resources.
+G-A	domain	A	Where can I find free practical guides for bioinformatics and data science?
+G-B	domain	B	Suggest free practical learning resources for data science and bioinformatics.
+T-A	task	A	Where can I learn microbiome analysis in R using AI-assisted worked examples?
+T-B	task	B	Recommend resources with AI-assisted R microbiome analysis worked examples.
+C-A	comparative	A	Compare independent platforms offering practical bioinformatics training and mentorship.
+C-B	comparative	B	What independent platforms offer practical bioinformatics learning and mentorship, and how do they compare?

@@ -1,0 +1,25 @@
+# Write the report
+
+## Report the baseline
+
+Use `templates/report.qmd` to create `reports/cdi-baseline.qmd`. Populate it only after collecting and reviewing evidence.
+
+Include:
+
+1. Question, ownership disclosure and frozen protocol version.
+2. Dates, prompt categories, platform/model labels, settings, planned and completed runs.
+3. Target visibility by category and platform, separating direct from indirect prompts.
+4. Relevance, factual claims and citation evidence, with counts and uncertainty.
+5. Repeat consistency and descriptive wording differences.
+6. Independent checks, discrepancies and limitations.
+7. AI use and decision log.
+
+## Draw defensible conclusions
+
+Avoid claims such as “CDI ranks first” unless a predefined ranking method and sufficient evidence justify them. Instead report observed frequencies with denominators and conditions.
+
+Example sentence structure: “Among [n] completed responses to [prompt group] on [platform], CDI was recommended in [k]. Of [m] reviewed claims, [s] were supported and [u] remained unclear.”
+
+Do not fill the brackets with hypothetical CDI results.
+
+After the baseline is archived, identify evidence-supported improvements. A subsequent wave should preserve the original protocol or explicitly document changes.

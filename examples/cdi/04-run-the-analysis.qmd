@@ -1,0 +1,22 @@
+# Run the analysis
+
+## Run the CDI evaluation
+
+After collecting and reviewing the responses:
+
+```bash
+python scripts/python/run_workflow.py data/cdi results/cdi
+python scripts/python/plot_results.py results/cdi assets/figures/cdi
+```
+
+The analysis operates on coded records, not the live websites. This separates data collection, human judgment and reproducible calculations.
+
+Open visibility.tsv and compare exact prompts within each platform. Direct naming is reported separately from indirect discovery. Use resources.tsv to compare the observed resources without assuming the full population of possible providers is represented.
+
+Read evidence.tsv to distinguish target-specific evidence from other resources and group results. Use the summary to display claim and citation counts, relevance and response coverage. Keep missing or unclear evidence visible.
+
+Compare paired wording variants only when scope and platform settings are comparable. Do not treat repeated answers from the same model as independent samples of all AI searches.
+
+::: {.callout-note}
+If all runs are pending, the scripts produce no observed findings. The plots explicitly mark missing denominators as unavailable. Do not publish an empty chart as measured CDI performance.
+:::

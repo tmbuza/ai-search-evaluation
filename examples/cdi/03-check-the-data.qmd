@@ -1,0 +1,21 @@
+# Check the data
+
+## Check the real data
+
+Before running the analysis, inspect all input files against the frozen protocol.
+
+- Confirm all 72 scheduled rows remain present and unique.
+- Check that model labels, search settings and timestamps are truthful; record unknowns explicitly in notes.
+- Confirm raw response files and cited URLs are preserved.
+- Check resource aliases and duplicate mentions consistently across platforms.
+- Verify each evidence verdict against saved reference evidence. Record inaccessible sources as unclear when existence or support cannot be determined.
+- Check the human coding review status and second-review sample. Resolve disagreements transparently.
+- Document all failed and pending runs, rather than deleting them.
+
+```bash
+python scripts/python/run_workflow.py data/cdi results/cdi
+```
+
+With the untouched scaffold this reports 72 pending and no completed responses; rates are blank. Once collection and coding are complete, run the same command.
+
+A protocol deviation is not necessarily grounds to discard a response. Retain it, explain its impact and distinguish comparable strata before pooling.

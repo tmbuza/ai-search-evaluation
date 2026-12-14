@@ -1,0 +1,25 @@
+---
+title: "Evaluate AI recommendations"
+toc: false
+format:
+  html:
+    body-classes: front-page
+---
+
+This guide shows how to evaluate what AI assistants discover, describe, and recommend, rather than how to manipulate their recommendations.
+
+## One workflow for every study
+
+1. **Define** the question.
+2. **Preview** the analysis.
+3. **Meet** the data.
+4. **Check** the data.
+5. **Run** the analysis.
+6. **Verify and explain** the results.
+7. **Write** the report with evidence and limitations.
+
+Start with simulated responses, collect a real CDI baseline, then adapt the workflow to another domain.
+
+::: {.callout-note}
+Human → AI → Human: people define the protocol and verify the evidence; AI responses are the objects of evaluation. AI may assist with coding, but human reviewers retain responsibility.
+:::

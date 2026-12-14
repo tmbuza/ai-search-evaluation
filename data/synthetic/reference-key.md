@@ -1,0 +1,1 @@
+Fictional ground truth: FICTIVE offers practice exercises; OTHER does not. All example.invalid URLs are intentionally invalid. Relevance of OTHER is unclear. No real website or AI platform is represented.

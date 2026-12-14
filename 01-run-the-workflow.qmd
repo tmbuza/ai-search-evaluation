@@ -1,0 +1,7 @@
+# Run the workflow
+
+Freeze the prompt set, target resources, platform settings, rubrics, and collection schedule before collecting responses. Record changes as a new study wave. Preserve the complete original response separately from the coded data.
+
+Do not count failed or uncollected runs as non-discovery. Do not treat uncertain or unverified statements as false. Compare only comparable prompts and settings, and retain the denominators.
+
+The synthetic example runs without network access. The CDI and my-study inputs are intentionally empty until observations are collected.

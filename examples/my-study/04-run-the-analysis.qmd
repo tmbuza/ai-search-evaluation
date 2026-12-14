@@ -1,0 +1,12 @@
+# Run the analysis
+
+## Run your evaluation
+
+```bash
+python scripts/python/run_workflow.py data/my-study results/my-study
+python scripts/python/plot_results.py results/my-study assets/figures/my-study
+```
+
+Review summary.json, visibility.tsv, resources.tsv and evidence.tsv. Interpret the figures against the exact wording and settings used. Do not combine named and unprompted discovery rates as if they measured the same thing.
+
+For any additional measure, define its denominator and independently verify its calculation. Keep a copy of the original pipeline and document any modifications.

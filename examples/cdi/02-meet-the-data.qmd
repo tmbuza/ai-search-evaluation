@@ -1,0 +1,21 @@
+# Meet the data
+
+## Collect and preserve responses
+
+Open `data/cdi/prompts.tsv` and `data/cdi/runs.tsv`. The latter contains 72 pending run IDs. Do not rewrite prompts after collection begins.
+
+1. Confirm the actual settings and record them in the protocol. Use a fresh conversation for each run; disable personalization where available and record exceptions.
+2. Use the exact prompt corresponding to the run's prompt ID. Preserve the entire first response, source URLs and citation associations. Do not regenerate until a preferred answer appears.
+3. Save the response as `data/cdi/raw/<run_id>.txt` (create the directory first). Record the relative path, timestamp with time zone, model label, search mode and contextual notes in the run row.
+4. Mark the run completed, pending or failed. Record failures honestly; review status is separate.
+5. Code each response into the linked tables using the rubric. Mark reviewed only when coding is complete, including legitimate zero-recommendation responses.
+
+## Establish a reference collection
+
+Start from [CDI](https://complexdatainsights.com/), its linked guides and source repositories. Capture dated evidence for each checked claim, including comparator sources. Record URL, retrieval date, relevant passage and why it supports, contradicts or leaves the claim unclear. Do not treat another AI answer as independent evidence.
+
+Use `templates/resources.tsv` for stable resource IDs, names, URLs, inclusion decisions and aliases. Use `templates/review-log.tsv` for disputes and decisions. Use a common grain (platform or provider); do not count individual CDI guide URLs as separate providers.
+
+## Code resource and claim records
+
+One resource per run in mentions.tsv; one atomic statement per row in claims.tsv; one citation–claim relationship per row in citations.tsv. Record a blank rank for unordered mentions. Multiple citations for a claim remain separate records. Review all in-scope claims, not only CDI claims.

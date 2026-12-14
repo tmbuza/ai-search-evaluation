@@ -1,0 +1,24 @@
+# Define the question
+
+## One question throughout
+
+How accurately, consistently, and appropriately do AI assistants discover, describe, and recommend Complex Data Insights (CDI) and its educational resources?
+
+CDI is the target, not the only resource worth recommending. The purpose is evaluation, not promotion.
+
+## Study design
+
+| Category | Purpose |
+|---|---|
+| Direct | Describe CDI when named explicitly |
+| Domain | Discover resources for bioinformatics and data science |
+| Task | Discover AI-assisted R microbiome worked examples |
+| Comparative | Compare independent educational resources and mentorship |
+
+Use ChatGPT, Gemini and Perplexity, two fixed variants per category, and three repetitions per variant. This produces 72 scheduled runs. Direct prompts are not an unprompted discoverability test.
+
+Before collection, review and freeze `templates/protocol.md`. Establish comparator inclusion criteria, dated reference evidence, coding rules and a second-review plan. Do not change CDI's site during the baseline window.
+
+::: {.callout-important}
+CDI owns the site being evaluated. Record this relationship and retain unfavorable findings. Non-discovery does not establish low educational quality.
+:::

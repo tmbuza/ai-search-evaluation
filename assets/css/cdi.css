@@ -1,0 +1,5 @@
+/* Starter CDI-inspired stylesheet; replace with shared CDI CSS when available. */
+:root { --cdi-accent: #176b75; }
+h1, h2 { color: #174454; }
+a { color: var(--cdi-accent); }
+.callout-note { border-left-color: var(--cdi-accent); }

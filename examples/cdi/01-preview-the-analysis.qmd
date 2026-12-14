@@ -1,0 +1,19 @@
+# Preview the analysis
+
+## Preview the evaluation, not the findings
+
+No real responses have been collected for this guide. The following is the planned design:
+
+| Category | Prompts | Platforms | Repeats per prompt/platform | Runs |
+|---|---:|---:|---:|---:|
+| Direct | 2 | 3 | 3 | 18 |
+| Domain | 2 | 3 | 3 | 18 |
+| Task | 2 | 3 | 3 | 18 |
+| Comparative | 2 | 3 | 3 | 18 |
+| Total | 8 | | | 72 |
+
+54 runs ask about resources without naming CDI; 18 explicitly name it. Compare these categories separately.
+
+Expected outputs: visibility rates, recommendation frequencies for observed comparators, coded claim/citation evidence, and within-platform repeat consistency. Variant A/B contrasts will be descriptive. The synthetic example shows the format of these outputs, not what CDI should obtain.
+
+Interpret all real findings relative to the observed time, prompts, platform configurations and reference evidence.

@@ -1,0 +1,34 @@
+# Run the analysis
+
+## Run the analysis
+
+```bash
+python scripts/python/run_workflow.py data/synthetic results/synthetic
+python scripts/python/plot_results.py results/synthetic assets/figures/synthetic
+```
+
+Python reads the tables, validates them, counts target mentions and recommendations, summarizes evidence verdicts and compares sets of recommendations across repeated runs. No API key is required.
+
+## Meet the outputs
+
+| Output | Use |
+|---|---|
+| summary.json | Overall run coverage and verdict counts |
+| visibility.tsv | Counts and rates by exact prompt and platform |
+| resources.tsv | Recommendation frequency for each observed resource |
+| evidence.tsv | Claim, citation and relevance counts by prompt/system/resource |
+| visibility.svg | Target recommendation frequency |
+| claims.svg | Claim verdict counts |
+| consistency.svg | Mean pairwise Jaccard similarity |
+
+## Understand the calculations
+
+Recommendation frequency = completed responses recommending the resource ÷ completed responses in the same stratum.
+
+The target is recommended in eight responses out of twelve: 8 ÷ 12 = 0.667.
+
+Claim support = supported claims ÷ all reviewed claims (including unclear). Here 8 ÷ 19 = 0.421. Report unclear separately; do not turn uncertainty into error.
+
+For recommendation sets A and B, Jaccard similarity is the size of their intersection divided by the size of their union. If both are empty, the pair is excluded and the number of excluded pairs is inferable from the pair denominator.
+
+A blank rate means no denominator, not zero.

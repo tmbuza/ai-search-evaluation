@@ -1,0 +1,11 @@
+# Write the report
+
+## Write the report
+
+Copy the report template into reports/ and complete it with your actual outputs. Include enough detail for another researcher to follow the same protocol and recalculate the metrics from the saved coded records.
+
+Document the question, design, collection settings, evidence rubric, results, verification, limitations, investigator relationship and AI use. Include the raw-response availability and privacy restrictions.
+
+Reflect on what the results do and do not establish. If comparing a later study wave, retain the baseline and make changes explicit.
+
+**CDI mentorship:** bring your question, data structure, preliminary outputs and one independently verified result to a mentorship discussion.

@@ -1,0 +1,18 @@
+---
+title: "AI search evaluation report"
+format: html
+---
+
+# Question
+
+# Design and collection
+
+# Evidence and results
+
+# Independent verification
+
+# Interpretation and limitations
+
+# Investigator relationship and AI use
+
+# Next steps

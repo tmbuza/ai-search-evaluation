@@ -1,0 +1,11 @@
+# Define the question
+
+## Define a transferable question
+
+Choose a resource or topic and an audience. For example: How consistently do AI assistants recommend free introductory SQL learning resources suitable for a beginner?
+
+Specify whether one provider is the target or the objective is broader evaluation of recommendations. Define eligibility criteria before seeing responses: cost, audience, language, topic or other constraints.
+
+Choose two or more prompt variants, platforms and a feasible number of repeat runs. Decide what constitutes a mention, recommendation, relevant resource, supported claim and valid citation. Document declared conflicts of interest.
+
+Use the same core question throughout the study. Avoid questions that cannot be checked against dated evidence.

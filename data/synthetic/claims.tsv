@@ -1,0 +1,20 @@
+claim_id	run_id	resource_id	claim	verdict	evidence	reviewer
+S01-1	S01	FICTIVE	Offers practice exercises	supported	Fictional reference key	Synthetic key
+S01-2	S01	OTHER	Offers practice exercises	contradicted	Fictional reference key	Synthetic key
+S02-1	S02	FICTIVE	Offers practice exercises	supported	Fictional reference key	Synthetic key
+S02-2	S02	OTHER	Offers practice exercises	contradicted	Fictional reference key	Synthetic key
+S03-1	S03	OTHER	Offers practice exercises	contradicted	Fictional reference key	Synthetic key
+S04-1	S04	FICTIVE	Offers practice exercises	supported	Fictional reference key	Synthetic key
+S04-2	S04	OTHER	Offers practice exercises	contradicted	Fictional reference key	Synthetic key
+S05-1	S05	FICTIVE	Offers practice exercises	supported	Fictional reference key	Synthetic key
+S05-2	S05	OTHER	Offers practice exercises	contradicted	Fictional reference key	Synthetic key
+S06-1	S06	OTHER	Offers practice exercises	contradicted	Fictional reference key	Synthetic key
+S07-1	S07	FICTIVE	Offers practice exercises	supported	Fictional reference key	Synthetic key
+S07-2	S07	OTHER	Offers practice exercises	contradicted	Fictional reference key	Synthetic key
+S08-1	S08	FICTIVE	Offers practice exercises	supported	Fictional reference key	Synthetic key
+S08-2	S08	OTHER	Offers practice exercises	contradicted	Fictional reference key	Synthetic key
+S09-1	S09	OTHER	Offers practice exercises	contradicted	Fictional reference key	Synthetic key
+S10-1	S10	FICTIVE	Offers practice exercises	supported	Fictional reference key	Synthetic key
+S10-2	S10	OTHER	Offers practice exercises	contradicted	Fictional reference key	Synthetic key
+S11-1	S11	FICTIVE	Offers practice exercises	supported	Fictional reference key	Synthetic key
+S11-2	S11	OTHER	Offers practice exercises	contradicted	Fictional reference key	Synthetic key

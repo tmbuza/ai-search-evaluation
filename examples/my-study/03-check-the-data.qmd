@@ -1,0 +1,13 @@
+# Check the data
+
+## Validate before analysis
+
+Inspect the tables using the appendix and review the raw responses. Confirm each run links to a valid prompt, completed runs have metadata and review status, and failed/pending runs have no coded records.
+
+Check resource identities, atomic claims, evidence links and ambiguous judgments. Record exclusions and deviations. Use a second reviewer when feasible.
+
+```bash
+python scripts/python/run_workflow.py data/my-study results/my-study
+```
+
+If the script reports an error, repair the source record, document the correction and rerun. Never change a verdict just to obtain a preferred result.

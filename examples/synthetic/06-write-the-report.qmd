@@ -1,0 +1,26 @@
+# Write the report
+
+## Write a short report
+
+Create `reports/synthetic-report.qmd` using the structure in `templates/report.qmd`. Keep reports out of the published guide unless explicitly cleared.
+
+### Example findings
+
+Across 12 completed synthetic responses, FICTIVE was recommended in eight (66.7%) and OTHER in eleven (91.7%). Eight of 19 coded factual claims were supported by the fictional reference key; eleven were contradicted. None of the 19 deliberately invalid citation links supported the associated claim. Mean recommendation-set similarity was 0.667 in three prompt/system groups and 0.333 in the fourth.
+
+### Limitations
+
+The responses, systems and resources were simulated. Relevance for OTHER was deliberately coded as unclear. Results establish the behavior of the analysis and cannot estimate actual model reliability.
+
+### AI use
+
+If AI helped draft the report, state what it did and how numerical results, interpretations and references were independently verified. Do not ask an AI assistant to invent missing evidence.
+
+### Final checks
+
+- Include the question, inputs, methods and denominators.
+- Cite the reference key and output files.
+- Separate observations, interpretations and limitations.
+- Record the Python version and any protocol changes.
+
+Render the report with `quarto render reports/synthetic-report.qmd`.

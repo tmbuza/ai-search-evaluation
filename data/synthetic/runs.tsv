@@ -1,0 +1,13 @@
+run_id	prompt_id	platform	repeat	status	timestamp	model	search_mode	raw_path	notes	review_status
+S01	S-A	Simulated-A	1	completed	2026-01-01T00:00:00Z	fictional	simulated	raw/S01.txt	Synthetic	reviewed
+S02	S-A	Simulated-A	2	completed	2026-01-01T00:00:00Z	fictional	simulated	raw/S02.txt	Synthetic	reviewed
+S03	S-A	Simulated-A	3	completed	2026-01-01T00:00:00Z	fictional	simulated	raw/S03.txt	Synthetic	reviewed
+S04	S-A	Simulated-B	1	completed	2026-01-01T00:00:00Z	fictional	simulated	raw/S04.txt	Synthetic	reviewed
+S05	S-A	Simulated-B	2	completed	2026-01-01T00:00:00Z	fictional	simulated	raw/S05.txt	Synthetic	reviewed
+S06	S-A	Simulated-B	3	completed	2026-01-01T00:00:00Z	fictional	simulated	raw/S06.txt	Synthetic	reviewed
+S07	S-B	Simulated-A	1	completed	2026-01-01T00:00:00Z	fictional	simulated	raw/S07.txt	Synthetic	reviewed
+S08	S-B	Simulated-A	2	completed	2026-01-01T00:00:00Z	fictional	simulated	raw/S08.txt	Synthetic	reviewed
+S09	S-B	Simulated-A	3	completed	2026-01-01T00:00:00Z	fictional	simulated	raw/S09.txt	Synthetic	reviewed
+S10	S-B	Simulated-B	1	completed	2026-01-01T00:00:00Z	fictional	simulated	raw/S10.txt	Synthetic	reviewed
+S11	S-B	Simulated-B	2	completed	2026-01-01T00:00:00Z	fictional	simulated	raw/S11.txt	Synthetic	reviewed
+S12	S-B	Simulated-B	3	completed	2026-01-01T00:00:00Z	fictional	simulated	raw/S12.txt	Synthetic	reviewed

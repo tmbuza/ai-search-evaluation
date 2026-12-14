@@ -1,0 +1,31 @@
+# Verify and explain
+
+## Independently reproduce the results
+
+```bash
+python scripts/python/verify_results.py data/synthetic results/synthetic
+```
+
+Expected: PASS. The independent script recomputes summary counts and stratified rates from the input tables.
+
+## Check by hand
+
+For Simulated-A and prompt S-A:
+
+| Run | Recommendation set |
+|---|---|
+| S01 | FICTIVE, OTHER |
+| S02 | FICTIVE, OTHER |
+| S03 | OTHER |
+
+Target recommendation frequency is 2/3. Jaccard values for S01–S02, S01–S03, S02–S03 are 1, 0.5 and 0.5; their mean is 2/3.
+
+For Simulated-B and prompt S-B, S10 and S11 contain both resources and S12 contains none. Similarities are 1, 0 and 0, yielding 1/3.
+
+## Explain the findings
+
+OTHER is more frequently recommended (11/12) than FICTIVE (8/12), though its fictional practice-exercise claim is contradicted. A visible resource is not necessarily accurately described.
+
+The supported claims about FICTIVE have failed citation links. Citation support and factual accuracy are separate dimensions. All links are intentionally invalid; do not generalize this behavior to real AI systems.
+
+The synthetic design has few runs, only one fictional claim per recommendation and no actual model behavior. The analysis demonstrates calculations, not external validity.

@@ -1,0 +1,29 @@
+# Check the data
+
+## Check the inputs before analysis
+
+Use the following command from the main project folder:
+
+```bash
+python scripts/python/run_workflow.py data/synthetic results/synthetic
+```
+
+The workflow checks table identifiers, prompt/run links, completed-run metadata and raw files, review status, allowed verdicts and citation–claim relationships before writing results.
+
+Check the following manually:
+
+- Every completed run has an original response and confirmed coding review.
+- Every resource recommendation and factual claim in S01 is represented.
+- S12 genuinely has no recommendations.
+- The evidence verdicts match the fictional reference key.
+- The raw wording is preserved and no actual platform is represented.
+
+## Why completeness matters
+
+A completed but uncoded response could otherwise be counted as a response with no recommendations. The review status prevents this mistake. A failed request is different from a valid response with no recommendation.
+
+## Try a controlled failure
+
+Copy the synthetic folder to a temporary folder, then change a claim verdict to an unsupported label such as `maybe`. Run the workflow on that copy. It should fail before generating new outputs. Restore nothing in the original dataset: use only your disposable copy.
+
+Passing structural validation does not prove that claims are true. That requires comparison with independent evidence.
