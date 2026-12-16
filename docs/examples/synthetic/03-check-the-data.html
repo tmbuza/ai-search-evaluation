@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -282,8 +317,16 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#check-the-records-by-hand" id="toc-check-the-records-by-hand" class="nav-link active" data-scroll-target="#check-the-records-by-hand">1. Check the records by hand</a></li>
+  <li><a href="#run-the-automated-checks" id="toc-run-the-automated-checks" class="nav-link" data-scroll-target="#run-the-automated-checks">2. Run the automated checks</a></li>
+  <li><a href="#try-a-controlled-failure" id="toc-try-a-controlled-failure" class="nav-link" data-scroll-target="#try-a-controlled-failure">3. Try a controlled failure</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -307,9 +350,66 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Confirm unique IDs, run status, valid labels, complete raw text for completed runs, and linked claim/citation records. Check coding against the original response and record missing evidence.</p>
+<p>Before interpreting the results, check that each completed run can be traced to its original response and that the coded records reflect the response and the fictional reference key.</p>
+<section id="check-the-records-by-hand" class="level2">
+<h2 class="anchored" data-anchor-id="check-the-records-by-hand">1. Check the records by hand</h2>
+<p>Use the links between the tables from <a href="../../examples/synthetic/02-meet-the-data.html">Meet the data</a>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Run coverage</td>
+<td>In <code>runs.tsv</code>, confirm all 12 runs are <code>completed</code> and <code>reviewed</code>, and each <code>raw_path</code> points to a saved response.</td>
+</tr>
+<tr class="even">
+<td>Coding completeness</td>
+<td>In <code>raw/S01.txt</code>, locate the two recommendations, the claim about each resource, and the two cited URLs. Find the corresponding records in the coded tables.</td>
+</tr>
+<tr class="odd">
+<td>Evidence judgments</td>
+<td>Compare claims <code>S01-1</code> and <code>S01-2</code> with <code>reference-key.md</code>. The FICTIVE claim is supported and the OTHER claim is contradicted. Both citation links use intentionally invalid URLs.</td>
+</tr>
+<tr class="even">
+<td>A completed run with no recommendations</td>
+<td>Read <code>raw/S12.txt</code> and confirm that the response says “No recommendations.” Check that <code>S12</code> is completed and reviewed, with no mention, claim, or citation rows.</td>
+</tr>
+</tbody>
+</table>
+<p>For a real study, check the saved text before interpreting an absence of coded records. A completed and reviewed response that recommends nothing contributes to the response denominator. Failed and pending runs are excluded.</p>
+</section>
+<section id="run-the-automated-checks" class="level2">
+<h2 class="anchored" data-anchor-id="run-the-automated-checks">2. Run the automated checks</h2>
+<p>From the project root, with the virtual environment activated:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/run_workflow.py data/synthetic results/synthetic-check</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The workflow validates IDs, links between tables, run and review statuses, required metadata and raw files, allowed coding labels, and citation links before calculating results. Completed runs must be marked <code>reviewed</code>.</p>
+<p>With the supplied data, the command completes and prints a JSON summary showing 12 completed runs. It writes the results to <code>results/synthetic-check/</code>, a separate folder for this check.</p>
+<p>The review flag records a human check. The validator checks the flag and the structure of the tables. Reviewers still need to check the original text and the evidence.</p>
+</section>
+<section id="try-a-controlled-failure" class="level2">
+<h2 class="anchored" data-anchor-id="try-a-controlled-failure">3. Try a controlled failure</h2>
+<p>Create a disposable copy of the inputs from the project root:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-c</span> <span class="st">"from shutil import copytree; copytree('data/synthetic', 'results/synthetic-invalid-input')"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>If that destination already exists, choose a fresh folder name and use it in the following steps.</p>
+<ol type="1">
+<li>Open <code>results/synthetic-invalid-input/claims.tsv</code> in VS Code.</li>
+<li>In the row for claim <code>S01-1</code>, change the <code>verdict</code> from <code>supported</code> to <code>maybe</code>. Save the copied file.</li>
+<li>Run the workflow with the copied inputs and a fresh output directory.</li>
+</ol>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/run_workflow.py results/synthetic-invalid-input results/synthetic-invalid-output</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The command should stop with a <code>ValueError</code> containing <code>Invalid claim:</code> and the affected record. Validation stops before the workflow writes any result files for that run. In a real study, use the reported ID to inspect the raw response and reference evidence before correcting a code.</p>
+<p>Continue to <a href="../../examples/synthetic/04-run-the-analysis.html">Run the analysis</a> when the original inputs pass the checks. See <a href="../../99-inputs-and-checks.html">Inputs and checks</a> for the full validation reference.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

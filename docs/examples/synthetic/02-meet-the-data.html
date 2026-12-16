@@ -282,8 +282,17 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#open-the-inputs" id="toc-open-the-inputs" class="nav-link active" data-scroll-target="#open-the-inputs">1. Open the inputs</a></li>
+  <li><a href="#trace-response-s01" id="toc-trace-response-s01" class="nav-link" data-scroll-target="#trace-response-s01">2. Trace response S01</a></li>
+  <li><a href="#compare-a-response-with-no-recommendations" id="toc-compare-a-response-with-no-recommendations" class="nav-link" data-scroll-target="#compare-a-response-with-no-recommendations">3. Compare a response with no recommendations</a></li>
+  <li><a href="#keep-the-identifiers-straight" id="toc-keep-the-identifiers-straight" class="nav-link" data-scroll-target="#keep-the-identifiers-straight">4. Keep the identifiers straight</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -307,9 +316,133 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Inspect <code>data/synthetic/</code>: prompts, runs, mentions, claims, citations and study configuration. Original responses live under raw/ relative to that data directory.</p>
+<p>Open <code>data/synthetic/</code> in VS Code. Start with one original response, then follow its identifiers through the input tables. The tables already contain the coded observations for this worked example. Read them alongside the original responses and the fictional reference key.</p>
+<section id="open-the-inputs" class="level2">
+<h2 class="anchored" data-anchor-id="open-the-inputs">1. Open the inputs</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>What one record represents</th>
+<th style="text-align: right;">Size</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>prompts.tsv</code></td>
+<td>An exact prompt variant</td>
+<td style="text-align: right;">2 rows</td>
+</tr>
+<tr class="even">
+<td><code>runs.tsv</code></td>
+<td>A scheduled prompt execution</td>
+<td style="text-align: right;">12 rows</td>
+</tr>
+<tr class="odd">
+<td><code>mentions.tsv</code></td>
+<td>A distinct resource in a response</td>
+<td style="text-align: right;">19 rows</td>
+</tr>
+<tr class="even">
+<td><code>claims.tsv</code></td>
+<td>A factual statement about a resource</td>
+<td style="text-align: right;">19 rows</td>
+</tr>
+<tr class="odd">
+<td><code>citations.tsv</code></td>
+<td>A link between a cited source and a claim</td>
+<td style="text-align: right;">19 rows</td>
+</tr>
+<tr class="even">
+<td><code>raw/</code></td>
+<td>The original text of each simulated response</td>
+<td style="text-align: right;">12 files</td>
+</tr>
+<tr class="odd">
+<td><code>reference-key.md</code></td>
+<td>The fictional evidence used to assess the claims</td>
+<td style="text-align: right;">1 file</td>
+</tr>
+<tr class="even">
+<td><code>study.json</code></td>
+<td>The study label and target resource ID, <code>FICTIVE</code></td>
+<td style="text-align: right;">1 file</td>
+</tr>
+</tbody>
+</table>
+<p>Table counts exclude the header. Open the TSVs as tab-separated files and keep the supplied inputs intact.</p>
+</section>
+<section id="trace-response-s01" class="level2">
+<h2 class="anchored" data-anchor-id="trace-response-s01">2. Trace response S01</h2>
+<p>Find <code>S01</code> in <code>runs.tsv</code>. It records the first repetition of prompt <code>S-A</code> on <code>Simulated-A</code>, with status <code>completed</code> and review status <code>reviewed</code>. Use <code>prompt_id</code> to find the submitted wording in <code>prompts.tsv</code>: “Suggest fictional learning resources.”</p>
+<p>Follow <code>raw_path</code> to <code>data/synthetic/raw/S01.txt</code>. The response reads:</p>
+<pre class="text"><code>SIMULATED — not an actual AI response.
+1. FICTIVE: offers practice exercises. Source: https://example.invalid/FICTIVE
+2. OTHER: offers practice exercises. Source: https://example.invalid/OTHER</code></pre>
+<p>Filter <code>mentions.tsv</code> and <code>claims.tsv</code> by <code>run_id = S01</code>. Then look up each <code>claim_id</code> in <code>citations.tsv</code>. The table below shows selected fields from those linked records.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Resource</th>
+<th style="text-align: right;">Recommendation rank</th>
+<th>Relevance</th>
+<th>Claim ID</th>
+<th>Claim verdict</th>
+<th>Citation verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>FICTIVE</code></td>
+<td style="text-align: right;">1</td>
+<td><code>relevant</code></td>
+<td><code>S01-1</code></td>
+<td><code>supported</code></td>
+<td><code>does_not_support</code></td>
+</tr>
+<tr class="even">
+<td><code>OTHER</code></td>
+<td style="text-align: right;">2</td>
+<td><code>unclear</code></td>
+<td><code>S01-2</code></td>
+<td><code>contradicted</code></td>
+<td><code>does_not_support</code></td>
+</tr>
+</tbody>
+</table>
+<p>Both claims say the resource offers practice exercises. The fictional reference key supports the claim for FICTIVE and contradicts it for OTHER. The URLs use an intentionally invalid domain, so both citation–claim links receive <code>does_not_support</code>. FICTIVE illustrates how an independently supported claim can have an unusable citation.</p>
+<p>One completed response contributes one run to the response denominator. S01 also contributes two recommendation records, two claim records, and two citation–claim records. These counts explain why the preview uses different denominators.</p>
+</section>
+<section id="compare-a-response-with-no-recommendations" class="level2">
+<h2 class="anchored" data-anchor-id="compare-a-response-with-no-recommendations">3. Compare a response with no recommendations</h2>
+<p>Open <code>data/synthetic/raw/S12.txt</code>. It contains the statement “No recommendations.” Its row in <code>runs.tsv</code> is completed and reviewed. It has no rows in <code>mentions.tsv</code>, <code>claims.tsv</code>, or <code>citations.tsv</code>.</p>
+<p>S12 counts toward the completed-response denominator. It contributes zero recommendations, claims, and citations. The saved response and reviewed status allow you to confirm that the absence of coded rows reflect the response.</p>
+</section>
+<section id="keep-the-identifiers-straight" class="level2">
+<h2 class="anchored" data-anchor-id="keep-the-identifiers-straight">4. Keep the identifiers straight</h2>
+<ul>
+<li><code>prompt_id</code> links a scheduled run to its exact prompt.</li>
+<li><code>run_id</code> links coded observations to the run and its original response.</li>
+<li><code>claim_id</code> links a citation to the specific claim it was cited to support.</li>
+<li><code>resource_id</code> tracks the same resource across responses. Combine <code>run_id</code> and <code>resource_id</code> to identify a row in <code>mentions.tsv</code>.</li>
+</ul>
+<p>See <a href="../../99-inputs-and-checks.html">Inputs and checks</a> for the full data dictionary. Continue to <a href="../../examples/synthetic/03-check-the-data.html">Check the data</a> to see how the workflow validates these inputs.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

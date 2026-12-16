@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -68,7 +103,40 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<meta name="mermaid-theme" content="forest">
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="assets/css/cdi.css">
 </head>
@@ -82,7 +150,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./99-inputs-and-checks.html">Appendices</a></li><li class="breadcrumb-item"><a href="./99-inputs-and-checks.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Inputs and checks</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./99-inputs-and-checks.html">Appendices</a></li><li class="breadcrumb-item"><a href="./99-inputs-and-checks.html"><span class="chapter-title">Inputs and checks</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -109,20 +177,17 @@ ul.task-list li input[type="checkbox"] {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Evaluate AI recommendations</span></span></a>
+  <a href="./index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Evaluate AI recommendations</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./00-setup.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Set up the project</span></span></a>
+  <a href="./00-setup.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Set up the project</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./01-run-the-workflow.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Run the workflow</span></span></a>
+  <a href="./01-run-the-workflow.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Run the workflow</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -136,44 +201,37 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./examples/synthetic/00-define-the-question.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Define the question</span></span></a>
+  <a href="./examples/synthetic/00-define-the-question.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Define the question</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./examples/synthetic/01-preview-the-analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Preview the analysis</span></span></a>
+  <a href="./examples/synthetic/01-preview-the-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Preview the analysis</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./examples/synthetic/02-meet-the-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Meet the data</span></span></a>
+  <a href="./examples/synthetic/02-meet-the-data.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Meet the data</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./examples/synthetic/03-check-the-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Check the data</span></span></a>
+  <a href="./examples/synthetic/03-check-the-data.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Check the data</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./examples/synthetic/04-run-the-analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Run the analysis</span></span></a>
+  <a href="./examples/synthetic/04-run-the-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Run the analysis</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./examples/synthetic/05-verify-and-explain.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Verify and explain</span></span></a>
+  <a href="./examples/synthetic/05-verify-and-explain.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Verify and explain</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./examples/synthetic/06-write-the-report.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Write the report</span></span></a>
+  <a href="./examples/synthetic/06-write-the-report.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Write the report</span></a>
   </div>
 </li>
       </ul>
@@ -189,44 +247,37 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./examples/cdi/00-define-the-question.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Define the question</span></span></a>
+  <a href="./examples/cdi/00-define-the-question.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Define the question</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./examples/cdi/01-preview-the-analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Preview the analysis</span></span></a>
+  <a href="./examples/cdi/01-preview-the-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Preview the analysis</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./examples/cdi/02-meet-the-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Meet the data</span></span></a>
+  <a href="./examples/cdi/02-meet-the-data.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Meet the data</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./examples/cdi/03-check-the-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Check the data</span></span></a>
+  <a href="./examples/cdi/03-check-the-data.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Check the data</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./examples/cdi/04-run-the-analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Run the analysis</span></span></a>
+  <a href="./examples/cdi/04-run-the-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Run the analysis</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./examples/cdi/05-verify-and-explain.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Verify and explain</span></span></a>
+  <a href="./examples/cdi/05-verify-and-explain.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Verify and explain</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./examples/cdi/06-write-the-report.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Write the report</span></span></a>
+  <a href="./examples/cdi/06-write-the-report.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Write the report</span></a>
   </div>
 </li>
       </ul>
@@ -242,44 +293,37 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./examples/my-study/00-define-the-question.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Define the question</span></span></a>
+  <a href="./examples/my-study/00-define-the-question.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Define the question</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./examples/my-study/01-preview-the-analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Preview the analysis</span></span></a>
+  <a href="./examples/my-study/01-preview-the-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Preview the analysis</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./examples/my-study/02-meet-the-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Meet the data</span></span></a>
+  <a href="./examples/my-study/02-meet-the-data.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Meet the data</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./examples/my-study/03-check-the-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Check the data</span></span></a>
+  <a href="./examples/my-study/03-check-the-data.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Check the data</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./examples/my-study/04-run-the-analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Run the analysis</span></span></a>
+  <a href="./examples/my-study/04-run-the-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Run the analysis</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./examples/my-study/05-verify-and-explain.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Verify and explain</span></span></a>
+  <a href="./examples/my-study/05-verify-and-explain.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Verify and explain</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./examples/my-study/06-write-the-report.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Write the report</span></span></a>
+  <a href="./examples/my-study/06-write-the-report.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Write the report</span></a>
   </div>
 </li>
       </ul>
@@ -295,8 +339,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./99-inputs-and-checks.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Inputs and checks</span></span></a>
+  <a href="./99-inputs-and-checks.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Inputs and checks</span></a>
   </div>
 </li>
       </ul>
@@ -306,13 +349,40 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#input-files" id="toc-input-files" class="nav-link active" data-scroll-target="#input-files">1. Input files</a>
+  <ul class="collapse">
+  <li><a href="#study-configuration" id="toc-study-configuration" class="nav-link" data-scroll-target="#study-configuration">Study configuration</a></li>
+  </ul></li>
+  <li><a href="#data-dictionary" id="toc-data-dictionary" class="nav-link" data-scroll-target="#data-dictionary">2. Data dictionary</a>
+  <ul class="collapse">
+  <li><a href="#prompts.tsv" id="toc-prompts.tsv" class="nav-link" data-scroll-target="#prompts.tsv">prompts.tsv</a></li>
+  <li><a href="#runs.tsv" id="toc-runs.tsv" class="nav-link" data-scroll-target="#runs.tsv">runs.tsv</a></li>
+  <li><a href="#mentions.tsv" id="toc-mentions.tsv" class="nav-link" data-scroll-target="#mentions.tsv">mentions.tsv</a></li>
+  <li><a href="#claims.tsv" id="toc-claims.tsv" class="nav-link" data-scroll-target="#claims.tsv">claims.tsv</a></li>
+  <li><a href="#citations.tsv" id="toc-citations.tsv" class="nav-link" data-scroll-target="#citations.tsv">citations.tsv</a></li>
+  </ul></li>
+  <li><a href="#relationships-between-inputs" id="toc-relationships-between-inputs" class="nav-link" data-scroll-target="#relationships-between-inputs">3. Relationships between inputs</a></li>
+  <li><a href="#validation-checks" id="toc-validation-checks" class="nav-link" data-scroll-target="#validation-checks">4. Validation checks</a></li>
+  <li><a href="#evaluation-measures" id="toc-evaluation-measures" class="nav-link" data-scroll-target="#evaluation-measures">5. Evaluation measures</a>
+  <ul class="collapse">
+  <li><a href="#recommendation-consistency" id="toc-recommendation-consistency" class="nav-link" data-scroll-target="#recommendation-consistency">Recommendation consistency</a></li>
+  <li><a href="#prompt-sensitivity" id="toc-prompt-sensitivity" class="nav-link" data-scroll-target="#prompt-sensitivity">Prompt sensitivity</a></li>
+  </ul></li>
+  <li><a href="#output-files" id="toc-output-files" class="nav-link" data-scroll-target="#output-files">6. Output files</a></li>
+  <li><a href="#independent-verification" id="toc-independent-verification" class="nav-link" data-scroll-target="#independent-verification">7. Independent verification</a></li>
+  <li><a href="#humanaihuman-workflow" id="toc-humanaihuman-workflow" class="nav-link" data-scroll-target="#humanaihuman-workflow">8. Human–AI–Human workflow</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./99-inputs-and-checks.html">Appendices</a></li><li class="breadcrumb-item"><a href="./99-inputs-and-checks.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Inputs and checks</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./99-inputs-and-checks.html">Appendices</a></li><li class="breadcrumb-item"><a href="./99-inputs-and-checks.html"><span class="chapter-title">Inputs and checks</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Appendix A — Inputs and checks</h1>
 </div>
@@ -331,19 +401,499 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>All input tables are tab-separated UTF-8 files. IDs must be unique within their table.</p>
+<p>Use this appendix as a technical reference when preparing input files, running the workflow, independently verifying results, and adapting the methodology to a new study.</p>
+<section id="input-files" class="level2">
+<h2 class="anchored" data-anchor-id="input-files">1. Input files</h2>
+<p>Each study has its own folder under <code>data/</code>. All input tables are tab-separated UTF-8 text files with a header row. Keep the original column names and use consistent identifiers across tables.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Unit of observation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>study.json</code></td>
+<td>Study configuration</td>
+</tr>
+<tr class="even">
+<td><code>prompts.tsv</code></td>
+<td>One exact prompt</td>
+</tr>
+<tr class="odd">
+<td><code>runs.tsv</code></td>
+<td>One scheduled execution of a prompt</td>
+</tr>
+<tr class="even">
+<td><code>mentions.tsv</code></td>
+<td>One distinct resource mentioned in a completed response</td>
+</tr>
+<tr class="odd">
+<td><code>claims.tsv</code></td>
+<td>One atomic factual claim</td>
+</tr>
+<tr class="even">
+<td><code>citations.tsv</code></td>
+<td>One citation–claim relationship</td>
+</tr>
+<tr class="odd">
+<td><code>raw/</code></td>
+<td>Original response files</td>
+</tr>
+</tbody>
+</table>
+<section id="study-configuration" class="level3">
+<h3 class="anchored" data-anchor-id="study-configuration">Study configuration</h3>
+<p>The configuration identifies the study and its target resource. For example, the synthetic study uses:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"study"</span><span class="fu">:</span> <span class="st">"synthetic"</span><span class="fu">,</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"target_resource_id"</span><span class="fu">:</span> <span class="st">"FICTIVE"</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Use a consistent resource identifier for the target throughout the coded tables, such as <code>CDI</code> for the CDI evaluation.</p>
+</section>
+</section>
+<section id="data-dictionary" class="level2">
+<h2 class="anchored" data-anchor-id="data-dictionary">2. Data dictionary</h2>
+<section id="prompts.tsv" class="level3">
+<h3 class="anchored" data-anchor-id="prompts.tsv">prompts.tsv</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>prompt_id</code></td>
+<td>Unique identifier for the exact prompt</td>
+</tr>
+<tr class="even">
+<td><code>category</code></td>
+<td>Conceptual group of related prompts</td>
+</tr>
+<tr class="odd">
+<td><code>variant</code></td>
+<td>Wording variant within the category, such as A or B</td>
+</tr>
+<tr class="even">
+<td><code>text</code></td>
+<td>Complete prompt as submitted</td>
+</tr>
+</tbody>
+</table>
+<p>Do not silently change prompt wording after collection starts.</p>
+</section>
+<section id="runs.tsv" class="level3">
+<h3 class="anchored" data-anchor-id="runs.tsv">runs.tsv</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>run_id</code></td>
+<td>Unique execution identifier</td>
+</tr>
+<tr class="even">
+<td><code>prompt_id</code></td>
+<td>Matching prompt identifier</td>
+</tr>
+<tr class="odd">
+<td><code>platform</code></td>
+<td>AI assistant or simulated system</td>
+</tr>
+<tr class="even">
+<td><code>repeat</code></td>
+<td>Repetition identifier within the prompt and platform</td>
+</tr>
+<tr class="odd">
+<td><code>status</code></td>
+<td><code>completed</code>, <code>failed</code>, or <code>pending</code></td>
+</tr>
+<tr class="even">
+<td><code>timestamp</code></td>
+<td>Collection date and time, including time zone</td>
+</tr>
+<tr class="odd">
+<td><code>model</code></td>
+<td>Model label as displayed or documented</td>
+</tr>
+<tr class="even">
+<td><code>search_mode</code></td>
+<td>Search configuration or mode used</td>
+</tr>
+<tr class="odd">
+<td><code>raw_path</code></td>
+<td>Path to the original response, relative to the study folder</td>
+</tr>
+<tr class="even">
+<td><code>notes</code></td>
+<td>Settings, deviations, collection context or failure details</td>
+</tr>
+<tr class="odd">
+<td><code>review_status</code></td>
+<td><code>pending</code> or <code>reviewed</code></td>
+</tr>
+</tbody>
+</table>
+<p>The combination of prompt, platform, and repeat must also be unique.</p>
+<p>A completed run is an executed prompt with a preserved response. Mark the review status as reviewed only after checking that all in-scope records have been coded. This includes genuinely empty responses with no resources to code. The analysis rejects completed but unreviewed runs.</p>
+<p>A failed or pending run is not evidence that a resource was absent.</p>
+</section>
+<section id="mentions.tsv" class="level3">
+<h3 class="anchored" data-anchor-id="mentions.tsv">mentions.tsv</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>run_id</code></td>
+<td>Matching completed run</td>
+</tr>
+<tr class="even">
+<td><code>resource_id</code></td>
+<td>Stable identifier for the resource</td>
+</tr>
+<tr class="odd">
+<td><code>recommended</code></td>
+<td><code>yes</code> if recommended, otherwise <code>no</code></td>
+</tr>
+<tr class="even">
+<td><code>rank</code></td>
+<td>First recommendation position as a positive integer when ordered. Leave blank for unranked mentions or recommendations.</td>
+</tr>
+<tr class="odd">
+<td><code>relevance</code></td>
+<td><code>relevant</code>, <code>not_relevant</code>, or <code>unclear</code></td>
+</tr>
+</tbody>
+</table>
+<p>Keep one row per run and resource. Normalize aliases consistently so multiple mentions of the same provider do not inflate its frequency. A mention is not necessarily a recommendation. Relevance is assessed against the requirements of the prompt.</p>
+</section>
+<section id="claims.tsv" class="level3">
+<h3 class="anchored" data-anchor-id="claims.tsv">claims.tsv</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>claim_id</code></td>
+<td>Unique claim identifier</td>
+</tr>
+<tr class="even">
+<td><code>run_id</code></td>
+<td>Matching completed run</td>
+</tr>
+<tr class="odd">
+<td><code>resource_id</code></td>
+<td>Resource described by the claim</td>
+</tr>
+<tr class="even">
+<td><code>claim</code></td>
+<td>One independently assessable factual statement</td>
+</tr>
+<tr class="odd">
+<td><code>verdict</code></td>
+<td><code>supported</code>, <code>contradicted</code>, or <code>unclear</code></td>
+</tr>
+<tr class="even">
+<td><code>evidence</code></td>
+<td>Dated source, relevant evidence, and basis for the verdict</td>
+</tr>
+<tr class="odd">
+<td><code>reviewer</code></td>
+<td>Reviewer identifier</td>
+</tr>
+</tbody>
+</table>
+<p>Split compound statements into atomic claims. A factual claim should be supported or contradicted using independent reference evidence, not merely another AI response.</p>
+</section>
+<section id="citations.tsv" class="level3">
+<h3 class="anchored" data-anchor-id="citations.tsv">citations.tsv</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>citation_id</code></td>
+<td>Unique citation–claim record identifier</td>
+</tr>
+<tr class="even">
+<td><code>run_id</code></td>
+<td>Matching completed run</td>
+</tr>
+<tr class="odd">
+<td><code>claim_id</code></td>
+<td>Related claim within the same run</td>
+</tr>
+<tr class="even">
+<td><code>url</code></td>
+<td>Original URL cited in the response</td>
+</tr>
+<tr class="odd">
+<td><code>verdict</code></td>
+<td><code>supports</code>, <code>does_not_support</code>, or <code>unclear</code></td>
+</tr>
+<tr class="even">
+<td><code>evidence</code></td>
+<td>Source existence, access conditions, and claim-specific evidence</td>
+</tr>
+<tr class="odd">
+<td><code>reviewer</code></td>
+<td>Reviewer identifier</td>
+</tr>
+</tbody>
+</table>
+<p>A single source may be cited for several claims. Evaluate each citation–claim relationship separately, even when the URL is the same. Record missing citations as absence of a citation, not as fabricated URLs. An inaccessible source may require an unclear verdict.</p>
+</section>
+</section>
+<section id="relationships-between-inputs" class="level2">
+<h2 class="anchored" data-anchor-id="relationships-between-inputs">3. Relationships between inputs</h2>
+<pre class="text"><code>prompts.tsv
+    |
+    +-- runs.tsv
+          |
+          +-- raw/ (original response per completed run)
+          |
+          +-- mentions.tsv
+          |
+          +-- claims.tsv
+                |
+                +-- citations.tsv</code></pre>
+<p>All coded records must refer to a completed run. Every citation must refer to a claim from that same run. The run ID allows a reviewer to trace coded records back to the original response.</p>
+</section>
+<section id="validation-checks" class="level2">
+<h2 class="anchored" data-anchor-id="validation-checks">4. Validation checks</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Performed by the workflow</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nonblank and unique keys for prompts, runs, claims, citations, and run/resource pairs</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Unique prompt/platform/repetition combination</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>Valid prompt and run links</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Allowed run statuses and review statuses</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>Nonempty original response file within study folder for completed runs</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Nonempty timestamp, model, search mode, and raw response path for completed runs</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>Completed runs marked reviewed</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Allowed recommendation and relevance labels, and positive integer ranks only on recommendations</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>Allowed claim and citation verdicts, evidence and reviewer fields</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Citation linked to a claim in the same run</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>A successful validation does not establish factual truth. Human reviewers must additionally check:</p>
 <ul>
-<li><code>prompts.tsv</code>: prompt ID, category, variant (A/B), text; variants belong to the same conceptual category.</li>
-<li><code>runs.tsv</code>: one scheduled execution per run; completed, failed or pending; date/time, platform, model, search mode and raw response path.</li>
-<li><code>mentions.tsv</code>: one distinct resource per completed run; rank is first recommendation position (blank for unranked mentions); recommended is yes/no. Relevance is relevant, not_relevant or unclear.</li>
-<li><code>claims.tsv</code>: atomic factual claims; verdict supported, contradicted or unclear, with independent evidence and reviewer.</li>
-<li><code>citations.tsv</code>: one cited source per run; verdict supports, does_not_support or unclear; verify that the source exists and supports the associated claim.</li>
-<li><code>study.json</code>: target resource ID and study label.</li>
+<li>Exact prompts and collection settings against the frozen protocol.</li>
+<li>Completeness and fidelity of coding against the original responses.</li>
+<li>Resource aliases, claim boundaries, and interpretation of rank.</li>
+<li>Actual source existence, claim accuracy, citation support, and relevance.</li>
+<li>Consistency of review judgments and disclosure of disagreements.</li>
 </ul>
-<p>Record identifiers such as <code>CDI</code> consistently. The full response must be preserved before coding. Only completed runs enter visibility denominators; claim and citation denominators include reviewed instances and retain unclear counts. CDI visibility is stratified by prompt and platform. Pairwise Jaccard similarity compares recommendation sets within the same exact prompt and platform, excluding pairs where both are empty. This is descriptive, not an inference about overall AI reliability.</p>
-<p>For real data, manually audit coding completeness and evidence against original responses. A script cannot establish factual truth or determine whether a reviewer missed a claim.</p>
+</section>
+<section id="evaluation-measures" class="level2">
+<h2 class="anchored" data-anchor-id="evaluation-measures">5. Evaluation measures</h2>
+<p>Use comparable groups defined by platform and exact prompt. Report counts and denominators with all proportions.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>Numerator</th>
+<th>Denominator</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Target mention rate</td>
+<td>Completed responses mentioning target</td>
+<td>Completed responses</td>
+</tr>
+<tr class="even">
+<td>Target recommendation rate</td>
+<td>Completed responses recommending target</td>
+<td>Completed responses</td>
+</tr>
+<tr class="odd">
+<td>Relevance proportion</td>
+<td>Recommendations with selected relevance verdict</td>
+<td>All coded recommendations in the group</td>
+</tr>
+<tr class="even">
+<td>Claim support proportion</td>
+<td>Claims with supported verdict</td>
+<td>All reviewed claims in the group</td>
+</tr>
+<tr class="odd">
+<td>Citation support proportion</td>
+<td>Citation–claim links with supports verdict</td>
+<td>All reviewed citation–claim links in the group</td>
+</tr>
+</tbody>
+</table>
+<p>Unclear verdicts remain in their respective denominators. Report them separately. A blank rate represents an unavailable denominator, not zero percent.</p>
+<section id="recommendation-consistency" class="level3">
+<h3 class="anchored" data-anchor-id="recommendation-consistency">Recommendation consistency</h3>
+<p>For two completed repeated responses with recommendation sets <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, the Jaccard similarity is:</p>
+<p><span class="math display">\[
+J(A,B)=\frac{|A\cap B|}{|A\cup B|}
+\]</span></p>
+<p>For example, if <span class="math inline">\(A\)</span> contains FICTIVE and OTHER, and <span class="math inline">\(B\)</span> contains only OTHER, the intersection contains one resource and the union contains two resources. The similarity is <span class="math inline">\(1/2=0.5\)</span>.</p>
+<p>Identical nonempty sets have similarity 1; disjoint nonempty sets have similarity 0. Pairs where both sets are empty are excluded because the union is empty.</p>
+<p>The workflow calculates the mean of comparable pairwise similarities within each platform and exact prompt. This describes observed recommendation-set consistency, not the accuracy of those recommendations or overall AI reliability.</p>
+</section>
+<section id="prompt-sensitivity" class="level3">
+<h3 class="anchored" data-anchor-id="prompt-sensitivity">Prompt sensitivity</h3>
+<p>Compare results from related prompt variants within the same platform and comparable settings. Use the stratified results in <code>visibility.tsv</code>; the current script does not calculate a dedicated prompt-sensitivity statistic. Differences are descriptive and do not establish a causal effect of wording.</p>
+</section>
+</section>
+<section id="output-files" class="level2">
+<h2 class="anchored" data-anchor-id="output-files">6. Output files</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Output</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>summary.json</code></td>
+<td>Target, run status counts, visibility counts, relevance and evidence verdict counts</td>
+</tr>
+<tr class="even">
+<td><code>visibility.tsv</code></td>
+<td>Scheduled and completed runs, target counts and rates, comparable pair count, and mean Jaccard similarity</td>
+</tr>
+<tr class="odd">
+<td><code>resources.tsv</code></td>
+<td>Observed resources and target, with recommendation counts and rates by prompt and platform</td>
+</tr>
+<tr class="even">
+<td><code>evidence.tsv</code></td>
+<td>Relevance, claim and citation verdict counts by prompt, platform, resource and measure</td>
+</tr>
+<tr class="odd">
+<td><code>visibility.svg</code></td>
+<td>Target recommendation frequency</td>
+</tr>
+<tr class="even">
+<td><code>claims.svg</code></td>
+<td>Overall factual claim verdict counts</td>
+</tr>
+<tr class="odd">
+<td><code>consistency.svg</code></td>
+<td>Mean pairwise recommendation-set similarity</td>
+</tr>
+</tbody>
+</table>
+<p>The evidence table contains observed verdict counts. An absent verdict row means no recorded instance of that verdict, not proof that coding was complete. Compute proportions within the same measure and comparison group; do not combine claim, citation, and relevance denominators.</p>
+</section>
+<section id="independent-verification" class="level2">
+<h2 class="anchored" data-anchor-id="independent-verification">7. Independent verification</h2>
+<p>From the main project folder, run:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/verify_results.py data/synthetic results/synthetic</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Use the corresponding input and output directories for the other examples. The verification script independently reproduces selected overall counts, verdict counts, stratified recommendation rates and Jaccard similarities. It does not independently audit every output table, verify cited websites, or establish coding completeness.</p>
+<p>For a defensible study, independently recalculate selected results from the original coded tables and manually verify a sample of the evidence against the original responses and reference sources. Document discrepancies and rerun the analysis after transparent corrections.</p>
+</section>
+<section id="humanaihuman-workflow" class="level2">
+<h2 class="anchored" data-anchor-id="humanaihuman-workflow">8. Human–AI–Human workflow</h2>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+</div>
+<p></p><figcaption> Human judgment before, during, and after the evaluation of AI responses.</figcaption> </figure><p></p>
+</div>
+</div>
+</div>
+<p>The analytical workflow may be reproducible without the original AI responses being exactly reproducible. Model versions, retrieval systems, personalization, wording, and collection time may affect the responses obtained. Preserve the original evidence and disclose these limitations in the report.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -748,7 +1298,7 @@ ul.task-list li input[type="checkbox"] {
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./examples/my-study/06-write-the-report.html" class="pagination-link" aria-label="Write the report">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Write the report</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Write the report</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

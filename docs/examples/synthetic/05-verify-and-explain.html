@@ -105,6 +105,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../assets/css/cdi.css">
 </head>
@@ -317,8 +346,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#run-the-independent-verification" id="toc-run-the-independent-verification" class="nav-link active" data-scroll-target="#run-the-independent-verification">1. Run the independent verification</a></li>
+  <li><a href="#reproduce-a-rate-and-a-similarity-by-hand" id="toc-reproduce-a-rate-and-a-similarity-by-hand" class="nav-link" data-scroll-target="#reproduce-a-rate-and-a-similarity-by-hand">2. Reproduce a rate and a similarity by hand</a></li>
+  <li><a href="#check-the-evidence-behind-the-verdicts" id="toc-check-the-evidence-behind-the-verdicts" class="nav-link" data-scroll-target="#check-the-evidence-behind-the-verdicts">3. Check the evidence behind the verdicts</a></li>
+  <li><a href="#explain-the-findings-and-their-limits" id="toc-explain-the-findings-and-their-limits" class="nav-link" data-scroll-target="#explain-the-findings-and-their-limits">4. Explain the findings and their limits</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -342,10 +380,132 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<p>Use the input records to reproduce selected results, then explain what the numbers tell us about these simulated responses.</p>
+<section id="run-the-independent-verification" class="level2">
+<h2 class="anchored" data-anchor-id="run-the-independent-verification">1. Run the independent verification</h2>
+<p>From the project root, run:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/verify_results.py data/synthetic results/synthetic</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Manually recompute a selected rate from the raw records, compare response sets, and check claim and citation evidence. Distinguish observation from interpretation.</p>
+<p>Expected output:</p>
+<pre class="text"><code>PASS: independently reproduced completed counts, target visibility, verdict counts and stratified recommendation rates and similarity.</code></pre>
+<p>This check compares calculations from the input tables with selected saved results. Review the original responses and reference key separately to check whether the coded observations are accurate.</p>
+</section>
+<section id="reproduce-a-rate-and-a-similarity-by-hand" class="level2">
+<h2 class="anchored" data-anchor-id="reproduce-a-rate-and-a-similarity-by-hand">2. Reproduce a rate and a similarity by hand</h2>
+<p>In <code>runs.tsv</code>, identify the completed runs for each simulated system and exact prompt. Use the rows with <code>recommended = yes</code> in <code>mentions.tsv</code> to build the recommendation sets. Compare them with the saved responses in <code>data/synthetic/raw/</code>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>System and prompt</th>
+<th>Run</th>
+<th>Recommendation set</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Simulated-A, S-A</td>
+<td>S01</td>
+<td>FICTIVE, OTHER</td>
+</tr>
+<tr class="even">
+<td>Simulated-A, S-A</td>
+<td>S02</td>
+<td>FICTIVE, OTHER</td>
+</tr>
+<tr class="odd">
+<td>Simulated-A, S-A</td>
+<td>S03</td>
+<td>OTHER</td>
+</tr>
+<tr class="even">
+<td>Simulated-B, S-B</td>
+<td>S10</td>
+<td>FICTIVE, OTHER</td>
+</tr>
+<tr class="odd">
+<td>Simulated-B, S-B</td>
+<td>S11</td>
+<td>FICTIVE, OTHER</td>
+</tr>
+<tr class="even">
+<td>Simulated-B, S-B</td>
+<td>S12</td>
+<td>Empty</td>
+</tr>
+</tbody>
+</table>
+<p>FICTIVE appears in two of the three completed responses in each group, giving both groups a target recommendation rate of 2/3 (66.7%).</p>
+<p>For each pair, divide the number of resources shared by the two responses by the number of distinct resources across both responses.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Pair</th>
+<th style="text-align: right;">Shared resources</th>
+<th style="text-align: right;">Distinct resources</th>
+<th style="text-align: right;">Jaccard similarity</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S01 and S02</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>S01 and S03</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr class="odd">
+<td>S02 and S03</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr class="even">
+<td>S10 and S11</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td>S10 and S12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>S11 and S12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>The means are <span class="math inline">\(2/3\)</span> (approximately 0.667) for Simulated-A with S-A and <span class="math inline">\(1/3\)</span> (approximately 0.333) for Simulated-B with S-B. Compare these with <code>mean_jaccard</code> in <code>results/synthetic/visibility.tsv</code>.</p>
+<p>S12 remains in the recommendation-rate denominator because it is a completed response. Its similarity with either nonempty set is zero. When both sets are empty, the workflow excludes the pair because there are no distinct resources to use as the denominator.</p>
+</section>
+<section id="check-the-evidence-behind-the-verdicts" class="level2">
+<h2 class="anchored" data-anchor-id="check-the-evidence-behind-the-verdicts">3. Check the evidence behind the verdicts</h2>
+<p>Read <code>raw/S01.txt</code> and <code>reference-key.md</code>, then find <code>S01-1</code> and <code>S01-2</code> in <code>claims.tsv</code>.</p>
+<ul>
+<li>The reference key supports the claim that FICTIVE offers practice exercises and contradicts the same claim about OTHER.</li>
+<li>Both corresponding entries in <code>citations.tsv</code> use intentionally invalid URLs. Their verdict is <code>does_not_support</code>, including the citation attached to the supported claim about FICTIVE.</li>
+</ul>
+</section>
+<section id="explain-the-findings-and-their-limits" class="level2">
+<h2 class="anchored" data-anchor-id="explain-the-findings-and-their-limits">4. Explain the findings and their limits</h2>
+<ul>
+<li><strong>Frequency and accuracy.</strong> OTHER is recommended in 11 of 12 responses and FICTIVE in 8 of 12. The repeated claim that OTHER offers practice exercises is contradicted by the fictional reference key.</li>
+<li><strong>Frequency and consistency.</strong> Both worked groups recommend FICTIVE in two of three responses. Their mean set similarities differ because S03 recommends OTHER and S12 recommends no resources.</li>
+<li><strong>Claim and citation support.</strong> The supplied evidence supports 8 of 19 claim records. The intentionally invalid URLs support 0 of 19 citation–claim links.</li>
+</ul>
+<p>These findings describe 12 deliberately constructed responses. The claim counts include repeated statements across runs, and the consistency estimates describe the supplied sets. The design supports checking the evaluation procedure within this dataset. Conclusions about actual AI assistants require real responses and independently verified evidence.</p>
+<p>Continue to <a href="../../examples/synthetic/06-write-the-report.html">Write the report</a>.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

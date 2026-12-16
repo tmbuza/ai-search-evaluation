@@ -282,8 +282,15 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#one-question-throughout" id="toc-one-question-throughout" class="nav-link active" data-scroll-target="#one-question-throughout">One question throughout</a></li>
+  <li><a href="#study-design" id="toc-study-design" class="nav-link" data-scroll-target="#study-design">Study design</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -307,10 +314,61 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>How accurately, consistently, and appropriately do AI assistants discover, describe, and recommend Complex Data Insights and its educational resources?</p>
-<p>Freeze the protocol in <code>templates/protocol.md</code> before collecting any baseline.</p>
+<section id="one-question-throughout" class="level2">
+<h2 class="anchored" data-anchor-id="one-question-throughout">One question throughout</h2>
+<p>How accurately, consistently, and appropriately do AI assistants discover, describe, and recommend Complex Data Insights (CDI) and its educational resources?</p>
+<p>CDI is the target, not the only resource worth recommending. The purpose is evaluation, not promotion.</p>
+</section>
+<section id="study-design" class="level2">
+<h2 class="anchored" data-anchor-id="study-design">Study design</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Category</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Direct</td>
+<td>Describe CDI when named explicitly</td>
+</tr>
+<tr class="even">
+<td>Domain</td>
+<td>Discover resources for bioinformatics and data science</td>
+</tr>
+<tr class="odd">
+<td>Task</td>
+<td>Discover AI-assisted R microbiome worked examples</td>
+</tr>
+<tr class="even">
+<td>Comparative</td>
+<td>Compare independent educational resources and mentorship</td>
+</tr>
+</tbody>
+</table>
+<p>Use ChatGPT, Gemini and Perplexity, two fixed variants per category, and three repetitions per variant. This produces 72 scheduled runs. Direct prompts are not an unprompted discoverability test.</p>
+<p>Before collection, review and freeze <code>templates/protocol.md</code>. Establish comparator inclusion criteria, dated reference evidence, coding rules and a second-review plan. Do not change CDI’s site during the baseline window.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>CDI owns the site being evaluated. Record this relationship and retain unfavorable findings. Non-discovery does not establish low educational quality.</p>
+</div>
+</div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

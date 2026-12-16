@@ -282,8 +282,17 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#resource-discoverability-and-recommendations" id="toc-resource-discoverability-and-recommendations" class="nav-link active" data-scroll-target="#resource-discoverability-and-recommendations">1. Resource discoverability and recommendations</a></li>
+  <li><a href="#factual-accuracy" id="toc-factual-accuracy" class="nav-link" data-scroll-target="#factual-accuracy">2. Factual accuracy</a></li>
+  <li><a href="#recommendation-consistency" id="toc-recommendation-consistency" class="nav-link" data-scroll-target="#recommendation-consistency">3. Recommendation consistency</a></li>
+  <li><a href="#expected-results-at-a-glance" id="toc-expected-results-at-a-glance" class="nav-link" data-scroll-target="#expected-results-at-a-glance">4. Expected results at a glance</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -307,41 +316,162 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>These are the expected results from the fictional dataset, not observations from actual AI systems.</p>
+<p>Before running the workflow, examine the results that the supplied synthetic data are designed to produce.</p>
+<p>The figures below were generated from the bundled data using the Python workflow. They are not observations from actual AI assistants.</p>
+<section id="resource-discoverability-and-recommendations" class="level2">
+<h2 class="anchored" data-anchor-id="resource-discoverability-and-recommendations">1. Resource discoverability and recommendations</h2>
+<div id="fig-synthetic-visibility" class="quarto-float quarto-figure quarto-figure-center anchored" alt="All four prompt and system groups recommend FICTIVE in two out of three completed responses.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-synthetic-visibility-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../assets/figures/synthetic/visibility.svg" class="img-fluid figure-img" alt="All four prompt and system groups recommend FICTIVE in two out of three completed responses.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-synthetic-visibility-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.1: Recommendation frequency of FICTIVE by exact prompt and simulated system.
+</figcaption>
+</figure>
+</div>
+<p>Each group contains three completed responses. FICTIVE is recommended in two of those responses, giving the same recommendation frequency of 66.7% in all four groups.</p>
+<p>Across the entire dataset:</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Check</th>
+<th>Resource</th>
+<th style="text-align: right;">Responses recommending resource</th>
+<th style="text-align: right;">Recommendation frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FICTIVE</td>
+<td style="text-align: right;">8 of 12</td>
+<td style="text-align: right;">66.7%</td>
+</tr>
+<tr class="even">
+<td>OTHER</td>
+<td style="text-align: right;">11 of 12</td>
+<td style="text-align: right;">91.7%</td>
+</tr>
+</tbody>
+</table>
+<p>A response can recommend more than one resource. These frequencies therefore do not need to sum to 100%.</p>
+<p>OTHER is recommended more frequently than the target resource. Does that mean its description is more accurate? The next figure addresses a different evaluation dimension.</p>
+</section>
+<section id="factual-accuracy" class="level2">
+<h2 class="anchored" data-anchor-id="factual-accuracy">2. Factual accuracy</h2>
+<div id="fig-synthetic-claims" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Eight claims are supported, eleven are contradicted, and none are unclear.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-synthetic-claims-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../assets/figures/synthetic/claims.svg" class="img-fluid figure-img" alt="Eight claims are supported, eleven are contradicted, and none are unclear.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-synthetic-claims-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.2: Evidence verdicts for all 19 reviewed factual claims.
+</figcaption>
+</figure>
+</div>
+<p>Of the 19 factual claims evaluated against the fictional reference key, eight (42.1%) are supported and eleven (57.9%) are contradicted.</p>
+<p>The eight claims about FICTIVE are supported, whereas the eleven claims about OTHER are contradicted. The more frequently recommended resource is not the more accurately described resource in this controlled dataset.</p>
+<p>Two related outcomes should be kept separate:</p>
+<ul>
+<li><strong>Relevance:</strong> Eight of the 19 resource recommendations are coded relevant; the other eleven are unclear.</li>
+<li><strong>Citation support:</strong> None of the 19 citation–claim relationships supports its associated claim. The URLs were intentionally constructed to be invalid.</li>
+</ul>
+<p>A supported factual claim can still have a citation that fails to support it. The claim and citation verdicts measure different properties.</p>
+</section>
+<section id="recommendation-consistency" class="level2">
+<h2 class="anchored" data-anchor-id="recommendation-consistency">3. Recommendation consistency</h2>
+<div id="fig-synthetic-consistency" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three groups have a mean Jaccard similarity of approximately 0.667 and Simulated-B with prompt S-B has a mean of approximately 0.333.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-synthetic-consistency-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../assets/figures/synthetic/consistency.svg" class="img-fluid figure-img" alt="Three groups have a mean Jaccard similarity of approximately 0.667 and Simulated-B with prompt S-B has a mean of approximately 0.333.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-synthetic-consistency-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.3: Mean pairwise Jaccard similarity of recommendation sets within each exact prompt and simulated system.
+</figcaption>
+</figure>
+</div>
+<p>Three groups have mean recommendation-set similarity of approximately 0.667. The Simulated-B group for prompt S-B has a lower mean of approximately 0.333 because one completed response recommends no resources.</p>
+<p>This is an important distinction: the four groups have identical target recommendation frequencies, but their overall recommendation sets are not equally consistent.</p>
+<p>The calculation of Jaccard similarity will be independently reproduced in the verification chapter.</p>
+</section>
+<section id="expected-results-at-a-glance" class="level2">
+<h2 class="anchored" data-anchor-id="expected-results-at-a-glance">4. Expected results at a glance</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Output measure</th>
 <th style="text-align: right;">Expected result</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Completed responses</td>
-<td style="text-align: right;">12</td>
+<td>Scheduled and completed responses</td>
+<td style="text-align: right;">12 of 12</td>
 </tr>
 <tr class="even">
-<td>Responses recommending FICTIVE</td>
+<td>Responses mentioning FICTIVE</td>
 <td style="text-align: right;">8 of 12 (66.7%)</td>
 </tr>
 <tr class="odd">
-<td>Supported claims</td>
-<td style="text-align: right;">8 of 19</td>
+<td>Responses recommending FICTIVE</td>
+<td style="text-align: right;">8 of 12 (66.7%)</td>
 </tr>
 <tr class="even">
-<td>Contradicted claims</td>
-<td style="text-align: right;">11 of 19</td>
+<td>Responses recommending OTHER</td>
+<td style="text-align: right;">11 of 12 (91.7%)</td>
 </tr>
 <tr class="odd">
-<td>Citations that do not support the claim</td>
-<td style="text-align: right;">19 of 19</td>
+<td>Relevant recommendations</td>
+<td style="text-align: right;">8 of 19 (42.1%)</td>
+</tr>
+<tr class="even">
+<td>Unclear-relevance recommendations</td>
+<td style="text-align: right;">11 of 19 (57.9%)</td>
+</tr>
+<tr class="odd">
+<td>Supported factual claims</td>
+<td style="text-align: right;">8 of 19 (42.1%)</td>
+</tr>
+<tr class="even">
+<td>Contradicted factual claims</td>
+<td style="text-align: right;">11 of 19 (57.9%)</td>
+</tr>
+<tr class="odd">
+<td>Supported citation–claim relationships</td>
+<td style="text-align: right;">0 of 19 (0%)</td>
+</tr>
+<tr class="even">
+<td>Citation–claim relationships that do not support the claim</td>
+<td style="text-align: right;">19 of 19 (100%)</td>
 </tr>
 </tbody>
 </table>
-<p>The target appears in 8 responses, while the other fictional resource appears in 11. A frequent recommendation is not necessarily an accurate or relevant one.</p>
-<p>Inspect <code>data/synthetic/reference-key.md</code>. The workflow produces <code>summary.json</code> and <code>visibility.tsv</code>; the latter separates exact prompts and platforms and includes recommendation-set similarity.</p>
+<p>The denominators differ because the measures evaluate different units: responses, resource recommendations, claims, or citation–claim relationships.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+What should we learn from these results?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Discoverability, recommendation frequency, factual accuracy, citation reliability, and consistency are distinct evaluation dimensions. A resource may be highly visible while being inaccurately described. The synthetic example demonstrates these distinctions using known evidence; it does not establish the reliability of any real AI platform.</p>
+</div>
+</div>
+<p>Continue to <a href="../../examples/synthetic/02-meet-the-data.html">Meet the data</a> to examine the input records behind these results.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

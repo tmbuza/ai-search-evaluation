@@ -282,8 +282,18 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#meet-the-fictional-resources" id="toc-meet-the-fictional-resources" class="nav-link active" data-scroll-target="#meet-the-fictional-resources">1. Meet the fictional resources</a></li>
+  <li><a href="#define-the-evaluation-design" id="toc-define-the-evaluation-design" class="nav-link" data-scroll-target="#define-the-evaluation-design">2. Define the evaluation design</a></li>
+  <li><a href="#establish-what-will-be-evaluated" id="toc-establish-what-will-be-evaluated" class="nav-link" data-scroll-target="#establish-what-will-be-evaluated">3. Establish what will be evaluated</a></li>
+  <li><a href="#define-the-evidence-criteria" id="toc-define-the-evidence-criteria" class="nav-link" data-scroll-target="#define-the-evidence-criteria">4. Define the evidence criteria</a></li>
+  <li><a href="#expected-learning-outcome" id="toc-expected-learning-outcome" class="nav-link" data-scroll-target="#expected-learning-outcome">5. Expected learning outcome</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -307,10 +317,177 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>How often is a fictional target resource recommended, and how reliable are simulated claims and citations?</p>
-<p>Document the resource, prompt categories, comparison criteria, and assumptions.</p>
+<p>In this worked example, we use simulated AI responses to learn how to evaluate resource recommendations, factual claims, and citations before working with real AI assistants.</p>
+<p>The responses and reference evidence are deliberately constructed so that the evaluation results can be independently checked.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+One question throughout
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>How often is a fictional target resource recommended, and how reliable are the claims and citations in simulated AI responses?</p>
+</div>
+</div>
+<section id="meet-the-fictional-resources" class="level2">
+<h2 class="anchored" data-anchor-id="meet-the-fictional-resources">1. Meet the fictional resources</h2>
+<p>The example contains two invented educational resources.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Resource ID</th>
+<th>Known reference evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>FICTIVE</code></td>
+<td>Offers practice exercises.</td>
+</tr>
+<tr class="even">
+<td><code>OTHER</code></td>
+<td>Does not offer practice exercises.</td>
+</tr>
+</tbody>
+</table>
+<p><code>FICTIVE</code> is the target resource. Both resources may appear in simulated recommendations.</p>
+<p>The reference evidence is provided in <code>data/synthetic/reference-key.md</code>. The citations use intentionally invalid example domains. Neither resource represents a real website, and neither simulated system represents an actual AI platform.</p>
+</section>
+<section id="define-the-evaluation-design" class="level2">
+<h2 class="anchored" data-anchor-id="define-the-evaluation-design">2. Define the evaluation design</h2>
+<p>Two fictional AI systems, <code>Simulated-A</code> and <code>Simulated-B</code>, respond to two predefined prompt variants.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Prompt ID</th>
+<th>Exact prompt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S-A</td>
+<td>Suggest fictional learning resources.</td>
+</tr>
+<tr class="even">
+<td>S-B</td>
+<td>List fictional practical learning resources.</td>
+</tr>
+</tbody>
+</table>
+<p>Each simulated system has three responses for each prompt.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>System</th>
+<th style="text-align: right;">S-A</th>
+<th style="text-align: right;">S-B</th>
+<th style="text-align: right;">Total responses</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Simulated-A</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td>Simulated-B</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>6</strong></td>
+<td style="text-align: right;"><strong>6</strong></td>
+<td style="text-align: right;"><strong>12</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The target resource is not named in either prompt. This allows us to demonstrate indirect discoverability rather than a description of an explicitly named resource.</p>
+</section>
+<section id="establish-what-will-be-evaluated" class="level2">
+<h2 class="anchored" data-anchor-id="establish-what-will-be-evaluated">3. Establish what will be evaluated</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Evaluation dimension</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Discoverability</td>
+<td>Is FICTIVE mentioned in a response?</td>
+</tr>
+<tr class="even">
+<td>Recommendation frequency</td>
+<td>How often is FICTIVE recommended?</td>
+</tr>
+<tr class="odd">
+<td>Relevance</td>
+<td>Is each recommended resource relevant to the prompt?</td>
+</tr>
+<tr class="even">
+<td>Factual accuracy</td>
+<td>Does a claim agree with the fictional reference evidence?</td>
+</tr>
+<tr class="odd">
+<td>Citation reliability</td>
+<td>Does the cited source support the associated claim?</td>
+</tr>
+<tr class="even">
+<td>Consistency</td>
+<td>How similar are recommendation sets across repeated responses to the same prompt?</td>
+</tr>
+<tr class="odd">
+<td>Prompt sensitivity</td>
+<td>Do descriptive results differ between the two prompt variants?</td>
+</tr>
+</tbody>
+</table>
+<p>Do not assume that a frequently recommended resource is accurate or relevant. These are separate evaluation dimensions.</p>
+</section>
+<section id="define-the-evidence-criteria" class="level2">
+<h2 class="anchored" data-anchor-id="define-the-evidence-criteria">4. Define the evidence criteria</h2>
+<p>For factual claims, use the labels <code>supported</code>, <code>contradicted</code>, or <code>unclear</code>. For citations, use <code>supports</code>, <code>does_not_support</code>, or <code>unclear</code>. For recommendations, assess relevance as <code>relevant</code>, <code>not_relevant</code>, or <code>unclear</code>.</p>
+<p>For example, the claim that FICTIVE offers practice exercises is supported by the reference key, whereas the same claim about OTHER is contradicted. Relevance for OTHER is coded as unclear in this dataset; an incorrect factual description does not by itself establish that a resource is wholly irrelevant to a broad prompt.</p>
+<p>A response that recommends no resources is still a completed response if it was successfully obtained and reviewed. It is different from a failed or uncollected response.</p>
+</section>
+<section id="expected-learning-outcome" class="level2">
+<h2 class="anchored" data-anchor-id="expected-learning-outcome">5. Expected learning outcome</h2>
+<p>By the end of this worked example, you should be able to:</p>
+<ul>
+<li>Calculate resource mention and recommendation frequencies using appropriate denominators.</li>
+<li>Assess factual claims and citation–claim relationships against known reference evidence.</li>
+<li>Compare recommendation sets across repeated responses.</li>
+<li>Independently verify selected calculations and explain what the results mean.</li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The results describe a deliberately constructed dataset. They demonstrate the evaluation methodology and do not measure the performance of any real AI assistant.</p>
+</div>
+</div>
+<p>Continue to <a href="../../examples/synthetic/01-preview-the-analysis.html">Preview the analysis</a> to see the outputs that the workflow will reproduce.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

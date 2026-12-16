@@ -282,8 +282,16 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#collect-and-preserve-responses" id="toc-collect-and-preserve-responses" class="nav-link active" data-scroll-target="#collect-and-preserve-responses">Collect and preserve responses</a></li>
+  <li><a href="#establish-a-reference-collection" id="toc-establish-a-reference-collection" class="nav-link" data-scroll-target="#establish-a-reference-collection">Establish a reference collection</a></li>
+  <li><a href="#code-resource-and-claim-records" id="toc-code-resource-and-claim-records" class="nav-link" data-scroll-target="#code-resource-and-claim-records">Code resource and claim records</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -307,9 +315,28 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Inspect <code>data/cdi/</code>: prompts, runs, mentions, claims, citations and study configuration. Original responses live under raw/ relative to that data directory.</p>
+<section id="collect-and-preserve-responses" class="level2">
+<h2 class="anchored" data-anchor-id="collect-and-preserve-responses">Collect and preserve responses</h2>
+<p>Open <code>data/cdi/prompts.tsv</code> and <code>data/cdi/runs.tsv</code>. The latter contains 72 pending run IDs. Do not rewrite prompts after collection begins.</p>
+<ol type="1">
+<li>Confirm the actual settings and record them in the protocol. Use a fresh conversation for each run; disable personalization where available and record exceptions.</li>
+<li>Use the exact prompt corresponding to the run’s prompt ID. Preserve the entire first response, source URLs and citation associations. Do not regenerate until a preferred answer appears.</li>
+<li>Save the response as <code>data/cdi/raw/&lt;run_id&gt;.txt</code> (create the directory first). Record the relative path, timestamp with time zone, model label, search mode and contextual notes in the run row.</li>
+<li>Mark the run completed, pending or failed. Record failures honestly; review status is separate.</li>
+<li>Code each response into the linked tables using the rubric. Mark reviewed only when coding is complete, including legitimate zero-recommendation responses.</li>
+</ol>
+</section>
+<section id="establish-a-reference-collection" class="level2">
+<h2 class="anchored" data-anchor-id="establish-a-reference-collection">Establish a reference collection</h2>
+<p>Start from <a href="https://complexdatainsights.com/">CDI</a>, its linked guides and source repositories. Capture dated evidence for each checked claim, including comparator sources. Record URL, retrieval date, relevant passage and why it supports, contradicts or leaves the claim unclear. Do not treat another AI answer as independent evidence.</p>
+<p>Use <code>templates/resources.tsv</code> for stable resource IDs, names, URLs, inclusion decisions and aliases. Use <code>templates/review-log.tsv</code> for disputes and decisions. Use a common grain (platform or provider); do not count individual CDI guide URLs as separate providers.</p>
+</section>
+<section id="code-resource-and-claim-records" class="level2">
+<h2 class="anchored" data-anchor-id="code-resource-and-claim-records">Code resource and claim records</h2>
+<p>One resource per run in mentions.tsv; one atomic statement per row in claims.tsv; one citation–claim relationship per row in citations.tsv. Record a blank rank for unordered mentions. Multiple citations for a claim remain separate records. Review all in-scope claims, not only CDI claims.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

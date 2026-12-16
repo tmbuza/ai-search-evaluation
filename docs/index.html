@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Complex Data Insights (CDI)">
+<meta name="author" content="Teresia Mrema Buza | Complex Data Insights (CDI)">
 
 <title>AI Search, Discoverability, and Recommendation Evaluation</title>
 <style>
@@ -298,7 +298,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Author</div>
     <div class="quarto-title-meta-contents">
-             <p>Complex Data Insights (CDI) </p>
+             <p>Teresia Mrema Buza | Complex Data Insights (CDI) </p>
           </div>
   </div>
     
@@ -311,7 +311,21 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>This guide shows how to evaluate what AI assistants discover, describe, and recommend, rather than how to manipulate their recommendations.</p>
+<p>AI assistants increasingly help people discover information, compare resources, and make decisions. However, a recommendation is not necessarily accurate, relevant, consistent, or supported by reliable evidence.</p>
+<p>This guide introduces a practical, reproducible approach to evaluating what AI assistants discover, describe, and recommend.</p>
+<section id="what-will-we-evaluate" class="level2">
+<h2 class="anchored" data-anchor-id="what-will-we-evaluate">What will we evaluate?</h2>
+<ul>
+<li><strong>Discoverability</strong> — Whether relevant resources are identified.</li>
+<li><strong>Recommendation frequency</strong> — How often a resource is recommended.</li>
+<li><strong>Relevance</strong> — Whether recommendations meet the needs expressed in the prompt.</li>
+<li><strong>Factual accuracy</strong> — Whether claims agree with independently verified evidence.</li>
+<li><strong>Citation reliability</strong> — Whether cited sources exist and support the claims.</li>
+<li><strong>Consistency</strong> — How similar recommendations are across repeated queries.</li>
+<li><strong>Prompt sensitivity</strong> — How recommendations differ when prompt wording changes.</li>
+</ul>
+<p>The goal is to understand and evaluate AI recommendations, not to manipulate them.</p>
+</section>
 <section id="one-workflow-for-every-study" class="level2">
 <h2 class="anchored" data-anchor-id="one-workflow-for-every-study">One workflow for every study</h2>
 <ol type="1">
@@ -323,18 +337,43 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Verify and explain</strong> the results.</li>
 <li><strong>Write</strong> the report with evidence and limitations.</li>
 </ol>
-<p>Start with simulated responses, collect a real CDI baseline, then adapt the workflow to another domain.</p>
+</section>
+<section id="three-worked-examples" class="level2">
+<h2 class="anchored" data-anchor-id="three-worked-examples">Three worked examples</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Example</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="./examples/synthetic/00-define-the-question.html">Synthetic example</a></td>
+<td>Learn the evaluation methodology using simulated responses and known reference evidence.</td>
+</tr>
+<tr class="even">
+<td><a href="./examples/cdi/00-define-the-question.html">Real example: CDI</a></td>
+<td>Evaluate how AI assistants discover, describe, and recommend Complex Data Insights and its educational resources.</td>
+</tr>
+<tr class="odd">
+<td><a href="./examples/my-study/00-define-the-question.html">My study</a></td>
+<td>Apply the same methodology to a question, resource, or domain of interest.</td>
+</tr>
+</tbody>
+</table>
+<p>Start with the synthetic example before collecting real AI responses. The workflow uses Python to analyze structured data and Quarto to document and communicate the findings.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+Human → AI → Human
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Human → AI → Human: people define the protocol and verify the evidence; AI responses are the objects of evaluation. AI may assist with coding, but human reviewers retain responsibility.</p>
+<p>People define the evaluation question, establish the criteria, and collect AI responses. AI outputs become the data under evaluation. Human judgment remains essential when checking evidence, interpreting results, and explaining limitations.</p>
 </div>
 </div>
 

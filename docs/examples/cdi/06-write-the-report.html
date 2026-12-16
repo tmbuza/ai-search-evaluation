@@ -282,8 +282,15 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#report-the-baseline" id="toc-report-the-baseline" class="nav-link active" data-scroll-target="#report-the-baseline">Report the baseline</a></li>
+  <li><a href="#draw-defensible-conclusions" id="toc-draw-defensible-conclusions" class="nav-link" data-scroll-target="#draw-defensible-conclusions">Draw defensible conclusions</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -307,9 +314,29 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Use <code>templates/report.qmd</code>. Document question, versions/settings, actual denominators, results, evidence, limitations, investigator relationship and AI use. Keep drafts in reports/.</p>
+<section id="report-the-baseline" class="level2">
+<h2 class="anchored" data-anchor-id="report-the-baseline">Report the baseline</h2>
+<p>Use <code>templates/report.qmd</code> to create <code>reports/cdi-baseline.qmd</code>. Populate it only after collecting and reviewing evidence.</p>
+<p>Include:</p>
+<ol type="1">
+<li>Question, ownership disclosure and frozen protocol version.</li>
+<li>Dates, prompt categories, platform/model labels, settings, planned and completed runs.</li>
+<li>Target visibility by category and platform, separating direct from indirect prompts.</li>
+<li>Relevance, factual claims and citation evidence, with counts and uncertainty.</li>
+<li>Repeat consistency and descriptive wording differences.</li>
+<li>Independent checks, discrepancies and limitations.</li>
+<li>AI use and decision log.</li>
+</ol>
+</section>
+<section id="draw-defensible-conclusions" class="level2">
+<h2 class="anchored" data-anchor-id="draw-defensible-conclusions">Draw defensible conclusions</h2>
+<p>Avoid claims such as “CDI ranks first” unless a predefined ranking method and sufficient evidence justify them. Instead report observed frequencies with denominators and conditions.</p>
+<p>Example sentence structure: “Among [n] completed responses to [prompt group] on [platform], CDI was recommended in [k]. Of [m] reviewed claims, [s] were supported and [u] remained unclear.”</p>
+<p>Do not fill the brackets with hypothetical CDI results.</p>
+<p>After the baseline is archived, identify evidence-supported improvements. A subsequent wave should preserve the original protocol or explicitly document changes.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

@@ -317,8 +317,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#generate-the-result-tables" id="toc-generate-the-result-tables" class="nav-link active" data-scroll-target="#generate-the-result-tables">1. Generate the result tables</a></li>
+  <li><a href="#read-one-comparison-group" id="toc-read-one-comparison-group" class="nav-link" data-scroll-target="#read-one-comparison-group">2. Read one comparison group</a></li>
+  <li><a href="#generate-the-figures" id="toc-generate-the-figures" class="nav-link" data-scroll-target="#generate-the-figures">3. Generate the figures</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -342,10 +350,123 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<p>Reproduce the tables and figures from <a href="../../examples/synthetic/01-preview-the-analysis.html">Preview the analysis</a> using the reviewed inputs in <code>data/synthetic/</code>.</p>
+<section id="generate-the-result-tables" class="level2">
+<h2 class="anchored" data-anchor-id="generate-the-result-tables">1. Generate the result tables</h2>
+<p>Run the following command from the project root with the virtual environment active:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/run_workflow.py data/synthetic results/synthetic</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Read the summary and stratified tables. Do not interpret an empty denominator as zero prevalence.</p>
+<p>The first path points to the inputs. The second is where Python writes the results. The script repeats the input checks, then counts resource mentions and recommendations, summarizes the coded evidence, and compares recommendation sets across repeated responses. It uses the supplied data and runs offline.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>File in <code>results/synthetic/</code></th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>summary.json</code></td>
+<td>Overall counts, including 12 completed responses and 8 recommending FICTIVE</td>
+</tr>
+<tr class="even">
+<td><code>visibility.tsv</code></td>
+<td>Target counts and rates, plus mean Jaccard similarity, for each simulated system and exact prompt</td>
+</tr>
+<tr class="odd">
+<td><code>resources.tsv</code></td>
+<td>Recommendation counts and rates for FICTIVE and OTHER in each group</td>
+</tr>
+<tr class="even">
+<td><code>evidence.tsv</code></td>
+<td>Relevance, claim, and citation verdict counts by resource, simulated system, and prompt</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="read-one-comparison-group" class="level2">
+<h2 class="anchored" data-anchor-id="read-one-comparison-group">2. Read one comparison group</h2>
+<p>In <code>visibility.tsv</code>, find the row for <code>Simulated-B</code> and <code>S-B</code>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 40%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th style="text-align: right;">Expected value</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>completed</code></td>
+<td style="text-align: right;">3</td>
+<td>All three responses are included, including S12 with no recommendations.</td>
+</tr>
+<tr class="even">
+<td><code>target_recommendations</code></td>
+<td style="text-align: right;">2</td>
+<td>Two responses recommend FICTIVE.</td>
+</tr>
+<tr class="odd">
+<td><code>recommendation_rate</code></td>
+<td style="text-align: right;">0.6667 (rounded)</td>
+<td>Two of three completed responses recommend the target.</td>
+</tr>
+<tr class="even">
+<td><code>comparable_pairs</code></td>
+<td style="text-align: right;">3</td>
+<td>Three pairs have at least one resource in their combined recommendation set.</td>
+</tr>
+<tr class="odd">
+<td><code>mean_jaccard</code></td>
+<td style="text-align: right;">0.3333 (rounded)</td>
+<td>On average, one third of the resources in a pair’s combined set appear in both responses.</td>
+</tr>
+</tbody>
+</table>
+<p>Across all groups, FICTIVE is recommended in 8 of 12 responses (66.7%). Claim support uses a different denominator. In <code>summary.json</code>, 8 of 19 reviewed claims are supported (42.1%). Keep unclear verdicts in the denominator when reporting verdict proportions. A blank rate indicates that its denominator is unavailable.</p>
+</section>
+<section id="generate-the-figures" class="level2">
+<h2 class="anchored" data-anchor-id="generate-the-figures">3. Generate the figures</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/plot_results.py results/synthetic assets/figures/synthetic</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>This command reads the results and regenerates the SVGs used in the preview:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Figure</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>visibility.svg</code></td>
+<td>Target recommendation frequency by prompt and system</td>
+</tr>
+<tr class="even">
+<td><code>claims.svg</code></td>
+<td>Counts of supported, contradicted, and unclear claims</td>
+</tr>
+<tr class="odd">
+<td><code>consistency.svg</code></td>
+<td>Mean pairwise Jaccard similarity by prompt and system</td>
+</tr>
+</tbody>
+</table>
+<p>Open the generated files in <code>assets/figures/synthetic/</code> and compare them with the preview. In <a href="../../examples/synthetic/05-verify-and-explain.html">Verify and explain</a>, independently reproduce selected results and explain the difference between recommending FICTIVE and agreeing on the full set of resources.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

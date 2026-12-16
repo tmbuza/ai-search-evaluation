@@ -317,8 +317,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#install-the-required-tools" id="toc-install-the-required-tools" class="nav-link active" data-scroll-target="#install-the-required-tools">1. Install the required tools</a></li>
+  <li><a href="#open-the-main-project-folder" id="toc-open-the-main-project-folder" class="nav-link" data-scroll-target="#open-the-main-project-folder">2. Open the main project folder</a></li>
+  <li><a href="#create-and-activate-a-python-environment" id="toc-create-and-activate-a-python-environment" class="nav-link" data-scroll-target="#create-and-activate-a-python-environment">3. Create and activate a Python environment</a></li>
+  <li><a href="#prepare-the-python-environment" id="toc-prepare-the-python-environment" class="nav-link" data-scroll-target="#prepare-the-python-environment">4. Prepare the Python environment</a></li>
+  <li><a href="#verify-the-setup" id="toc-verify-the-setup" class="nav-link" data-scroll-target="#verify-the-setup">5. Verify the setup</a></li>
+  <li><a href="#return-to-the-project-later" id="toc-return-to-the-project-later" class="nav-link" data-scroll-target="#return-to-the-project-later">6. Return to the project later</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -342,16 +353,111 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Open the extracted project folder containing <code>_quarto.yml</code> in VS Code. Install Python 3.10+ and Quarto. In the terminal:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.txt</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/run_workflow.py data/synthetic results/synthetic</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/verify_results.py data/synthetic results/synthetic</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> preview</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>On Windows, activate with <code>.venv\Scripts\activate</code>. No AI API key is needed. Collect real responses manually in fresh chats.</p>
+<p>Prepare a working Python environment before starting the worked examples. The same environment will be used for the synthetic example, the CDI evaluation, and your own study.</p>
+<section id="install-the-required-tools" class="level2">
+<h2 class="anchored" data-anchor-id="install-the-required-tools">1. Install the required tools</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://www.python.org/downloads/">Python</a> (3.10 or later)</td>
+<td>Run the evaluation scripts</td>
+</tr>
+<tr class="even">
+<td><a href="https://code.visualstudio.com/">VS Code</a></td>
+<td>Open project files and run terminal commands</td>
+</tr>
+<tr class="odd">
+<td><a href="https://quarto.org/docs/get-started/">Quarto</a></td>
+<td>Preview the guide locally and render reports</td>
+</tr>
+</tbody>
+</table>
+<p>Install any tools that are not already available. Quarto is needed for rendering, not for running the Python analysis.</p>
+<p>No AI API key or paid API access is required for the workflow. Real responses are collected manually through the AI assistants being evaluated; access conditions may differ by platform.</p>
+</section>
+<section id="open-the-main-project-folder" class="level2">
+<h2 class="anchored" data-anchor-id="open-the-main-project-folder">2. Open the main project folder</h2>
+<ol type="1">
+<li>Download the complete project ZIP from the project repository on GitHub and extract it.</li>
+<li>In VS Code, choose <strong>File → Open Folder</strong> and select <code>ai-search-evaluation</code>.</li>
+<li>Check that the following files and folders are directly inside the selected folder:</li>
+</ol>
+<pre class="text"><code>ai-search-evaluation/
+├── _quarto.yml
+├── requirements.txt
+├── data/
+├── examples/
+├── scripts/
+├── templates/
+└── tests/</code></pre>
+<ol start="4" type="1">
+<li>Choose <strong>Terminal → New Terminal</strong>.</li>
+</ol>
+<p>This is the <strong>main project folder</strong>. Run all guide commands here. If extraction creates an extra outer folder, open the inner folder containing the files above.</p>
+</section>
+<section id="create-and-activate-a-python-environment" class="level2">
+<h2 class="anchored" data-anchor-id="create-and-activate-a-python-environment">3. Create and activate a Python environment</h2>
+<p>A virtual environment keeps the project’s Python environment separate from other projects.</p>
+<p><strong>macOS or Linux</strong></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><strong>Windows (PowerShell)</strong></p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>py <span class="op">-</span><span class="dv">3</span> <span class="op">-</span>m venv <span class="op">.</span><span class="fu">venv</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\Activate<span class="op">.</span><span class="fu">ps1</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Run only the commands for your operating system. Once activated, the terminal prompt will usually begin with <code>(.venv)</code>.</p>
+<p>If the environment already exists, activate it rather than creating it again.</p>
+</section>
+<section id="prepare-the-python-environment" class="level2">
+<h2 class="anchored" data-anchor-id="prepare-the-python-environment">4. Prepare the Python environment</h2>
+<p>With the virtual environment active, run:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.txt</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The current workflow uses Python’s standard library, so no third-party analysis packages are required. The requirements file is retained to document the project environment and accommodate future dependencies.</p>
+</section>
+<section id="verify-the-setup" class="level2">
+<h2 class="anchored" data-anchor-id="verify-the-setup">5. Verify the setup</h2>
+<p>Check the Python interpreter:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">--version</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-c</span> <span class="st">"import sys; print(sys.executable)"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Python should report version 3.10 or later. The interpreter path should point to the project’s <code>.venv</code> directory.</p>
+<p>Run the bundled test:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> unittest discover <span class="at">-s</span> tests</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The test runs the synthetic workflow in a temporary output directory and checks known results. A successful test ends with:</p>
+<pre class="text"><code>OK</code></pre>
+<p>This confirms that the bundled workflow can run in the selected environment. It does not replace the independent evaluation and evidence checks in the worked examples.</p>
+<p>If you plan to render reports or preview the guide, also check:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> <span class="at">--version</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>To preview the guide locally:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> preview</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Press Ctrl+C in the terminal to stop the preview.</p>
+</section>
+<section id="return-to-the-project-later" class="level2">
+<h2 class="anchored" data-anchor-id="return-to-the-project-later">6. Return to the project later</h2>
+<p>Open the same project folder in VS Code and activate the existing virtual environment:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>On Windows, use the PowerShell activation command from Step 3.</p>
+<p>There is no need to recreate the environment or reinstall dependencies each time.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Ready to begin
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Once the setup checks pass, continue to <a href="./01-run-the-workflow.html">Run the workflow</a>. The synthetic example provides a controlled environment for learning the evaluation methodology before collecting and evaluating real AI responses.</p>
+</div>
+</div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

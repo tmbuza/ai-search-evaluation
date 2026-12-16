@@ -282,8 +282,14 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#prepare-your-inputs" id="toc-prepare-your-inputs" class="nav-link active" data-scroll-target="#prepare-your-inputs">Prepare your inputs</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -307,9 +313,14 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Inspect <code>data/my-study/</code>: prompts, runs, mentions, claims, citations and study configuration. Original responses live under raw/ relative to that data directory.</p>
+<section id="prepare-your-inputs" class="level2">
+<h2 class="anchored" data-anchor-id="prepare-your-inputs">Prepare your inputs</h2>
+<p>Copy the empty tables from <code>data/my-study/</code> and keep the originals as a template. Set your study label and target resource ID in study.json. For a broad domain study select a clearly defined target for the visibility calculation; resources.tsv also covers other observed providers.</p>
+<p>Populate prompts.tsv, then runs.tsv with one planned execution per row and pending status. Use distinct IDs and stable resource identifiers. Preserve original responses under raw/ and collect dated supporting evidence.</p>
+<p>Copy the protocol, resource registry and review log templates. Follow the coding workflow in the CDI worked example. Do not include private account information or personal identifiers in public datasets.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -282,8 +317,18 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#one-workflow-for-every-study" id="toc-one-workflow-for-every-study" class="nav-link active" data-scroll-target="#one-workflow-for-every-study">One workflow for every study</a></li>
+  <li><a href="#from-ai-responses-to-evidence" id="toc-from-ai-responses-to-evidence" class="nav-link" data-scroll-target="#from-ai-responses-to-evidence">From AI responses to evidence</a></li>
+  <li><a href="#run-the-python-scripts" id="toc-run-the-python-scripts" class="nav-link" data-scroll-target="#run-the-python-scripts">Run the Python scripts</a></li>
+  <li><a href="#keep-the-evaluation-defensible" id="toc-keep-the-evaluation-defensible" class="nav-link" data-scroll-target="#keep-the-evaluation-defensible">Keep the evaluation defensible</a></li>
+  <li><a href="#begin-with-the-synthetic-example" id="toc-begin-with-the-synthetic-example" class="nav-link" data-scroll-target="#begin-with-the-synthetic-example">Begin with the synthetic example</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -307,11 +352,141 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Freeze the prompt set, target resources, platform settings, rubrics, and collection schedule before collecting responses. Record changes as a new study wave. Preserve the complete original response separately from the coded data.</p>
-<p>Do not count failed or uncollected runs as non-discovery. Do not treat uncertain or unverified statements as false. Compare only comparable prompts and settings, and retain the denominators.</p>
-<p>The synthetic example runs without network access. The CDI and my-study inputs are intentionally empty until observations are collected.</p>
+<p>The purpose of this workflow is to move from a clear evaluation question to a result that can be understood, checked, explained, and defended.</p>
+<p>Unlike conventional AI-assisted data analysis, the AI responses themselves are the data under evaluation. Python summarizes these data; human judgment establishes the evaluation criteria and verifies the evidence.</p>
+<section id="one-workflow-for-every-study" class="level2">
+<h2 class="anchored" data-anchor-id="one-workflow-for-every-study">One workflow for every study</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What to do</th>
+<th>Expected outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1. Define the question</strong></td>
+<td>Establish the evaluation question, target resources, prompts, platform settings, and assessment criteria.</td>
+<td>A documented evaluation protocol.</td>
+</tr>
+<tr class="even">
+<td><strong>2. Preview the analysis</strong></td>
+<td>Examine the expected tables, figures, and measures before running the workflow.</td>
+<td>An understanding of the intended outputs.</td>
+</tr>
+<tr class="odd">
+<td><strong>3. Meet the data</strong></td>
+<td>Collect and preserve responses, then structure the resource recommendations, factual claims, and citations.</td>
+<td>Original responses and linked input tables.</td>
+</tr>
+<tr class="even">
+<td><strong>4. Check the data</strong></td>
+<td>Check data completeness, identifiers, collection conditions, and evidence coding.</td>
+<td>Validated inputs ready for analysis.</td>
+</tr>
+<tr class="odd">
+<td><strong>5. Run the analysis</strong></td>
+<td>Use Python to calculate evaluation measures and generate outputs.</td>
+<td>Summary tables and figures.</td>
+</tr>
+<tr class="even">
+<td><strong>6. Verify and explain</strong></td>
+<td>Independently check selected calculations and compare coded judgments with original responses and reference evidence.</td>
+<td>Verified findings with defensible interpretations.</td>
+</tr>
+<tr class="odd">
+<td><strong>7. Write the report</strong></td>
+<td>Document the question, methods, results, evidence, limitations, and AI use.</td>
+<td>A reproducible evaluation report.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="from-ai-responses-to-evidence" class="level2">
+<h2 class="anchored" data-anchor-id="from-ai-responses-to-evidence">From AI responses to evidence</h2>
+<p>The workflow distinguishes between three stages:</p>
+<ol type="1">
+<li><strong>Collect:</strong> Submit predefined prompts to AI assistants under documented conditions. Preserve the complete responses, including their recommendations and citations.</li>
+<li><strong>Evaluate:</strong> Identify resources, factual claims, and citation–claim relationships. Apply predefined relevance criteria and check claims and citations against independent evidence.</li>
+<li><strong>Analyze:</strong> Use Python to summarize the coded observations and compare results across comparable prompts, platforms, and repetitions.</li>
+</ol>
+<p>Keep the original responses separate from the coded data. This allows another reviewer to trace a reported result back to its source.</p>
+<p>The synthetic example provides original simulated responses, a fictional reference key, and prepared input tables. No network access is required. The CDI and my-study examples require collection and review of real responses before meaningful results can be calculated.</p>
+</section>
+<section id="run-the-python-scripts" class="level2">
+<h2 class="anchored" data-anchor-id="run-the-python-scripts">Run the Python scripts</h2>
+<p>From the main project folder, with the virtual environment activated, the synthetic example uses:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/run_workflow.py data/synthetic results/synthetic</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/plot_results.py results/synthetic assets/figures/synthetic</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/verify_results.py data/synthetic results/synthetic</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Script</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>run_workflow.py</code></td>
+<td>Validate the coded inputs and calculate descriptive results.</td>
+</tr>
+<tr class="even">
+<td><code>plot_results.py</code></td>
+<td>Generate figures from the result tables.</td>
+</tr>
+<tr class="odd">
+<td><code>verify_results.py</code></td>
+<td>Independently reproduce selected counts, rates, and recommendation-set similarities.</td>
+</tr>
+</tbody>
+</table>
+<p>The same scripts are used for each worked example. Only the input and output folder paths change. Each worked example explains its commands and outputs in context.</p>
+</section>
+<section id="keep-the-evaluation-defensible" class="level2">
+<h2 class="anchored" data-anchor-id="keep-the-evaluation-defensible">Keep the evaluation defensible</h2>
+<ul>
+<li>Establish the question, prompts, platform settings, evaluation rubric, and collection schedule before collecting real responses.</li>
+<li>Preserve original responses and record collection conditions. Avoid selecting only favorable responses.</li>
+<li>Distinguish a failed or pending run from a completed response that contains no recommendations.</li>
+<li>Complete human review of the coded records before analyzing a response.</li>
+<li>Do not classify uncertain or inaccessible evidence as false.</li>
+<li>Keep denominators visible and compare only meaningfully comparable prompts and settings.</li>
+<li>Report changes in the protocol and evaluate subsequent collection waves separately.</li>
+</ul>
+<p>A successful Python verification confirms selected calculations, not the truth of AI-generated statements. Factual accuracy and citation support require independent evidence, and reviewers must check that the coding faithfully represents the original responses.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Human → AI → Human
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Human:</strong> Define the question, design the evaluation, and establish the criteria.</p>
+<p><strong>AI:</strong> Generate responses under the specified conditions.</p>
+<p><strong>Human:</strong> Preserve and evaluate the responses, run the analysis, independently verify the evidence, and explain the findings and limitations.</p>
+</div>
+</div>
+</section>
+<section id="begin-with-the-synthetic-example" class="level2">
+<h2 class="anchored" data-anchor-id="begin-with-the-synthetic-example">Begin with the synthetic example</h2>
+<p>Start with <a href="./examples/synthetic/00-define-the-question.html">Define the question</a>. The synthetic worked example demonstrates the entire process using known reference evidence before you apply the same methodology to real AI responses.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

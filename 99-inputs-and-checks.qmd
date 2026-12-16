@@ -1,30 +1,217 @@
 # Inputs and checks
 
-All input tables are tab-separated UTF-8 files. IDs must be unique within their table.
+Use this appendix as a technical reference when preparing input files, running the workflow, independently verifying results, and adapting the methodology to a new study.
 
-- `prompts.tsv`: prompt ID, category, variant (A/B), text; variants belong to the same conceptual category.
-- `runs.tsv`: one scheduled execution per run; completed, failed or pending; date/time, platform, model, search mode and raw response path.
-- `mentions.tsv`: one distinct resource per completed run; rank is first recommendation position (blank for unranked mentions); recommended is yes/no. Relevance is relevant, not_relevant or unclear.
-- `claims.tsv`: atomic factual claims; verdict supported, contradicted or unclear, with independent evidence and reviewer.
-- `citations.tsv`: one citation–claim relationship per run; verdict supports, does_not_support or unclear; verify that the source exists and supports the associated claim.
-- `study.json`: target resource ID and study label.
+## 1. Input files
 
-Record identifiers such as `CDI` consistently. The full response must be preserved before coding. Only completed runs enter visibility denominators; claim and citation denominators include reviewed instances and retain unclear counts. CDI visibility is stratified by prompt and platform. Pairwise Jaccard similarity compares recommendation sets within the same exact prompt and platform, excluding pairs where both are empty. This is descriptive, not an inference about overall AI reliability.
+Each study has its own folder under `data/`. All input tables are tab-separated UTF-8 text files with a header row. Keep the original column names and use consistent identifiers across tables.
 
-For real data, manually audit coding completeness and evidence against original responses. A script cannot establish factual truth or determine whether a reviewer missed a claim.
+| File | Unit of observation |
+|---|---|
+| `study.json` | Study configuration |
+| `prompts.tsv` | One exact prompt |
+| `runs.tsv` | One scheduled execution of a prompt |
+| `mentions.tsv` | One distinct resource mentioned in a completed response |
+| `claims.tsv` | One atomic factual claim |
+| `citations.tsv` | One citation–claim relationship |
+| `raw/` | Original response files |
 
-## Coding completion and additional outputs
+### Study configuration
 
-The run-level `review_status` field is pending until a human confirms all in-scope records have been coded, including a genuinely empty response; set it to reviewed only after that check. The workflow rejects completed but unreviewed responses. A completed response is not necessarily an accurate response.
+The configuration identifies the study and its target resource. For example, the synthetic study uses:
 
-`resources.tsv` includes the target and all resources observed in the input, with per-stratum completed response denominators. `evidence.tsv` records counts for relevance, claim and citation verdicts by resource and stratum; absent verdict rows represent zero coded instances, not absence of missing data. Calculate rates using all verdict counts for the same measure and stratum.
+```json
+{
+  "study": "synthetic",
+  "target_resource_id": "FICTIVE"
+}
+```
 
-The citation table uses one row per citation–claim relationship, not one row per unique URL. If a source is reused across claims, evaluate each relationship separately. Record source existence and access conditions in evidence notes.
+Use a consistent resource identifier for the target throughout the coded tables, such as `CDI` for the CDI evaluation.
 
-## Human–AI–Human workflow
+## 2. Data dictionary
 
-1. Human: define question, sampling design, prompts and evidence rubric.
-2. AI: generate responses under the specified conditions.
-3. Human: preserve responses, code and independently verify evidence.
-4. Python: compute reproducible summaries.
-5. Human: check calculations, explain results and disclose limitations.
+### prompts.tsv
+
+| Column | Description |
+|---|---|
+| `prompt_id` | Unique identifier for the exact prompt |
+| `category` | Conceptual group of related prompts |
+| `variant` | Wording variant within the category, such as A or B |
+| `text` | Complete prompt as submitted |
+
+Do not silently change prompt wording after collection starts.
+
+### runs.tsv
+
+| Column | Description |
+|---|---|
+| `run_id` | Unique execution identifier |
+| `prompt_id` | Matching prompt identifier |
+| `platform` | AI assistant or simulated system |
+| `repeat` | Repetition identifier within the prompt and platform |
+| `status` | `completed`, `failed`, or `pending` |
+| `timestamp` | Collection date and time, including time zone |
+| `model` | Model label as displayed or documented |
+| `search_mode` | Search configuration or mode used |
+| `raw_path` | Path to the original response, relative to the study folder |
+| `notes` | Settings, deviations, collection context or failure details |
+| `review_status` | `pending` or `reviewed` |
+
+The combination of prompt, platform, and repeat must also be unique.
+
+A completed run is an executed prompt with a preserved response. Mark the review status as reviewed only after checking that all in-scope records have been coded. This includes genuinely empty responses with no resources to code. The analysis rejects completed but unreviewed runs.
+
+A failed or pending run is not evidence that a resource was absent.
+
+### mentions.tsv
+
+| Column | Description |
+|---|---|
+| `run_id` | Matching completed run |
+| `resource_id` | Stable identifier for the resource |
+| `recommended` | `yes` if recommended, otherwise `no` |
+| `rank` | First recommendation position as a positive integer when ordered. Leave blank for unranked mentions or recommendations. |
+| `relevance` | `relevant`, `not_relevant`, or `unclear` |
+
+Keep one row per run and resource. Normalize aliases consistently so multiple mentions of the same provider do not inflate its frequency. A mention is not necessarily a recommendation. Relevance is assessed against the requirements of the prompt.
+
+### claims.tsv
+
+| Column | Description |
+|---|---|
+| `claim_id` | Unique claim identifier |
+| `run_id` | Matching completed run |
+| `resource_id` | Resource described by the claim |
+| `claim` | One independently assessable factual statement |
+| `verdict` | `supported`, `contradicted`, or `unclear` |
+| `evidence` | Dated source, relevant evidence, and basis for the verdict |
+| `reviewer` | Reviewer identifier |
+
+Split compound statements into atomic claims. A factual claim should be supported or contradicted using independent reference evidence, not merely another AI response.
+
+### citations.tsv
+
+| Column | Description |
+|---|---|
+| `citation_id` | Unique citation–claim record identifier |
+| `run_id` | Matching completed run |
+| `claim_id` | Related claim within the same run |
+| `url` | Original URL cited in the response |
+| `verdict` | `supports`, `does_not_support`, or `unclear` |
+| `evidence` | Source existence, access conditions, and claim-specific evidence |
+| `reviewer` | Reviewer identifier |
+
+A single source may be cited for several claims. Evaluate each citation–claim relationship separately, even when the URL is the same. Record missing citations as absence of a citation, not as fabricated URLs. An inaccessible source may require an unclear verdict.
+
+## 3. Relationships between inputs
+
+```text
+prompts.tsv
+    |
+    +-- runs.tsv
+          |
+          +-- raw/ (original response per completed run)
+          |
+          +-- mentions.tsv
+          |
+          +-- claims.tsv
+                |
+                +-- citations.tsv
+```
+
+All coded records must refer to a completed run. Every citation must refer to a claim from that same run. The run ID allows a reviewer to trace coded records back to the original response.
+
+## 4. Validation checks
+
+| Check | Performed by the workflow |
+|---|---|
+| Nonblank and unique keys for prompts, runs, claims, citations, and run/resource pairs | Yes |
+| Unique prompt/platform/repetition combination | Yes |
+| Valid prompt and run links | Yes |
+| Allowed run statuses and review statuses | Yes |
+| Nonempty original response file within study folder for completed runs | Yes |
+| Nonempty timestamp, model, search mode, and raw response path for completed runs | Yes |
+| Completed runs marked reviewed | Yes |
+| Allowed recommendation and relevance labels, and positive integer ranks only on recommendations | Yes |
+| Allowed claim and citation verdicts, evidence and reviewer fields | Yes |
+| Citation linked to a claim in the same run | Yes |
+
+A successful validation does not establish factual truth. Human reviewers must additionally check:
+
+- Exact prompts and collection settings against the frozen protocol.
+- Completeness and fidelity of coding against the original responses.
+- Resource aliases, claim boundaries, and interpretation of rank.
+- Actual source existence, claim accuracy, citation support, and relevance.
+- Consistency of review judgments and disclosure of disagreements.
+
+## 5. Evaluation measures
+
+Use comparable groups defined by platform and exact prompt. Report counts and denominators with all proportions.
+
+| Measure | Numerator | Denominator |
+|---|---|---|
+| Target mention rate | Completed responses mentioning target | Completed responses |
+| Target recommendation rate | Completed responses recommending target | Completed responses |
+| Relevance proportion | Recommendations with selected relevance verdict | All coded recommendations in the group |
+| Claim support proportion | Claims with supported verdict | All reviewed claims in the group |
+| Citation support proportion | Citation–claim links with supports verdict | All reviewed citation–claim links in the group |
+
+Unclear verdicts remain in their respective denominators. Report them separately. A blank rate represents an unavailable denominator, not zero percent.
+
+### Recommendation consistency
+
+For two completed repeated responses with recommendation sets $A$ and $B$, the Jaccard similarity is:
+
+$$
+J(A,B)=\frac{|A\cap B|}{|A\cup B|}
+$$
+
+For example, if $A$ contains FICTIVE and OTHER, and $B$ contains only OTHER, the intersection contains one resource and the union contains two resources. The similarity is $1/2=0.5$.
+
+Identical nonempty sets have similarity 1; disjoint nonempty sets have similarity 0. Pairs where both sets are empty are excluded because the union is empty.
+
+The workflow calculates the mean of comparable pairwise similarities within each platform and exact prompt. This describes observed recommendation-set consistency, not the accuracy of those recommendations or overall AI reliability.
+
+### Prompt sensitivity
+
+Compare results from related prompt variants within the same platform and comparable settings. Use the stratified results in `visibility.tsv`; the current script does not calculate a dedicated prompt-sensitivity statistic. Differences are descriptive and do not establish a causal effect of wording.
+
+## 6. Output files
+
+| Output | Contents |
+|---|---|
+| `summary.json` | Target, run status counts, visibility counts, relevance and evidence verdict counts |
+| `visibility.tsv` | Scheduled and completed runs, target counts and rates, comparable pair count, and mean Jaccard similarity |
+| `resources.tsv` | Observed resources and target, with recommendation counts and rates by prompt and platform |
+| `evidence.tsv` | Relevance, claim and citation verdict counts by prompt, platform, resource and measure |
+| `visibility.svg` | Target recommendation frequency |
+| `claims.svg` | Overall factual claim verdict counts |
+| `consistency.svg` | Mean pairwise recommendation-set similarity |
+
+The evidence table contains observed verdict counts. An absent verdict row means no recorded instance of that verdict, not proof that coding was complete. Compute proportions within the same measure and comparison group; do not combine claim, citation, and relevance denominators.
+
+## 7. Independent verification
+
+From the main project folder, run:
+
+```bash
+python scripts/python/verify_results.py data/synthetic results/synthetic
+```
+
+Use the corresponding input and output directories for the other examples. The verification script independently reproduces selected overall counts, verdict counts, stratified recommendation rates and Jaccard similarities. It does not independently audit every output table, verify cited websites, or establish coding completeness.
+
+For a defensible study, independently recalculate selected results from the original coded tables and manually verify a sample of the evidence against the original responses and reference sources. Document discrepancies and rerun the analysis after transparent corrections.
+
+## 8. Human–AI–Human workflow
+
+```{mermaid}
+%%| fig-cap: "Human judgment before, during, and after the evaluation of AI responses."
+flowchart TD
+    A["Human: Define question and protocol"] --> B["AI: Generate responses"]
+    B --> C["Human: Preserve responses and check evidence"]
+    C --> D["Python: Calculate evaluation measures"]
+    D --> E["Human: Verify results and explain limitations"]
+```
+
+The analytical workflow may be reproducible without the original AI responses being exactly reproducible. Model versions, retrieval systems, personalization, wording, and collection time may affect the responses obtained. Preserve the original evidence and disclose these limitations in the report.
