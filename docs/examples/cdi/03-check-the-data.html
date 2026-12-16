@@ -322,7 +322,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#check-the-real-data" id="toc-check-the-real-data" class="nav-link active" data-scroll-target="#check-the-real-data">Check the real data</a></li>
+  <li><a href="#reconcile-the-schedule" id="toc-reconcile-the-schedule" class="nav-link active" data-scroll-target="#reconcile-the-schedule">1. Reconcile the schedule</a></li>
+  <li><a href="#audit-the-coding-and-evidence" id="toc-audit-the-coding-and-evidence" class="nav-link" data-scroll-target="#audit-the-coding-and-evidence">2. Audit the coding and evidence</a></li>
+  <li><a href="#run-the-automated-checks" id="toc-run-the-automated-checks" class="nav-link" data-scroll-target="#run-the-automated-checks">3. Run the automated checks</a></li>
   </ul>
 </nav>
     </div>
@@ -348,21 +350,56 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="check-the-real-data" class="level2">
-<h2 class="anchored" data-anchor-id="check-the-real-data">Check the real data</h2>
-<p>Before running the analysis, inspect all input files against the frozen protocol.</p>
+<p>Before calculating rates, check that the run log accounts for the planned baseline and that every coded observation can be traced to an original response or dated evidence.</p>
+<section id="reconcile-the-schedule" class="level2">
+<h2 class="anchored" data-anchor-id="reconcile-the-schedule">1. Reconcile the schedule</h2>
+<p>Compare <code>data/cdi/runs.tsv</code> with the frozen protocol and <code>prompts.tsv</code>. The bundled baseline has 72 unique scheduled runs, with three repetitions for each of the 24 exact prompt–platform combinations. Keep each planned run visible in the log, including failures and outstanding runs.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Run status</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Completed</td>
+<td>The original response is saved and readable. Confirm the timestamp, model label, search mode, and any deviations against the collection record. Review the coding before marking the run <code>reviewed</code>.</td>
+</tr>
+<tr class="even">
+<td>Failed</td>
+<td>Record the reason in the run notes. Check that the run has no coded mention, claim, or citation rows.</td>
+</tr>
+<tr class="odd">
+<td>Pending</td>
+<td>Account for the outstanding run and keep its coded tables empty.</td>
+</tr>
+</tbody>
+</table>
+<p>For example, look up <code>T-A-1-1</code> in <code>runs.tsv</code> and match it to <code>T-A</code> in <code>prompts.tsv</code>. Once collected, check the original wording and settings against the protocol. A valid completed response with zero recommendations counts in the denominator after review. Failed and pending runs stay in the coverage summary and are excluded from recommendation rates.</p>
+</section>
+<section id="audit-the-coding-and-evidence" class="level2">
+<h2 class="anchored" data-anchor-id="audit-the-coding-and-evidence">2. Audit the coding and evidence</h2>
+<p>For each completed run, open its <code>raw_path</code> and trace the reviewed records back to that response.</p>
 <ul>
-<li>Confirm all 72 scheduled rows remain present and unique.</li>
-<li>Check that model labels, search settings and timestamps are truthful; record unknowns explicitly in notes.</li>
-<li>Confirm raw response files and cited URLs are preserved.</li>
-<li>Check resource aliases and duplicate mentions consistently across platforms.</li>
-<li>Verify each evidence verdict against saved reference evidence. Record inaccessible sources as unclear when existence or support cannot be determined.</li>
-<li>Check the human coding review status and second-review sample. Resolve disagreements transparently.</li>
-<li>Document all failed and pending runs, rather than deleting them.</li>
+<li><strong>Mentions.</strong> Apply provider aliases consistently. Confirm that each provider appears once per run and that a recommendation, its rank, and its relevance are coded according to the prompt and rubric.</li>
+<li><strong>Claims.</strong> Check that each factual statement can be assessed independently. Match each verdict to a dated source and record what the source establishes. Use <code>unclear</code> when the available evidence cannot resolve a claim.</li>
+<li><strong>Citations.</strong> Check the original URL and its relationship to the claim. If a source is inaccessible and support cannot be assessed, document the access issue and record the verdict as <code>unclear</code>.</li>
+<li><strong>Review.</strong> Where a second review was planned and feasible, record its scope and log disagreements in the review log. Change the run to <code>reviewed</code> only after the in-scope records have been checked, including any response with no records to code.</li>
 </ul>
-<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/run_workflow.py data/cdi results/cdi</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>With the untouched scaffold this reports 72 pending and no completed responses; rates are blank. Once collection and coding are complete, run the same command.</p>
-<p>A protocol deviation is not necessarily grounds to discard a response. Retain it, explain its impact and distinguish comparable strata before pooling.</p>
+<p>Record model or search-setting changes alongside the affected runs. Assess comparability before combining or comparing results from different conditions.</p>
+</section>
+<section id="run-the-automated-checks" class="level2">
+<h2 class="anchored" data-anchor-id="run-the-automated-checks">3. Run the automated checks</h2>
+<p>From the project root, with the virtual environment active:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/run_workflow.py data/cdi results/cdi-check</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The script validates identifiers and links, run and review statuses, completed-run metadata, saved response paths, and allowed codes before writing summaries. Use the error and record ID to locate and resolve input problems. Keep the review decisions traceable to the underlying evidence.</p>
+<p>With the bundled inputs, the command reports <strong>72 pending runs and zero completed runs</strong>. Recommendation rates are blank. That output checks the shape of the baseline schedule. Once responses are collected and reviewed, run the same command and reconcile the completed counts with the collection log before proceeding.</p>
+<p>See <a href="../../99-inputs-and-checks.html">Inputs and checks</a> for the full validation rules. Then continue to <a href="../../examples/cdi/04-run-the-analysis.html">Run the analysis</a>.</p>
 
 
 </section>

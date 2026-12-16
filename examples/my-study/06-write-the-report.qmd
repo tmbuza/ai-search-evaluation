@@ -1,11 +1,48 @@
 # Write the report
 
-## Write the report
+Write a report that answers the question you defined at the start and gives another researcher enough detail to trace and recalculate your main result.
 
-Copy the report template into reports/ and complete it with your actual outputs. Include enough detail for another researcher to follow the same protocol and recalculate the metrics from the saved coded records.
+## 1. Create the report
 
-Document the question, design, collection settings, evidence rubric, results, verification, limitations, investigator relationship and AI use. Include the raw-response availability and privacy restrictions.
+From the project root, copy the shared template:
 
-Reflect on what the results do and do not establish. If comparing a later study wave, retain the baseline and make changes explicit.
+```bash
+mkdir -p reports
+cp -n templates/report.qmd reports/my-study-report.qmd
+```
 
-**CDI mentorship:** bring your question, data structure, preliminary outputs and one independently verified result to a mentorship discussion.
+Give the report a title that identifies the topic and evaluation. Under **Question**, use the same question as in [Define the question](00-define-the-question.qmd). Under **Design and collection**, describe the audience, eligibility criteria, exact prompts, platforms and model labels, search settings, collection window, and planned and completed repeats. Record your protocol and script versions and explain any deviations or exclusions.
+
+## 2. Present the findings with evidence
+
+Start with the primary measure you selected in [Preview the analysis](01-preview-the-analysis.qmd). Give the exact prompt and platform, the applicable counts, and the output file or figure that supports the finding.
+
+| Finding | What to show |
+|---|---|
+| Recommendation consistency | Mean Jaccard similarity, number of comparable pairs, number of completed responses, and the group from `visibility.tsv`. |
+| Resource visibility | Mention or recommendation counts and completed-response denominators from `visibility.tsv` or `resources.tsv`, as appropriate. Identify whether the prompt named the provider. |
+| Relevance, factual accuracy, and citation support | Verdict counts and denominators for each measure from `evidence.tsv`. Include unclear cases and refer to selected coded records and dated evidence. |
+
+For the SQL planning example, a sentence answering the primary question could take this form:
+
+> For [exact prompt ID] on [platform], the mean recommendation-set similarity was [value] across [number] comparable pairs from [number] completed responses. Of [number] coded recommendations in this group, [number] met the criteria for free beginner SQL instruction with practice exercises, and [number] remained unclear.
+
+Replace the brackets with verified results. Where a measure is unavailable, report why and show the available coverage counts.
+
+## 3. Show what you independently checked
+
+Under **Independent verification**, identify one exact prompt and platform you checked, the run IDs included, and the calculation you reproduced. For an evidence audit, identify the coded records and dated sources you reviewed. Describe any corrections and whether you regenerated and rechecked the outputs afterward.
+
+## 4. Explain the results within the study's scope
+
+Separate the observation from its interpretation. For example, a higher similarity score describes greater overlap in the recommendations for the sampled responses. Explain separately what the relevance checks say about whether those resources meet the learner's needs.
+
+State the limitations that affect your interpretation, such as limited repeats, missing responses, inaccessible sources, changes in model or search settings, or a narrow collection window. Keep comparisons tied to the prompts and conditions actually studied.
+
+## 5. Document investigator involvement, AI use, and access
+
+Disclose any relationship you have with evaluated providers and describe the review process. If AI assisted with coding, writing, or editing, record its role and the checks you performed. State where readers can access the prompt list, coded tables, protocol, and outputs. Explain any privacy restrictions on sharing the original responses or supporting records.
+
+Under **Next steps**, note what the evidence suggests examining in a future study. Archive the baseline and label any later collection as a separate wave. Record changes to the prompts, platforms, or settings so readers can assess comparability.
+
+**CDI mentorship.** Bring your question, input structure, preliminary outputs, and one independently verified result to a mentorship discussion.

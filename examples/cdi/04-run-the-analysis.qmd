@@ -1,22 +1,51 @@
 # Run the analysis
 
-## Run the CDI evaluation
+After collecting and reviewing the baseline responses, use the coded inputs to calculate recommendation rates, summarize evidence verdicts, and compare repeated responses. The scripts work from the saved tables and response files.
 
-After collecting and reviewing the responses:
+## 1. Generate the result tables
+
+From the project root, with the virtual environment active, run:
 
 ```bash
 python scripts/python/run_workflow.py data/cdi results/cdi
+```
+
+The script repeats the input checks and writes the following files to `results/cdi/`.
+
+| File | What to examine |
+|---|---|
+| `summary.json` | Overall run status, target counts, and verdict totals. The verdict totals include all coded providers. |
+| `visibility.tsv` | CDI mention and recommendation rates, completed denominators, and recommendation-set similarity by platform and exact prompt. |
+| `resources.tsv` | Recommendation counts and rates for CDI and the other providers represented in the inputs. |
+| `evidence.tsv` | Relevance, claim, and citation verdict counts by platform, exact prompt, and resource. |
+
+With the bundled schedule, the script reports 72 pending runs and zero completed runs. A blank rate indicates that a group has no completed responses. After collection, a rate of zero indicates that completed responses were available and none met the measure being reported.
+
+## 2. Trace one result through the tables
+
+Start with `T-A` on one platform. Find its row in `visibility.tsv` and read these fields together:
+
+1. `scheduled` and `completed` show how much of the planned group was collected.
+2. `target_mentions` and `target_recommendations` distinguish responses that mention CDI from those that recommend it.
+3. `recommendation_rate` divides target recommendations by completed responses. Report the numerator and denominator with the rate.
+4. `mean_jaccard` summarizes overlap in full recommendation sets across repeats. Read it alongside `comparable_pairs`.
+
+Next, find the same prompt and platform in `resources.tsv` to see which other providers were recommended. In `evidence.tsv`, filter to `resource_id = CDI` and review each measure separately. For example, compute the CDI claim support proportion using supported CDI claims over all reviewed CDI claims in that group, including unclear verdicts.
+
+Compare `T-A` and `T-B` within the same platform when collection conditions are comparable. Keep direct prompts separate from indirect discovery prompts when interpreting results. If model or search settings varied within a group, document the difference. The existing outputs group by platform and exact prompt, so they do not automatically account for those setting differences.
+
+## 3. Generate and read the figures
+
+```bash
 python scripts/python/plot_results.py results/cdi assets/figures/cdi
 ```
 
-The analysis operates on coded records, not the live websites. This separates data collection, human judgment and reproducible calculations.
+| Figure | What it shows |
+|---|---|
+| `visibility.svg` | CDI recommendation frequency by platform and prompt. |
+| `claims.svg` | Overall factual claim verdict counts across providers. Use `evidence.tsv` for CDI-specific verdicts. |
+| `consistency.svg` | Mean Jaccard similarity for comparable pairs within each platform and prompt. |
 
-Open visibility.tsv and compare exact prompts within each platform. Direct naming is reported separately from indirect discovery. Use resources.tsv to compare the observed resources without assuming the full population of possible providers is represented.
+The plots display unavailable values while the baseline remains pending. For the report, use figures supported by collected data and keep the associated counts, denominators, and conditions visible.
 
-Read evidence.tsv to distinguish target-specific evidence from other resources and group results. Use the summary to display claim and citation counts, relevance and response coverage. Keep missing or unclear evidence visible.
-
-Compare paired wording variants only when scope and platform settings are comparable. Do not treat repeated answers from the same model as independent samples of all AI searches.
-
-::: {.callout-note}
-If all runs are pending, the scripts produce no observed findings. The plots explicitly mark missing denominators as unavailable. Do not publish an empty chart as measured CDI performance.
-:::
+Continue to [Verify and explain](05-verify-and-explain.qmd) to reproduce selected calculations independently and check the supporting evidence.

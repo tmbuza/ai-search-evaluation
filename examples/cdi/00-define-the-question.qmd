@@ -1,24 +1,55 @@
 # Define the question
 
+This case study applies the evaluation workflow to Complex Data Insights (CDI), a provider of educational resources in data science and bioinformatics. It examines whether AI assistants find CDI when answering relevant questions, how they describe its resources, and how consistently those descriptions and recommendations appear across repeated queries.
+
+::: {.callout-note}
 ## One question throughout
 
 How accurately, consistently, and appropriately do AI assistants discover, describe, and recommend Complex Data Insights (CDI) and its educational resources?
+:::
 
-CDI is the target, not the only resource worth recommending. The purpose is evaluation, not promotion.
+## 1. Decide what each prompt can tell us
 
-## Study design
+The eight prompts in `data/cdi/prompts.tsv` cover four categories. Each category has two predefined wording variants.
 
-| Category | Purpose |
-|---|---|
-| Direct | Describe CDI when named explicitly |
-| Domain | Discover resources for bioinformatics and data science |
-| Task | Discover AI-assisted R microbiome worked examples |
-| Comparative | Compare independent educational resources and mentorship |
+| Category | Prompt IDs | What the responses help assess |
+|---|---|---|
+| Direct | D-A, D-B | How accurately assistants describe CDI and its educational resources when named. |
+| Domain | G-A, G-B | Whether CDI appears when learners ask for free practical bioinformatics and data science resources. |
+| Task | T-A, T-B | Whether CDI appears when learners ask for AI-assisted worked examples for microbiome analysis in R, and whether the recommendations fit that task. |
+| Comparative | C-A, C-B | Whether CDI appears in comparisons of independent bioinformatics learning and mentorship providers, and how its offerings are represented. |
 
-Use ChatGPT, Gemini and Perplexity, two fixed variants per category, and three repetitions per variant. This produces 72 scheduled runs. Direct prompts are not an unprompted discoverability test.
+Use direct responses to assess descriptions of a named provider. Use the domain, task, and comparative prompts to examine unprompted discovery. Report results for these categories separately so that explicitly naming CDI does not inflate its unprompted discovery rate.
 
-Before collection, review and freeze `templates/protocol.md`. Establish comparator inclusion criteria, dated reference evidence, coding rules and a second-review plan. Do not change CDI's site during the baseline window.
+## 2. Define what to measure
+
+- **Discoverability and recommendation frequency.** Count responses that mention CDI and responses that recommend it. Use completed, reviewed responses to the same prompt on the same platform as the denominator.
+- **Relevance.** Assess whether a recommendation fits the specific request, including any stated topic, tool, or learning format.
+- **Factual accuracy and citation support.** Check each description against dated reference evidence. Assess separately whether the source cited in the answer supports the associated claim.
+- **Consistency and prompt sensitivity.** Compare recommendation sets across repeats of the same prompt. Examine differences between variants within a platform and report them descriptively.
+
+A single response can mention CDI, recommend another provider, and contain claims about both. Code these observations separately.
+
+## 3. Confirm the baseline design
+
+The planned baseline uses ChatGPT, Gemini, and Perplexity. Each platform has three scheduled runs per exact prompt.
+
+| Run type | Exact prompts | Runs per platform | Total planned runs |
+|---|---:|---:|---:|
+| Direct | 2 | 6 | 18 |
+| Indirect | 6 | 18 | 54 |
+| **Total** | **8** | **24** | **72** |
+
+These counts describe the schedule in `data/cdi/runs.tsv`. Report the completed counts once the responses have been collected and reviewed. Record platform, model and search settings, collection time, and any differences that affect comparability.
+
+## 4. Set the rules before collecting responses
+
+Review `templates/protocol.md` and record the version used for the baseline. Fix the prompt wording and schedule, define eligibility criteria for comparable providers, and save dated evidence for the offerings under review. Define how to handle aliases, ranks, and uncertain verdicts. Where feasible, agree in advance on a sample for second review.
 
 ::: {.callout-important}
-CDI owns the site being evaluated. Record this relationship and retain unfavorable findings. Non-discovery does not establish low educational quality.
+CDI owns the site under evaluation. Disclose that relationship, apply the same evidence rules to CDI and other providers, and retain favorable and unfavorable observations. Interpret an absence as a result for the observed prompts and collection conditions.
 :::
+
+Keep the baseline collection window stable. Record site changes and later evaluations as a separate wave so readers can see what changed between collections.
+
+Continue to [Preview the analysis](01-preview-the-analysis.qmd) to see how results will be organized once the baseline data are available.

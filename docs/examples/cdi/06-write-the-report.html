@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -287,8 +322,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#report-the-baseline" id="toc-report-the-baseline" class="nav-link active" data-scroll-target="#report-the-baseline">Report the baseline</a></li>
-  <li><a href="#draw-defensible-conclusions" id="toc-draw-defensible-conclusions" class="nav-link" data-scroll-target="#draw-defensible-conclusions">Draw defensible conclusions</a></li>
+  <li><a href="#create-the-report" id="toc-create-the-report" class="nav-link active" data-scroll-target="#create-the-report">1. Create the report</a></li>
+  <li><a href="#report-results-with-their-denominators" id="toc-report-results-with-their-denominators" class="nav-link" data-scroll-target="#report-results-with-their-denominators">2. Report results with their denominators</a></li>
+  <li><a href="#document-verification-and-interpretation" id="toc-document-verification-and-interpretation" class="nav-link" data-scroll-target="#document-verification-and-interpretation">3. Document verification and interpretation</a></li>
+  <li><a href="#disclose-investigator-involvement-and-ai-use" id="toc-disclose-investigator-involvement-and-ai-use" class="nav-link" data-scroll-target="#disclose-investigator-involvement-and-ai-use">4. Disclose investigator involvement and AI use</a></li>
   </ul>
 </nav>
     </div>
@@ -314,26 +351,71 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="report-the-baseline" class="level2">
-<h2 class="anchored" data-anchor-id="report-the-baseline">Report the baseline</h2>
-<p>Use <code>templates/report.qmd</code> to create <code>reports/cdi-baseline.qmd</code>. Populate it only after collecting and reviewing evidence.</p>
-<p>Include:</p>
-<ol type="1">
-<li>Question, ownership disclosure and frozen protocol version.</li>
-<li>Dates, prompt categories, platform/model labels, settings, planned and completed runs.</li>
-<li>Target visibility by category and platform, separating direct from indirect prompts.</li>
-<li>Relevance, factual claims and citation evidence, with counts and uncertainty.</li>
-<li>Repeat consistency and descriptive wording differences.</li>
-<li>Independent checks, discrepancies and limitations.</li>
-<li>AI use and decision log.</li>
-</ol>
+<p>Use this chapter to prepare a baseline report that connects every finding to the prompt, response, and evidence behind it. The bundled schedule can document the study design. Populate the results once the corresponding responses have been collected, coded, and reviewed.</p>
+<section id="create-the-report" class="level2">
+<h2 class="anchored" data-anchor-id="create-the-report">1. Create the report</h2>
+<p>From the project root, copy the template:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> reports</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> <span class="at">-n</span> templates/report.qmd reports/cdi-baseline.qmd</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Open the copy and give it a title such as “CDI baseline evaluation of AI recommendations.” Record the study question as defined in <a href="../../examples/cdi/00-define-the-question.html">Step 1</a>, the protocol version, and the collection window.</p>
+<p>Under <strong>Design and collection</strong>, list the exact prompts or their IDs, the platforms and model labels, and the search settings used. Report scheduled, completed, failed, and pending runs. The planned baseline has 72 runs, including 18 direct and 54 indirect runs. Use the run log to report how many were actually collected under each condition.</p>
 </section>
-<section id="draw-defensible-conclusions" class="level2">
-<h2 class="anchored" data-anchor-id="draw-defensible-conclusions">Draw defensible conclusions</h2>
-<p>Avoid claims such as “CDI ranks first” unless a predefined ranking method and sufficient evidence justify them. Instead report observed frequencies with denominators and conditions.</p>
-<p>Example sentence structure: “Among [n] completed responses to [prompt group] on [platform], CDI was recommended in [k]. Of [m] reviewed claims, [s] were supported and [u] remained unclear.”</p>
-<p>Do not fill the brackets with hypothetical CDI results.</p>
-<p>After the baseline is archived, identify evidence-supported improvements. A subsequent wave should preserve the original protocol or explicitly document changes.</p>
+<section id="report-results-with-their-denominators" class="level2">
+<h2 class="anchored" data-anchor-id="report-results-with-their-denominators">2. Report results with their denominators</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Finding</th>
+<th>Evidence to cite in the report</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>How assistants describe CDI when named</td>
+<td>Reviewed direct-prompt response excerpts and dated sources for the associated claims</td>
+</tr>
+<tr class="even">
+<td>How often CDI appears or is recommended when the provider is open</td>
+<td><code>visibility.tsv</code>, with completed counts by exact prompt and platform</td>
+</tr>
+<tr class="odd">
+<td>Which providers are recommended and how well they fit the request</td>
+<td><code>resources.tsv</code> for frequencies and <code>evidence.tsv</code> for relevance verdicts</td>
+</tr>
+<tr class="even">
+<td>Which claims and citations are supported</td>
+<td><code>evidence.tsv</code> for verdict counts and record IDs from <code>claims.tsv</code> and <code>citations.tsv</code> for traceable examples</td>
+</tr>
+<tr class="odd">
+<td>How consistent repeated recommendations are</td>
+<td>Mean Jaccard similarity and comparable-pair counts from <code>visibility.tsv</code></td>
+</tr>
+</tbody>
+</table>
+<p>Keep direct and indirect prompts separate. Distinguish mentions from recommendations and keep unclear verdicts visible. Use the appropriate denominator for each measure: completed responses for visibility, reviewed claims for factual accuracy, and reviewed citation–claim relationships for citation support.</p>
+<p>Use the following sentence structures and replace the bracketed fields with verified values:</p>
+<blockquote class="blockquote">
+<p>CDI was recommended in [k] of [n] completed responses to [exact prompt ID] on [platform] during [collection window].</p>
+</blockquote>
+<blockquote class="blockquote">
+<p>Of [m] reviewed factual claims about CDI in [group], [s] were supported, [c] were contradicted, and [u] remained unclear. Claim [ID] was assessed against [dated reference evidence].</p>
+</blockquote>
+<p>If a group has no completed responses, report its coverage and mark the rate unavailable. Report any published comparison in terms of the observed prompts and platforms.</p>
+</section>
+<section id="document-verification-and-interpretation" class="level2">
+<h2 class="anchored" data-anchor-id="document-verification-and-interpretation">3. Document verification and interpretation</h2>
+<p>Under <strong>Independent verification</strong>, record which group you recalculated, which runs were included, which claim or citation records you checked, and how any discrepancies were resolved. Identify the saved outputs and dated evidence that a reviewer would need to reproduce the checks.</p>
+<p>Under <strong>Interpretation and limitations</strong>, separate the observed pattern from possible explanations. Prompt wording, retrieval settings, platform or model changes, collection time, and the small number of repeats can all affect the results. A finding about CDI’s visibility applies to the observed conditions. Any broader inference requires evidence from additional prompts or collection waves.</p>
+</section>
+<section id="disclose-investigator-involvement-and-ai-use" class="level2">
+<h2 class="anchored" data-anchor-id="disclose-investigator-involvement-and-ai-use">4. Disclose investigator involvement and AI use</h2>
+<p>State CDI’s role as owner of the site being evaluated. Describe the review process, including any independent second review, its scope, and how disagreements were handled. Report any AI assistance with coding or drafting and identify which evidence, calculations, and interpretations were human-checked.</p>
+<p>Under <strong>Next steps</strong>, record any improvements justified by the evidence and archive the baseline date, protocol, run log, and outputs. Use a separately labeled wave for a follow-up evaluation and document changes in conditions before interpreting differences.</p>
+<p>Continue to <a href="../../examples/my-study/00-define-the-question.html">My study</a> to adapt the workflow to a new target or domain.</p>
 
 
 </section>

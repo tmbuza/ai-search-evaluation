@@ -1,25 +1,50 @@
 # Write the report
 
-## Report the baseline
+Use this chapter to prepare a baseline report that connects every finding to the prompt, response, and evidence behind it. The bundled schedule can document the study design. Populate the results once the corresponding responses have been collected, coded, and reviewed.
 
-Use `templates/report.qmd` to create `reports/cdi-baseline.qmd`. Populate it only after collecting and reviewing evidence.
+## 1. Create the report
 
-Include:
+From the project root, copy the template:
 
-1. Question, ownership disclosure and frozen protocol version.
-2. Dates, prompt categories, platform/model labels, settings, planned and completed runs.
-3. Target visibility by category and platform, separating direct from indirect prompts.
-4. Relevance, factual claims and citation evidence, with counts and uncertainty.
-5. Repeat consistency and descriptive wording differences.
-6. Independent checks, discrepancies and limitations.
-7. AI use and decision log.
+```bash
+mkdir -p reports
+cp -n templates/report.qmd reports/cdi-baseline.qmd
+```
 
-## Draw defensible conclusions
+Open the copy and give it a title such as “CDI baseline evaluation of AI recommendations.” Record the study question as defined in [Step 1](00-define-the-question.qmd), the protocol version, and the collection window.
 
-Avoid claims such as “CDI ranks first” unless a predefined ranking method and sufficient evidence justify them. Instead report observed frequencies with denominators and conditions.
+Under **Design and collection**, list the exact prompts or their IDs, the platforms and model labels, and the search settings used. Report scheduled, completed, failed, and pending runs. The planned baseline has 72 runs, including 18 direct and 54 indirect runs. Use the run log to report how many were actually collected under each condition.
 
-Example sentence structure: “Among [n] completed responses to [prompt group] on [platform], CDI was recommended in [k]. Of [m] reviewed claims, [s] were supported and [u] remained unclear.”
+## 2. Report results with their denominators
 
-Do not fill the brackets with hypothetical CDI results.
+| Finding | Evidence to cite in the report |
+|---|---|
+| How assistants describe CDI when named | Reviewed direct-prompt response excerpts and dated sources for the associated claims |
+| How often CDI appears or is recommended when the provider is open | `visibility.tsv`, with completed counts by exact prompt and platform |
+| Which providers are recommended and how well they fit the request | `resources.tsv` for frequencies and `evidence.tsv` for relevance verdicts |
+| Which claims and citations are supported | `evidence.tsv` for verdict counts and record IDs from `claims.tsv` and `citations.tsv` for traceable examples |
+| How consistent repeated recommendations are | Mean Jaccard similarity and comparable-pair counts from `visibility.tsv` |
 
-After the baseline is archived, identify evidence-supported improvements. A subsequent wave should preserve the original protocol or explicitly document changes.
+Keep direct and indirect prompts separate. Distinguish mentions from recommendations and keep unclear verdicts visible. Use the appropriate denominator for each measure: completed responses for visibility, reviewed claims for factual accuracy, and reviewed citation–claim relationships for citation support.
+
+Use the following sentence structures and replace the bracketed fields with verified values:
+
+> CDI was recommended in [k] of [n] completed responses to [exact prompt ID] on [platform] during [collection window].
+
+> Of [m] reviewed factual claims about CDI in [group], [s] were supported, [c] were contradicted, and [u] remained unclear. Claim [ID] was assessed against [dated reference evidence].
+
+If a group has no completed responses, report its coverage and mark the rate unavailable. Report any published comparison in terms of the observed prompts and platforms.
+
+## 3. Document verification and interpretation
+
+Under **Independent verification**, record which group you recalculated, which runs were included, which claim or citation records you checked, and how any discrepancies were resolved. Identify the saved outputs and dated evidence that a reviewer would need to reproduce the checks.
+
+Under **Interpretation and limitations**, separate the observed pattern from possible explanations. Prompt wording, retrieval settings, platform or model changes, collection time, and the small number of repeats can all affect the results. A finding about CDI’s visibility applies to the observed conditions. Any broader inference requires evidence from additional prompts or collection waves.
+
+## 4. Disclose investigator involvement and AI use
+
+State CDI’s role as owner of the site being evaluated. Describe the review process, including any independent second review, its scope, and how disagreements were handled. Report any AI assistance with coding or drafting and identify which evidence, calculations, and interpretations were human-checked.
+
+Under **Next steps**, record any improvements justified by the evidence and archive the baseline date, protocol, run log, and outputs. Use a separately labeled wave for a follow-up evaluation and document changes in conditions before interpreting differences.
+
+Continue to [My study](../my-study/00-define-the-question.qmd) to adapt the workflow to a new target or domain.

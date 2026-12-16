@@ -1,20 +1,42 @@
 # Verify and explain
 
-## Verify independently
+Verify two things before reporting the baseline. First, check that the results can be reproduced from the coded data. Then check that the coding reflects the original responses and reference evidence.
+
+## 1. Verify the saved results
+
+From the project root, after [running the analysis](04-run-the-analysis.qmd), run:
 
 ```bash
 python scripts/python/verify_results.py data/cdi results/cdi
 ```
 
-Select one completed stratum and independently count how many responses mention and recommend CDI. Compare with visibility.tsv. For a set of three repeats, list the resources in each response and calculate the three pairwise Jaccard values.
+The script independently recomputes selected completed-run counts, overall target visibility and verdict totals, and recommendation rates and mean Jaccard similarity for each platform and exact prompt. A passing check confirms agreement with the input tables for those calculations. The bundled pending schedule can pass this check with zero completed runs. The remaining steps require collected responses.
 
-Independently inspect a prespecified sample of original claims and citations against dated sources. Record corrections in the review log, rerun the analysis, and retain a versioned record of changes.
+## 2. Reproduce one group by hand
 
-## Explain rather than rank
+Choose an exact prompt and platform with completed, reviewed runs. For example, start with `T-A` on ChatGPT once those responses have been collected.
 
-- Low indirect visibility can reflect retrieval, wording, geographic context or coverage limitations.
-- Incorrect descriptions are evidence problems even if a resource is frequently named.
-- Citation existence does not prove that the cited content supports the claim.
-- Similar prompts may yield different answers; this does not establish intentional preference.
+1. In `runs.tsv`, list the completed run IDs for the group. Open each saved response and confirm which resources it recommends.
+2. Count responses that mention CDI and responses that recommend CDI. Divide each count by the completed-response denominator and compare with the corresponding row in `visibility.tsv`. Count a completed response with no recommendations in that denominator.
+3. List the distinct recommended provider IDs for each response. For each pair of completed responses, divide the number of shared providers by the number of providers in their combined set. Exclude pairs in which both sets are empty. Compare the number of eligible pairs and their mean similarity with `comparable_pairs` and `mean_jaccard`.
+4. Record the exact prompt ID, platform, run IDs, and checks you performed so another reviewer can repeat them.
 
-Document observations first, then plausible explanations and limitations. Do not claim that improving the site caused a later change without accounting for model versions, settings and time. Repeat the evaluation in a separately labeled wave.
+## 3. Verify a sample of the coded evidence
+
+Use the review sample defined in the protocol. Trace each selected record from the coded tables to the original response, then check the relevant dated evidence.
+
+| Record | Independent check |
+|---|---|
+| Resource recommendation | Confirm the provider identity, the distinction between a recommendation and a mention, and the fit to the exact prompt. |
+| Factual claim | Compare the precise claim with recorded evidence. Document which passage supports or contradicts it, or why it remains unclear. |
+| Citation–claim link | Confirm which claim the URL accompanies and whether the cited content supports it. Record access limitations. |
+
+Log discrepancies and their resolution. If a verdict or record changes, rerun the analysis, regenerate the figures, and repeat verification before reporting the revised results.
+
+## 4. Explain what the baseline supports
+
+- **Discovery and description.** Use indirect prompts to describe when CDI appeared without being named. Use direct prompts to assess how CDI was described when named. Keep the prompt, platform, and completed denominator beside the observation.
+- **Evidence quality.** Report what the resources, claims, and citations show separately. A recommendation count describes visibility, while the dated evidence supports the accuracy and citation verdicts.
+- **Differences across runs.** Discuss differences in wording, settings, and collection context as possible explanations. The baseline describes the sampled responses during a documented window. A later wave should document changes to the site, platforms, and collection conditions before making comparisons.
+
+Continue to [Write the report](06-write-the-report.qmd) to document the findings, checks, and limitations together.

@@ -1,12 +1,40 @@
 # Run the analysis
 
-## Run your evaluation
+Use the reviewed inputs from [Check the data](03-check-the-data.qmd) to calculate the measures chosen in [Preview the analysis](01-preview-the-analysis.qmd). Begin with the primary measure that answers your study question.
+
+## 1. Generate the tables and figures
+
+From the project root, with the virtual environment active, run:
 
 ```bash
 python scripts/python/run_workflow.py data/my-study results/my-study
 python scripts/python/plot_results.py results/my-study assets/figures/my-study
 ```
 
-Review summary.json, visibility.tsv, resources.tsv and evidence.tsv. Interpret the figures against the exact wording and settings used. Do not combine named and unprompted discovery rates as if they measured the same thing.
+If you use a different study folder, update the input and output paths. The plotting script reads the results folder produced by the first command.
 
-For any additional measure, define its denominator and independently verify its calculation. Keep a copy of the original pipeline and document any modifications.
+| Output | Use |
+|---|---|
+| `summary.json` | Check overall run coverage and verdict counts. |
+| `visibility.tsv` | Read target mention and recommendation counts, rates, and mean recommendation-set similarity by platform and exact prompt. |
+| `resources.tsv` | Compare recommendation counts for providers within the same platform and prompt. |
+| `evidence.tsv` | Read relevance, claim, and citation verdict counts by provider, platform, prompt, and measure. |
+| `visibility.svg` | Plot reference-provider recommendation frequency. |
+| `consistency.svg` | Plot mean pairwise recommendation-set similarity. |
+| `claims.svg` | Plot overall factual claim verdict counts. |
+
+The starter tables have no collected responses. With these inputs, the scripts produce an empty comparison table and figures showing that reviewed observations are unavailable.
+
+## 2. Read the measure that answers your question
+
+For the introductory SQL example, open `visibility.tsv` and start with `SQL-A` on your first platform. Confirm the scheduled and completed counts, then read `mean_jaccard` with `comparable_pairs`. The first describes overlap in the full recommendation sets across repeated responses. The second tells you how many pairs contributed to that mean.
+
+Repeat the same reading for `SQL-B` on the same platform. Record the exact prompt IDs, completed counts, and pair counts when describing a difference. Compare results across groups with comparable settings. The workflow groups results by platform and exact prompt, so review the run log if model or search settings varied within a group.
+
+Use `evidence.tsv` to examine whether the recommendations met the SQL criteria. Keep relevance, factual accuracy, and citation support as separate measures. If your primary question is about whether a particular provider appears, use the target mention or recommendation count and the completed-response denominator. Report direct prompts separately from prompts that leave the provider open.
+
+## 3. Preserve what you need to verify the results
+
+Keep the input version, run log, script version or Git commit, and generated tables for the study. For each figure in your report, note which table and rows support it. If you calculate an additional measure, document its unit, denominator, and handling of missing or unclear records so another person can reproduce it.
+
+Continue to [Verify and explain](05-verify-and-explain.qmd) to reproduce selected calculations and check them against the original responses.

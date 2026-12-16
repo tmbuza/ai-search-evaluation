@@ -322,7 +322,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#verify-and-explain" id="toc-verify-and-explain" class="nav-link active" data-scroll-target="#verify-and-explain">Verify and explain</a></li>
+  <li><a href="#verify-the-saved-outputs" id="toc-verify-the-saved-outputs" class="nav-link active" data-scroll-target="#verify-the-saved-outputs">1. Verify the saved outputs</a></li>
+  <li><a href="#reproduce-a-result-by-hand" id="toc-reproduce-a-result-by-hand" class="nav-link" data-scroll-target="#reproduce-a-result-by-hand">2. Reproduce a result by hand</a></li>
+  <li><a href="#check-a-sample-of-the-evidence-judgments" id="toc-check-a-sample-of-the-evidence-judgments" class="nav-link" data-scroll-target="#check-a-sample-of-the-evidence-judgments">3. Check a sample of the evidence judgments</a></li>
+  <li><a href="#explain-the-result-within-the-studys-scope" id="toc-explain-the-result-within-the-studys-scope" class="nav-link" data-scroll-target="#explain-the-result-within-the-studys-scope">4. Explain the result within the study’s scope</a></li>
   </ul>
 </nav>
     </div>
@@ -348,12 +351,37 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="verify-and-explain" class="level2">
-<h2 class="anchored" data-anchor-id="verify-and-explain">Verify and explain</h2>
+<p>Check a result against the saved responses, then explain how it answers your original question. Keep the calculation, the evidence supporting the coding, and the interpretation visible in your notes.</p>
+<section id="verify-the-saved-outputs" class="level2">
+<h2 class="anchored" data-anchor-id="verify-the-saved-outputs">1. Verify the saved outputs</h2>
+<p>From the project root, after running the workflow, use:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/verify_results.py data/my-study results/my-study</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Independently reproduce at least one frequency and one similarity calculation with the original rows. Audit a sample of verdicts against independent reference material.</p>
-<p>Explain why a difference could arise without assuming causation. Distinguish missing evidence from evidence of absence. If uncertainty is large, narrow the claim rather than exaggerate the conclusion.</p>
-<p>Results describe only the study’s selected prompts, platforms, collection period and coding decisions.</p>
+<p>Adjust the paths if you used a different study folder. The script recomputes selected counts, evidence verdict totals, recommendation rates, and pairwise similarities from the encoded inputs. A pass shows agreement for the checked calculations. The empty starter tables can also pass, so check the number of completed runs before drawing conclusions.</p>
+</section>
+<section id="reproduce-a-result-by-hand" class="level2">
+<h2 class="anchored" data-anchor-id="reproduce-a-result-by-hand">2. Reproduce a result by hand</h2>
+<p>Choose one exact prompt and platform with completed, reviewed runs. In the SQL example, you could use <code>SQL-A</code> on your first platform.</p>
+<ol type="1">
+<li>List the completed run IDs from <code>runs.tsv</code>. Open the saved responses and write down the distinct providers recommended in each.</li>
+<li>Count the runs recommending your reference provider. Divide by the number of completed runs, including reviewed responses that recommend no resources. Compare the count and rate with <code>visibility.tsv</code>.</li>
+<li>For each pair of responses, divide the number of providers they share by the number of distinct providers across both responses. Skip pairs with two empty sets. Compute the mean of the remaining pair scores and compare it and the pair count with <code>mean_jaccard</code> and <code>comparable_pairs</code>.</li>
+<li>Save the run IDs, sets, calculation, and comparison with the output row. If there are no comparable pairs, record similarity as unavailable.</li>
+</ol>
+<p>For a worked numerical calculation, see <a href="../../examples/synthetic/05-verify-and-explain.html">Verify and explain in the synthetic example</a>.</p>
+</section>
+<section id="check-a-sample-of-the-evidence-judgments" class="level2">
+<h2 class="anchored" data-anchor-id="check-a-sample-of-the-evidence-judgments">3. Check a sample of the evidence judgments</h2>
+<p>Trace selected records back to the original text and dated evidence. For the SQL example, verify that an item coded relevant has beginner-level SQL instruction and free exercises. When exercise access cannot be determined from the available evidence, review whether <code>unclear</code> is the appropriate verdict.</p>
+<p>Check whether each selected claim agrees with its independent reference evidence. For citations, check whether the URL in the response supports the particular claim it accompanies. Record disagreements and corrections in the review log. If you change the input tables, regenerate the results and rerun verification.</p>
+</section>
+<section id="explain-the-result-within-the-studys-scope" class="level2">
+<h2 class="anchored" data-anchor-id="explain-the-result-within-the-studys-scope">4. Explain the result within the study’s scope</h2>
+<p>Use your primary measure to answer the question and cite the relevant prompt, platform, and denominator. For the SQL planning example, a reporting sentence could take this form:</p>
+<blockquote class="blockquote">
+<p>For [exact prompt] on [platform], the mean recommendation-set similarity was [value] across [number] comparable pairs drawn from [number] completed responses.</p>
+</blockquote>
+<p>Then describe relevance using the separate verdict counts. Similarity captures overlap in the recommendation sets. Relevance captures whether the providers fit the criteria. If you compare variants or platforms, document differences in wording, settings, and collection dates that might affect the comparison. Limit conclusions to the studied prompts, conditions, and reviewed evidence.</p>
+<p>Continue to <a href="../../examples/my-study/06-write-the-report.html">Write the report</a>.</p>
 
 
 </section>

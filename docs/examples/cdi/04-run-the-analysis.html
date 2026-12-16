@@ -322,7 +322,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#run-the-cdi-evaluation" id="toc-run-the-cdi-evaluation" class="nav-link active" data-scroll-target="#run-the-cdi-evaluation">Run the CDI evaluation</a></li>
+  <li><a href="#generate-the-result-tables" id="toc-generate-the-result-tables" class="nav-link active" data-scroll-target="#generate-the-result-tables">1. Generate the result tables</a></li>
+  <li><a href="#trace-one-result-through-the-tables" id="toc-trace-one-result-through-the-tables" class="nav-link" data-scroll-target="#trace-one-result-through-the-tables">2. Trace one result through the tables</a></li>
+  <li><a href="#generate-and-read-the-figures" id="toc-generate-and-read-the-figures" class="nav-link" data-scroll-target="#generate-and-read-the-figures">3. Generate and read the figures</a></li>
   </ul>
 </nav>
     </div>
@@ -348,28 +350,87 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="run-the-cdi-evaluation" class="level2">
-<h2 class="anchored" data-anchor-id="run-the-cdi-evaluation">Run the CDI evaluation</h2>
-<p>After collecting and reviewing the responses:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/run_workflow.py data/cdi results/cdi</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/plot_results.py results/cdi assets/figures/cdi</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>The analysis operates on coded records, not the live websites. This separates data collection, human judgment and reproducible calculations.</p>
-<p>Open visibility.tsv and compare exact prompts within each platform. Direct naming is reported separately from indirect discovery. Use resources.tsv to compare the observed resources without assuming the full population of possible providers is represented.</p>
-<p>Read evidence.tsv to distinguish target-specific evidence from other resources and group results. Use the summary to display claim and citation counts, relevance and response coverage. Keep missing or unclear evidence visible.</p>
-<p>Compare paired wording variants only when scope and platform settings are comparable. Do not treat repeated answers from the same model as independent samples of all AI searches.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>If all runs are pending, the scripts produce no observed findings. The plots explicitly mark missing denominators as unavailable. Do not publish an empty chart as measured CDI performance.</p>
-</div>
-</div>
+<p>After collecting and reviewing the baseline responses, use the coded inputs to calculate recommendation rates, summarize evidence verdicts, and compare repeated responses. The scripts work from the saved tables and response files.</p>
+<section id="generate-the-result-tables" class="level2">
+<h2 class="anchored" data-anchor-id="generate-the-result-tables">1. Generate the result tables</h2>
+<p>From the project root, with the virtual environment active, run:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/run_workflow.py data/cdi results/cdi</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The script repeats the input checks and writes the following files to <code>results/cdi/</code>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>What to examine</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>summary.json</code></td>
+<td>Overall run status, target counts, and verdict totals. The verdict totals include all coded providers.</td>
+</tr>
+<tr class="even">
+<td><code>visibility.tsv</code></td>
+<td>CDI mention and recommendation rates, completed denominators, and recommendation-set similarity by platform and exact prompt.</td>
+</tr>
+<tr class="odd">
+<td><code>resources.tsv</code></td>
+<td>Recommendation counts and rates for CDI and the other providers represented in the inputs.</td>
+</tr>
+<tr class="even">
+<td><code>evidence.tsv</code></td>
+<td>Relevance, claim, and citation verdict counts by platform, exact prompt, and resource.</td>
+</tr>
+</tbody>
+</table>
+<p>With the bundled schedule, the script reports 72 pending runs and zero completed runs. A blank rate indicates that a group has no completed responses. After collection, a rate of zero indicates that completed responses were available and none met the measure being reported.</p>
+</section>
+<section id="trace-one-result-through-the-tables" class="level2">
+<h2 class="anchored" data-anchor-id="trace-one-result-through-the-tables">2. Trace one result through the tables</h2>
+<p>Start with <code>T-A</code> on one platform. Find its row in <code>visibility.tsv</code> and read these fields together:</p>
+<ol type="1">
+<li><code>scheduled</code> and <code>completed</code> show how much of the planned group was collected.</li>
+<li><code>target_mentions</code> and <code>target_recommendations</code> distinguish responses that mention CDI from those that recommend it.</li>
+<li><code>recommendation_rate</code> divides target recommendations by completed responses. Report the numerator and denominator with the rate.</li>
+<li><code>mean_jaccard</code> summarizes overlap in full recommendation sets across repeats. Read it alongside <code>comparable_pairs</code>.</li>
+</ol>
+<p>Next, find the same prompt and platform in <code>resources.tsv</code> to see which other providers were recommended. In <code>evidence.tsv</code>, filter to <code>resource_id = CDI</code> and review each measure separately. For example, compute the CDI claim support proportion using supported CDI claims over all reviewed CDI claims in that group, including unclear verdicts.</p>
+<p>Compare <code>T-A</code> and <code>T-B</code> within the same platform when collection conditions are comparable. Keep direct prompts separate from indirect discovery prompts when interpreting results. If model or search settings varied within a group, document the difference. The existing outputs group by platform and exact prompt, so they do not automatically account for those setting differences.</p>
+</section>
+<section id="generate-and-read-the-figures" class="level2">
+<h2 class="anchored" data-anchor-id="generate-and-read-the-figures">3. Generate and read the figures</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/plot_results.py results/cdi assets/figures/cdi</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Figure</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>visibility.svg</code></td>
+<td>CDI recommendation frequency by platform and prompt.</td>
+</tr>
+<tr class="even">
+<td><code>claims.svg</code></td>
+<td>Overall factual claim verdict counts across providers. Use <code>evidence.tsv</code> for CDI-specific verdicts.</td>
+</tr>
+<tr class="odd">
+<td><code>consistency.svg</code></td>
+<td>Mean Jaccard similarity for comparable pairs within each platform and prompt.</td>
+</tr>
+</tbody>
+</table>
+<p>The plots display unavailable values while the baseline remains pending. For the report, use figures supported by collected data and keep the associated counts, denominators, and conditions visible.</p>
+<p>Continue to <a href="../../examples/cdi/05-verify-and-explain.html">Verify and explain</a> to reproduce selected calculations independently and check the supporting evidence.</p>
 
 
 </section>

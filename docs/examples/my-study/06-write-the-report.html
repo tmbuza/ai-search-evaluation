@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -287,7 +322,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#write-the-report" id="toc-write-the-report" class="nav-link active" data-scroll-target="#write-the-report">Write the report</a></li>
+  <li><a href="#create-the-report" id="toc-create-the-report" class="nav-link active" data-scroll-target="#create-the-report">1. Create the report</a></li>
+  <li><a href="#present-the-findings-with-evidence" id="toc-present-the-findings-with-evidence" class="nav-link" data-scroll-target="#present-the-findings-with-evidence">2. Present the findings with evidence</a></li>
+  <li><a href="#show-what-you-independently-checked" id="toc-show-what-you-independently-checked" class="nav-link" data-scroll-target="#show-what-you-independently-checked">3. Show what you independently checked</a></li>
+  <li><a href="#explain-the-results-within-the-studys-scope" id="toc-explain-the-results-within-the-studys-scope" class="nav-link" data-scroll-target="#explain-the-results-within-the-studys-scope">4. Explain the results within the study’s scope</a></li>
+  <li><a href="#document-investigator-involvement-ai-use-and-access" id="toc-document-investigator-involvement-ai-use-and-access" class="nav-link" data-scroll-target="#document-investigator-involvement-ai-use-and-access">5. Document investigator involvement, AI use, and access</a></li>
   </ul>
 </nav>
     </div>
@@ -313,12 +352,63 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="write-the-report" class="level2">
-<h2 class="anchored" data-anchor-id="write-the-report">Write the report</h2>
-<p>Copy the report template into reports/ and complete it with your actual outputs. Include enough detail for another researcher to follow the same protocol and recalculate the metrics from the saved coded records.</p>
-<p>Document the question, design, collection settings, evidence rubric, results, verification, limitations, investigator relationship and AI use. Include the raw-response availability and privacy restrictions.</p>
-<p>Reflect on what the results do and do not establish. If comparing a later study wave, retain the baseline and make changes explicit.</p>
-<p><strong>CDI mentorship:</strong> bring your question, data structure, preliminary outputs and one independently verified result to a mentorship discussion.</p>
+<p>Write a report that answers the question you defined at the start and gives another researcher enough detail to trace and recalculate your main result.</p>
+<section id="create-the-report" class="level2">
+<h2 class="anchored" data-anchor-id="create-the-report">1. Create the report</h2>
+<p>From the project root, copy the shared template:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> reports</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> <span class="at">-n</span> templates/report.qmd reports/my-study-report.qmd</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Give the report a title that identifies the topic and evaluation. Under <strong>Question</strong>, use the same question as in <a href="../../examples/my-study/00-define-the-question.html">Define the question</a>. Under <strong>Design and collection</strong>, describe the audience, eligibility criteria, exact prompts, platforms and model labels, search settings, collection window, and planned and completed repeats. Record your protocol and script versions and explain any deviations or exclusions.</p>
+</section>
+<section id="present-the-findings-with-evidence" class="level2">
+<h2 class="anchored" data-anchor-id="present-the-findings-with-evidence">2. Present the findings with evidence</h2>
+<p>Start with the primary measure you selected in <a href="../../examples/my-study/01-preview-the-analysis.html">Preview the analysis</a>. Give the exact prompt and platform, the applicable counts, and the output file or figure that supports the finding.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Finding</th>
+<th>What to show</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Recommendation consistency</td>
+<td>Mean Jaccard similarity, number of comparable pairs, number of completed responses, and the group from <code>visibility.tsv</code>.</td>
+</tr>
+<tr class="even">
+<td>Resource visibility</td>
+<td>Mention or recommendation counts and completed-response denominators from <code>visibility.tsv</code> or <code>resources.tsv</code>, as appropriate. Identify whether the prompt named the provider.</td>
+</tr>
+<tr class="odd">
+<td>Relevance, factual accuracy, and citation support</td>
+<td>Verdict counts and denominators for each measure from <code>evidence.tsv</code>. Include unclear cases and refer to selected coded records and dated evidence.</td>
+</tr>
+</tbody>
+</table>
+<p>For the SQL planning example, a sentence answering the primary question could take this form:</p>
+<blockquote class="blockquote">
+<p>For [exact prompt ID] on [platform], the mean recommendation-set similarity was [value] across [number] comparable pairs from [number] completed responses. Of [number] coded recommendations in this group, [number] met the criteria for free beginner SQL instruction with practice exercises, and [number] remained unclear.</p>
+</blockquote>
+<p>Replace the brackets with verified results. Where a measure is unavailable, report why and show the available coverage counts.</p>
+</section>
+<section id="show-what-you-independently-checked" class="level2">
+<h2 class="anchored" data-anchor-id="show-what-you-independently-checked">3. Show what you independently checked</h2>
+<p>Under <strong>Independent verification</strong>, identify one exact prompt and platform you checked, the run IDs included, and the calculation you reproduced. For an evidence audit, identify the coded records and dated sources you reviewed. Describe any corrections and whether you regenerated and rechecked the outputs afterward.</p>
+</section>
+<section id="explain-the-results-within-the-studys-scope" class="level2">
+<h2 class="anchored" data-anchor-id="explain-the-results-within-the-studys-scope">4. Explain the results within the study’s scope</h2>
+<p>Separate the observation from its interpretation. For example, a higher similarity score describes greater overlap in the recommendations for the sampled responses. Explain separately what the relevance checks say about whether those resources meet the learner’s needs.</p>
+<p>State the limitations that affect your interpretation, such as limited repeats, missing responses, inaccessible sources, changes in model or search settings, or a narrow collection window. Keep comparisons tied to the prompts and conditions actually studied.</p>
+</section>
+<section id="document-investigator-involvement-ai-use-and-access" class="level2">
+<h2 class="anchored" data-anchor-id="document-investigator-involvement-ai-use-and-access">5. Document investigator involvement, AI use, and access</h2>
+<p>Disclose any relationship you have with evaluated providers and describe the review process. If AI assisted with coding, writing, or editing, record its role and the checks you performed. State where readers can access the prompt list, coded tables, protocol, and outputs. Explain any privacy restrictions on sharing the original responses or supporting records.</p>
+<p>Under <strong>Next steps</strong>, note what the evidence suggests examining in a future study. Archive the baseline and label any later collection as a separate wave. Record changes to the prompts, platforms, or settings so readers can assess comparability.</p>
+<p><strong>CDI mentorship.</strong> Bring your question, input structure, preliminary outputs, and one independently verified result to a mentorship discussion.</p>
 
 
 </section>

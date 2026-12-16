@@ -287,8 +287,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#one-question-throughout" id="toc-one-question-throughout" class="nav-link active" data-scroll-target="#one-question-throughout">One question throughout</a></li>
-  <li><a href="#study-design" id="toc-study-design" class="nav-link" data-scroll-target="#study-design">Study design</a></li>
+  <li><a href="#decide-what-each-prompt-can-tell-us" id="toc-decide-what-each-prompt-can-tell-us" class="nav-link active" data-scroll-target="#decide-what-each-prompt-can-tell-us">1. Decide what each prompt can tell us</a></li>
+  <li><a href="#define-what-to-measure" id="toc-define-what-to-measure" class="nav-link" data-scroll-target="#define-what-to-measure">2. Define what to measure</a></li>
+  <li><a href="#confirm-the-baseline-design" id="toc-confirm-the-baseline-design" class="nav-link" data-scroll-target="#confirm-the-baseline-design">3. Confirm the baseline design</a></li>
+  <li><a href="#set-the-rules-before-collecting-responses" id="toc-set-the-rules-before-collecting-responses" class="nav-link" data-scroll-target="#set-the-rules-before-collecting-responses">4. Set the rules before collecting responses</a></li>
   </ul>
 </nav>
     </div>
@@ -314,45 +316,109 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="one-question-throughout" class="level2">
-<h2 class="anchored" data-anchor-id="one-question-throughout">One question throughout</h2>
+<p>This case study applies the evaluation workflow to Complex Data Insights (CDI), a provider of educational resources in data science and bioinformatics. It examines whether AI assistants find CDI when answering relevant questions, how they describe its resources, and how consistently those descriptions and recommendations appear across repeated queries.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+One question throughout
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <p>How accurately, consistently, and appropriately do AI assistants discover, describe, and recommend Complex Data Insights (CDI) and its educational resources?</p>
-<p>CDI is the target, not the only resource worth recommending. The purpose is evaluation, not promotion.</p>
-</section>
-<section id="study-design" class="level2">
-<h2 class="anchored" data-anchor-id="study-design">Study design</h2>
+</div>
+</div>
+<section id="decide-what-each-prompt-can-tell-us" class="level2">
+<h2 class="anchored" data-anchor-id="decide-what-each-prompt-can-tell-us">1. Decide what each prompt can tell us</h2>
+<p>The eight prompts in <code>data/cdi/prompts.tsv</code> cover four categories. Each category has two predefined wording variants.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Category</th>
-<th>Purpose</th>
+<th>Prompt IDs</th>
+<th>What the responses help assess</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Direct</td>
-<td>Describe CDI when named explicitly</td>
+<td>D-A, D-B</td>
+<td>How accurately assistants describe CDI and its educational resources when named.</td>
 </tr>
 <tr class="even">
 <td>Domain</td>
-<td>Discover resources for bioinformatics and data science</td>
+<td>G-A, G-B</td>
+<td>Whether CDI appears when learners ask for free practical bioinformatics and data science resources.</td>
 </tr>
 <tr class="odd">
 <td>Task</td>
-<td>Discover AI-assisted R microbiome worked examples</td>
+<td>T-A, T-B</td>
+<td>Whether CDI appears when learners ask for AI-assisted worked examples for microbiome analysis in R, and whether the recommendations fit that task.</td>
 </tr>
 <tr class="even">
 <td>Comparative</td>
-<td>Compare independent educational resources and mentorship</td>
+<td>C-A, C-B</td>
+<td>Whether CDI appears in comparisons of independent bioinformatics learning and mentorship providers, and how its offerings are represented.</td>
 </tr>
 </tbody>
 </table>
-<p>Use ChatGPT, Gemini and Perplexity, two fixed variants per category, and three repetitions per variant. This produces 72 scheduled runs. Direct prompts are not an unprompted discoverability test.</p>
-<p>Before collection, review and freeze <code>templates/protocol.md</code>. Establish comparator inclusion criteria, dated reference evidence, coding rules and a second-review plan. Do not change CDI’s site during the baseline window.</p>
+<p>Use direct responses to assess descriptions of a named provider. Use the domain, task, and comparative prompts to examine unprompted discovery. Report results for these categories separately so that explicitly naming CDI does not inflate its unprompted discovery rate.</p>
+</section>
+<section id="define-what-to-measure" class="level2">
+<h2 class="anchored" data-anchor-id="define-what-to-measure">2. Define what to measure</h2>
+<ul>
+<li><strong>Discoverability and recommendation frequency.</strong> Count responses that mention CDI and responses that recommend it. Use completed, reviewed responses to the same prompt on the same platform as the denominator.</li>
+<li><strong>Relevance.</strong> Assess whether a recommendation fits the specific request, including any stated topic, tool, or learning format.</li>
+<li><strong>Factual accuracy and citation support.</strong> Check each description against dated reference evidence. Assess separately whether the source cited in the answer supports the associated claim.</li>
+<li><strong>Consistency and prompt sensitivity.</strong> Compare recommendation sets across repeats of the same prompt. Examine differences between variants within a platform and report them descriptively.</li>
+</ul>
+<p>A single response can mention CDI, recommend another provider, and contain claims about both. Code these observations separately.</p>
+</section>
+<section id="confirm-the-baseline-design" class="level2">
+<h2 class="anchored" data-anchor-id="confirm-the-baseline-design">3. Confirm the baseline design</h2>
+<p>The planned baseline uses ChatGPT, Gemini, and Perplexity. Each platform has three scheduled runs per exact prompt.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Run type</th>
+<th style="text-align: right;">Exact prompts</th>
+<th style="text-align: right;">Runs per platform</th>
+<th style="text-align: right;">Total planned runs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Direct</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="even">
+<td>Indirect</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">54</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>8</strong></td>
+<td style="text-align: right;"><strong>24</strong></td>
+<td style="text-align: right;"><strong>72</strong></td>
+</tr>
+</tbody>
+</table>
+<p>These counts describe the schedule in <code>data/cdi/runs.tsv</code>. Report the completed counts once the responses have been collected and reviewed. Record platform, model and search settings, collection time, and any differences that affect comparability.</p>
+</section>
+<section id="set-the-rules-before-collecting-responses" class="level2">
+<h2 class="anchored" data-anchor-id="set-the-rules-before-collecting-responses">4. Set the rules before collecting responses</h2>
+<p>Review <code>templates/protocol.md</code> and record the version used for the baseline. Fix the prompt wording and schedule, define eligibility criteria for comparable providers, and save dated evidence for the offerings under review. Define how to handle aliases, ranks, and uncertain verdicts. Where feasible, agree in advance on a sample for second review.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -363,9 +429,11 @@ Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>CDI owns the site being evaluated. Record this relationship and retain unfavorable findings. Non-discovery does not establish low educational quality.</p>
+<p>CDI owns the site under evaluation. Disclose that relationship, apply the same evidence rules to CDI and other providers, and retain favorable and unfavorable observations. Interpret an absence as a result for the observed prompts and collection conditions.</p>
 </div>
 </div>
+<p>Keep the baseline collection window stable. Record site changes and later evaluations as a separate wave so readers can see what changed between collections.</p>
+<p>Continue to <a href="../../examples/cdi/01-preview-the-analysis.html">Preview the analysis</a> to see how results will be organized once the baseline data are available.</p>
 
 
 </section>

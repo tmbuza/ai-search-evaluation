@@ -1,21 +1,46 @@
 # Meet the data
 
-## Collect and preserve responses
+Start with one scheduled run and trace it from the exact prompt to the original response and the reviewed records. The bundled schedule contains 72 pending runs. The following walk-through uses a planned run ID to show where each record will go.
 
-Open `data/cdi/prompts.tsv` and `data/cdi/runs.tsv`. The latter contains 72 pending run IDs. Do not rewrite prompts after collection begins.
+## 1. Find the run and its prompt
 
-1. Confirm the actual settings and record them in the protocol. Use a fresh conversation for each run; disable personalization where available and record exceptions.
-2. Use the exact prompt corresponding to the run's prompt ID. Preserve the entire first response, source URLs and citation associations. Do not regenerate until a preferred answer appears.
-3. Save the response as `data/cdi/raw/<run_id>.txt` (create the directory first). Record the relative path, timestamp with time zone, model label, search mode and contextual notes in the run row.
-4. Mark the run completed, pending or failed. Record failures honestly; review status is separate.
-5. Code each response into the linked tables using the rubric. Mark reviewed only when coding is complete, including legitimate zero-recommendation responses.
+Open `data/cdi/runs.tsv` and find `T-A-1-1`. This is the first scheduled ChatGPT repetition for prompt `T-A`. Look up that prompt ID in `data/cdi/prompts.tsv`:
 
-## Establish a reference collection
+> Where can I learn microbiome analysis in R using AI-assisted worked examples?
 
-Start from [CDI](https://complexdatainsights.com/), its linked guides and source repositories. Capture dated evidence for each checked claim, including comparator sources. Record URL, retrieval date, relevant passage and why it supports, contradicts or leaves the claim unclear. Do not treat another AI answer as independent evidence.
+Use that wording exactly. Follow the baseline protocol for model and search settings, open a fresh conversation, and record any differences from the planned conditions.
 
-Use `templates/resources.tsv` for stable resource IDs, names, URLs, inclusion decisions and aliases. Use `templates/review-log.tsv` for disputes and decisions. Use a common grain (platform or provider); do not count individual CDI guide URLs as separate providers.
+## 2. Save the first response and update the run
 
-## Code resource and claim records
+Create `data/cdi/raw/` if needed. Save the full first response to `data/cdi/raw/T-A-1-1.txt`, including the original wording, source URLs, and which claims the sources accompany. Use the scheduled run ID consistently throughout collection and coding.
 
-One resource per run in mentions.tsv; one atomic statement per row in claims.tsv; one citation–claim relationship per row in citations.tsv. Record a blank rank for unordered mentions. Multiple citations for a claim remain separate records. Review all in-scope claims, not only CDI claims.
+| Field in `runs.tsv` | What to enter for this run |
+|---|---|
+| `timestamp` | The actual collection date and time with its time zone. |
+| `model` and `search_mode` | The model label and search mode observed during collection. Note any setting you could not establish. |
+| `raw_path` | `raw/T-A-1-1.txt`, relative to `data/cdi/`. |
+| `status` | `completed` once the response is saved, or `failed` if the attempt fails. Keep unattempted runs `pending`. |
+| `notes` | Relevant settings, context, deviations, or the reason for failure. |
+| `review_status` | Keep `pending` until coding and human review are complete, then set to `reviewed`. |
+
+Preserve the first response even if it recommends no resources. Record failed attempts with their run IDs and reasons. A repeat or retry should be documented according to the collection protocol.
+
+## 3. Assemble dated reference evidence
+
+Capture relevant excerpts from the CDI site, its linked guides and source repositories, and equivalent sources for other providers in scope. Record the source URL, access date, and passage that supports, contradicts, or leaves the claim unclear. Assess the claim using the dated evidence, then evaluate separately whether the original citation supports it.
+
+Use `templates/resources.tsv` to document canonical provider IDs, aliases, and inclusion decisions. Use one resource ID per provider across the study. When a CDI guide is mentioned, retain its exact title or URL in the original response and use the CDI provider ID in the coded tables. Record review disagreements and resolutions using `templates/review-log.tsv`.
+
+## 4. Link the coded records to the run
+
+| Input table | What to record | How to link it |
+|---|---|---|
+| `mentions.tsv` | One row per distinct provider in the response. Code whether it was recommended, record its rank if ordered, and judge relevance against the exact prompt. | `run_id` and `resource_id` |
+| `claims.tsv` | One row per independently assessable factual claim. Record its verdict, evidence, and reviewer. Apply the same rules to CDI and other providers. | `run_id` and a unique `claim_id` |
+| `citations.tsv` | One row per citation–claim relationship. Preserve the cited URL and record whether it supports that claim. | `run_id`, matching `claim_id`, and a unique `citation_id` |
+
+When one source accompanies multiple claims, review each relationship separately. A claim with no citation can still have independent evidence in `claims.tsv`. Leave genuinely absent citation links out of `citations.tsv`.
+
+For a completed response without recommendations, review the full text for any mentions or factual claims that still need coding. Mark the run as reviewed once all in-scope records have been checked. The analysis uses the saved response and review status to distinguish a genuine absence of recommendations from a run that remains pending.
+
+See [Inputs and checks](../../99-inputs-and-checks.qmd) for the field definitions. Continue to [Check the data](03-check-the-data.qmd) to validate the links and review the baseline for gaps.

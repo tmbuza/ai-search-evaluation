@@ -1,9 +1,39 @@
 # Preview the analysis
 
-## Preview the intended output
+Before collecting responses, sketch the table or figure that will answer your study question. Use the [synthetic preview](../synthetic/01-preview-the-analysis.qmd) as a model for how to display counts, denominators, and evidence verdicts.
 
-Review the synthetic example to understand the expected tables and plots. Create a design table with prompt categories, exact variants, platforms, repeats and expected run count.
+## 1. Turn the plan into a comparison table
 
-Choose your primary measure before collection, such as the proportion of completed responses recommending a target. Treat claim accuracy, relevance, citation support and repeat similarity as distinct measures.
+In the introductory SQL planning example, the question is how consistently assistants recommend free introductory resources with practice exercises. Two exact prompts, two platforms, and three repeats per combination give 12 planned runs.
 
-Specify how failed requests, empty recommendations, inaccessible references and uncertain judgments will be handled. Do not assign missing measurements a value of zero.
+| Exact prompt ID | Platform | Scheduled runs | Completed runs | Comparable pairs | Mean Jaccard similarity |
+|---|---|---:|---|---|---|
+| SQL-A | Platform A | 3 | After review | After review | After review |
+| SQL-B | Platform A | 3 | After review | After review | After review |
+| SQL-A | Platform B | 3 | After review | After review | After review |
+| SQL-B | Platform B | 3 | After review | After review | After review |
+
+Use the recorded platform labels in your study. For this example, mean Jaccard similarity is the primary measure. It summarizes overlap in the full recommendation sets across completed repeats of the same exact prompt on the same platform. Three completed responses produce up to three comparable pairs. Pairs with two empty sets are excluded.
+
+Eligibility is a separate check. The default similarity calculation uses all coded recommendations in a group. Use the relevance records to assess whether those resources meet the SQL criteria. If you plan to calculate similarity among relevant recommendations only, document that as a separate calculation before collection.
+
+## 2. Match each measure to an output
+
+| Measure | Where to look | What to report |
+|---|---|---|
+| Recommendation-set consistency | `visibility.tsv` and `consistency.svg` | Mean similarity and the number of comparable pairs by exact prompt and platform |
+| Target recommendation frequency | `visibility.tsv` and `visibility.svg` | Completed responses recommending the reference provider out of all completed responses in the group |
+| Other provider recommendations | `resources.tsv` | Recommendation counts and denominators for observed providers by prompt and platform |
+| Relevance, factual claims, and citation support | `evidence.tsv` | Counts by measure, verdict, provider, prompt, and platform, including unclear verdicts |
+| Overall coverage and factual claim counts | `summary.json` and `claims.svg` | Run statuses in the summary and overall claim verdict counts in the figure |
+
+If your question is about a named provider's discoverability, you may use target recommendation frequency as your primary measure. Keep prompts that name the provider separate from prompts that leave the choice open.
+
+## 3. Decide how to show incomplete evidence
+
+- Planned runs stay visible in the schedule. Use completed, reviewed responses for rates and report failed and pending counts separately.
+- A completed, reviewed response with an empty recommendation set counts in the response denominator. A pair containing that response and a nonempty set has zero similarity.
+- A blank rate or mean indicates that a calculation has no eligible denominator. Display it as unavailable.
+- Use an unclear verdict when available evidence cannot resolve a claim, relevance judgment, or citation check. Report the unclear count alongside the other verdicts.
+
+Before moving on, write down your primary measure, comparison groups, denominator, and the output file you will use. Then continue to [Meet the data](02-meet-the-data.qmd) to prepare the input tables.

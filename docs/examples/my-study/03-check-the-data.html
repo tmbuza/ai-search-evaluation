@@ -322,7 +322,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#validate-before-analysis" id="toc-validate-before-analysis" class="nav-link active" data-scroll-target="#validate-before-analysis">Validate before analysis</a></li>
+  <li><a href="#reconcile-the-planned-and-completed-runs" id="toc-reconcile-the-planned-and-completed-runs" class="nav-link active" data-scroll-target="#reconcile-the-planned-and-completed-runs">1. Reconcile the planned and completed runs</a></li>
+  <li><a href="#check-the-coding-against-the-original-response" id="toc-check-the-coding-against-the-original-response" class="nav-link" data-scroll-target="#check-the-coding-against-the-original-response">2. Check the coding against the original response</a></li>
+  <li><a href="#run-the-automated-checks" id="toc-run-the-automated-checks" class="nav-link" data-scroll-target="#run-the-automated-checks">3. Run the automated checks</a></li>
   </ul>
 </nav>
     </div>
@@ -348,12 +350,57 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="validate-before-analysis" class="level2">
-<h2 class="anchored" data-anchor-id="validate-before-analysis">Validate before analysis</h2>
-<p>Inspect the tables using the appendix and review the raw responses. Confirm each run links to a valid prompt, completed runs have metadata and review status, and failed/pending runs have no coded records.</p>
-<p>Check resource identities, atomic claims, evidence links and ambiguous judgments. Record exclusions and deviations. Use a second reviewer when feasible.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/run_workflow.py data/my-study results/my-study</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>If the script reports an error, repair the source record, document the correction and rerun. Never change a verdict just to obtain a preferred result.</p>
+<p>Before running the analysis, reconcile the run log with your study plan and check that coded records agree with the original responses and reference evidence.</p>
+<section id="reconcile-the-planned-and-completed-runs" class="level2">
+<h2 class="anchored" data-anchor-id="reconcile-the-planned-and-completed-runs">1. Reconcile the planned and completed runs</h2>
+<p>Open <code>data/my-study/study.json</code> and confirm that <code>target_resource_id</code> contains the provider ID you chose. The starter value is <code>SET_TARGET</code>. Then compare <code>runs.tsv</code> and <code>prompts.tsv</code> with your frozen protocol.</p>
+<p>For the SQL planning example, two exact prompts, two platforms, and three repeats would produce 12 planned rows. Check the total for your own design and confirm that each prompt–platform combination has the expected repeats.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Run status</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Completed</td>
+<td>The original response is available at <code>raw_path</code>. The timestamp, model label, and search mode are recorded. Set <code>review_status</code> to <code>reviewed</code> after checking the coding.</td>
+</tr>
+<tr class="even">
+<td>Failed</td>
+<td>The run log includes the reason. The coded tables have no records for that run.</td>
+</tr>
+<tr class="odd">
+<td>Pending</td>
+<td>Keep the run in the schedule. Add coded records after collecting its response.</td>
+</tr>
+</tbody>
+</table>
+<p>A completed, reviewed response that recommends no providers still counts in the response denominator. Failed and pending runs remain visible in the coverage counts.</p>
+</section>
+<section id="check-the-coding-against-the-original-response" class="level2">
+<h2 class="anchored" data-anchor-id="check-the-coding-against-the-original-response">2. Check the coding against the original response</h2>
+<p>Start with one completed run. If you used the SQL plan, you might start with <code>SQL-A-P1-R1</code>. Match its exact prompt and original response to the coded records.</p>
+<ul>
+<li><strong>Mentions.</strong> Check that provider aliases use a consistent ID and each provider has at most one row per run. Apply the recommendation and relevance criteria to the exact prompt. For example, check both free access and availability of exercises before judging a SQL recommendation relevant.</li>
+<li><strong>Claims.</strong> Check that each claim can be evaluated separately. Open the dated reference evidence and confirm that it supports the recorded verdict. Keep unclear cases visible.</li>
+<li><strong>Citations.</strong> Match the URL to the claim it accompanies in that same response. Record whether it supports the claim and document access limitations.</li>
+<li><strong>Review.</strong> Log corrections and disagreements. Use a second reviewer for a specified sample when feasible. Check coding completeness before marking a run reviewed, including when there are no recommendations to record.</li>
+</ul>
+<p>Record deviations from the plan, such as a changed search setting or model label. Use those records to judge which comparisons are appropriate.</p>
+</section>
+<section id="run-the-automated-checks" class="level2">
+<h2 class="anchored" data-anchor-id="run-the-automated-checks">3. Run the automated checks</h2>
+<p>From the project root, with the virtual environment active, run:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/run_workflow.py data/my-study results/my-study-check</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The script checks IDs and table relationships, allowed codes, the presence of completed-run metadata and raw response files, and review status. It writes a separate set of outputs under <code>results/my-study-check/</code> after validation. Read <code>summary.json</code> and reconcile the completed count with your run log.</p>
+<p>The untouched starter tables can pass validation with zero completed runs and no rows in <code>visibility.tsv</code>. Check for the expected run coverage and review evidence before interpreting your outputs.</p>
+<p>If a check fails, use the message and record ID to find the input, inspect the original response or source, and document the correction before rerunning. See <a href="../../99-inputs-and-checks.html">Inputs and checks</a> for validation rules, then continue to <a href="../../examples/my-study/04-run-the-analysis.html">Run the analysis</a>.</p>
 
 
 </section>

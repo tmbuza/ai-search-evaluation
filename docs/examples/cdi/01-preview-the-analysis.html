@@ -287,7 +287,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#preview-the-evaluation-not-the-findings" id="toc-preview-the-evaluation-not-the-findings" class="nav-link active" data-scroll-target="#preview-the-evaluation-not-the-findings">Preview the evaluation, not the findings</a></li>
+  <li><a href="#check-coverage-before-interpreting-rates" id="toc-check-coverage-before-interpreting-rates" class="nav-link active" data-scroll-target="#check-coverage-before-interpreting-rates">1. Check coverage before interpreting rates</a></li>
+  <li><a href="#read-the-results-alongside-the-evidence" id="toc-read-the-results-alongside-the-evidence" class="nav-link" data-scroll-target="#read-the-results-alongside-the-evidence">2. Read the results alongside the evidence</a></li>
+  <li><a href="#plan-the-first-comparison" id="toc-plan-the-first-comparison" class="nav-link" data-scroll-target="#plan-the-first-comparison">3. Plan the first comparison</a></li>
   </ul>
 </nav>
     </div>
@@ -313,60 +315,103 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="preview-the-evaluation-not-the-findings" class="level2">
-<h2 class="anchored" data-anchor-id="preview-the-evaluation-not-the-findings">Preview the evaluation, not the findings</h2>
-<p>No real responses have been collected for this guide. The following is the planned design:</p>
+<p>The bundled CDI baseline is a collection plan. Its 72 runs are marked <code>pending</code>. This chapter shows how to read the outputs once responses have been collected and reviewed. The <a href="../../examples/synthetic/01-preview-the-analysis.html">synthetic preview</a> provides a completed example of the same measures.</p>
+<section id="check-coverage-before-interpreting-rates" class="level2">
+<h2 class="anchored" data-anchor-id="check-coverage-before-interpreting-rates">1. Check coverage before interpreting rates</h2>
+<p>Start with <code>summary.json</code> for the overall run status counts, then open <code>visibility.tsv</code> to see scheduled and completed runs by platform and exact prompt. Each prompt–platform combination has three planned runs.</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 40%">
+<col style="width: 30%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Category</th>
-<th style="text-align: right;">Prompts</th>
-<th style="text-align: right;">Platforms</th>
-<th style="text-align: right;">Repeats per prompt/platform</th>
-<th style="text-align: right;">Runs</th>
+<th>Prompt category</th>
+<th style="text-align: right;">Planned runs</th>
+<th>What to examine</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Direct</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">3</td>
 <td style="text-align: right;">18</td>
+<td>How assistants describe CDI when the prompt names it.</td>
 </tr>
 <tr class="even">
 <td>Domain</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">3</td>
 <td style="text-align: right;">18</td>
+<td>Whether CDI appears among practical bioinformatics and data science resources.</td>
 </tr>
 <tr class="odd">
 <td>Task</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">3</td>
 <td style="text-align: right;">18</td>
+<td>Whether CDI appears among resources for AI-assisted microbiome analysis in R.</td>
 </tr>
 <tr class="even">
 <td>Comparative</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">3</td>
 <td style="text-align: right;">18</td>
+<td>Whether CDI appears in comparisons of independent providers.</td>
 </tr>
 <tr class="odd">
-<td>Total</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">72</td>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>72</strong></td>
+<td><strong>18 direct runs and 54 indirect runs.</strong></td>
 </tr>
 </tbody>
 </table>
-<p>54 runs ask about resources without naming CDI; 18 explicitly name it. Compare these categories separately.</p>
-<p>Expected outputs: visibility rates, recommendation frequencies for observed comparators, coded claim/citation evidence, and within-platform repeat consistency. Variant A/B contrasts will be descriptive. The synthetic example shows the format of these outputs, not what CDI should obtain.</p>
-<p>Interpret all real findings relative to the observed time, prompts, platform configurations and reference evidence.</p>
+<p>Report the completed denominator beside each count. A completed response with no CDI mention contributes to the visibility denominator. Failed and pending runs are counted separately and excluded from rates. A blank rate indicates that the group has no eligible responses.</p>
+</section>
+<section id="read-the-results-alongside-the-evidence" class="level2">
+<h2 class="anchored" data-anchor-id="read-the-results-alongside-the-evidence">2. Read the results alongside the evidence</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Output to open</th>
+<th>What to read</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Was CDI mentioned or recommended?</td>
+<td><code>visibility.tsv</code> and <code>visibility.svg</code></td>
+<td>Read target mention and recommendation counts in the table. The figure shows recommendation frequency. Keep direct prompts separate when interpreting discovery.</td>
+</tr>
+<tr class="even">
+<td>Which other providers appeared?</td>
+<td><code>resources.tsv</code></td>
+<td>Compare recommendation counts and completed denominators for providers under the same prompt and platform.</td>
+</tr>
+<tr class="odd">
+<td>How well did recommendations fit the prompt?</td>
+<td><code>evidence.tsv</code></td>
+<td>Review relevance verdicts for recommended resources, including unclear cases.</td>
+</tr>
+<tr class="even">
+<td>Were factual claims and citations supported?</td>
+<td><code>evidence.tsv</code> and <code>claims.svg</code></td>
+<td>Use the table to isolate CDI and the relevant group and measure. The figure summarizes factual claim verdicts across the study. Citation verdicts are read separately from the table.</td>
+</tr>
+<tr class="odd">
+<td>How similar were repeated recommendations?</td>
+<td><code>visibility.tsv</code> and <code>consistency.svg</code></td>
+<td>Read mean Jaccard similarity alongside the number of comparable response pairs. Similarity concerns the full recommendation sets.</td>
+</tr>
+</tbody>
+</table>
+<p>For any reported rate, retain the relevant unit. Recommendation frequency uses completed responses. Claim support uses reviewed claims, including unclear verdicts. Citation support uses reviewed citation–claim relationships.</p>
+</section>
+<section id="plan-the-first-comparison" class="level2">
+<h2 class="anchored" data-anchor-id="plan-the-first-comparison">3. Plan the first comparison</h2>
+<p>Start with the task prompt <code>T-A</code>. For each platform, read the scheduled count, completed count, CDI mentions, and CDI recommendations from <code>visibility.tsv</code>. Then inspect the CDI rows in <code>evidence.tsv</code> to see whether a recommendation satisfied the task and whether descriptions of CDI were supported. Trace any reported claim or citation verdict to the coded record and dated evidence.</p>
+<p>Next, compare <code>T-A</code> with <code>T-B</code> within the same platform. Record the exact wording, denominators, settings, and collection window. Describe differences as observations from these runs, with three scheduled repeats per variant and platform.</p>
+<p>Continue to <a href="../../examples/cdi/02-meet-the-data.html">Meet the data</a> to see how prompts, runs, original responses, and reviewed evidence are connected.</p>
 
 
 </section>

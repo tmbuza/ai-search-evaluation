@@ -1,9 +1,41 @@
 # Meet the data
 
-## Prepare your inputs
+Prepare the tables for your study before collecting responses. In your own copy of the project, use `data/my-study/` as the working input folder. The bundled tables start with headers only. Keep a clean copy of the templates so you can reuse them for another study.
 
-Copy the empty tables from `data/my-study/` and keep the originals as a template. Set your study label and target resource ID in study.json. For a broad domain study select a clearly defined target for the visibility calculation; resources.tsv also covers other observed providers.
+## 1. Set up the study files
 
-Populate prompts.tsv, then runs.tsv with one planned execution per row and pending status. Use distinct IDs and stable resource identifiers. Preserve original responses under raw/ and collect dated supporting evidence.
+In `study.json`, set `study` to your study label and replace `SET_TARGET` in `target_resource_id` with the stable ID of the reference provider you chose. Use that same ID wherever the provider appears in a coded table.
 
-Copy the protocol, resource registry and review log templates. Follow the coding workflow in the CDI worked example. Do not include private account information or personal identifiers in public datasets.
+Copy `templates/protocol.md`, `templates/resources.tsv`, and `templates/review-log.tsv` into your study materials. In the resource registry, record a canonical provider ID, its name, aliases, and the evidence for inclusion. Keep the original names and URLs in the saved responses so your coding decisions can be traced.
+
+## 2. Turn the plan into prompts and scheduled runs
+
+Add one row per exact prompt to `prompts.tsv`. For the SQL planning example, `SQL-A` and `SQL-B` are two variants in the same category. Enter the wording from your protocol in the `text` column.
+
+In `runs.tsv`, add one row for each planned prompt, platform, and repetition. The SQL design in the preview would produce 12 rows. The first planned row could look like this, with `Platform A` replaced by the platform you choose:
+
+| `run_id` | `prompt_id` | `platform` | `repeat` | `status` | `review_status` |
+|---|---|---|---:|---|---|
+| `SQL-A-P1-R1` | `SQL-A` | Platform A | 1 | `pending` | `pending` |
+
+Keep all the columns in the supplied TSV. Fill in collection metadata when the run takes place. Give every run a unique ID and keep the prompt, platform, and repeat combination unique.
+
+## 3. Save each response and document its context
+
+1. Submit the exact prompt under the conditions in your protocol. Preserve the first response, including source URLs and which claims they accompany.
+2. Save its text under `data/my-study/raw/`. For the example run, store `raw/SQL-A-P1-R1.txt` in the run's `raw_path` field. This path is relative to the study input folder.
+3. Record the timestamp and time zone, model label, search mode, and any deviations in the run log. Mark the saved response as `completed` and keep `review_status` as `pending` during coding. Record failed attempts and their reasons in the log.
+
+Collect dated reference evidence for the claims you evaluate. For the SQL example, course pages can document beginner level, pricing, and exercise access. Save the relevant excerpt, source, and access date. Review saved material for personal or account information before sharing it.
+
+## 4. Link the reviewed records
+
+| Table | One row represents | Key link |
+|---|---|---|
+| `mentions.tsv` | One distinct provider mentioned in a completed response, with recommendation and relevance codes | `run_id` and `resource_id` |
+| `claims.tsv` | One independently assessable factual claim, with a verdict and supporting evidence notes | `run_id` and a unique `claim_id` |
+| `citations.tsv` | One relationship between a cited URL and the claim it accompanies, with its own verdict | `run_id`, `claim_id`, and a unique `citation_id` |
+
+If a response recommends nothing, check whether it still mentions resources or makes factual claims. A completed response can have no recommendation records. Mark the run `reviewed` once all in-scope coding has been checked against the saved response and reference evidence.
+
+Use [Inputs and checks](../../99-inputs-and-checks.qmd) for the full field definitions and the [CDI collection example](../cdi/02-meet-the-data.qmd) for a second walk-through. Continue to [Check the data](03-check-the-data.qmd) before generating results.

@@ -287,9 +287,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#collect-and-preserve-responses" id="toc-collect-and-preserve-responses" class="nav-link active" data-scroll-target="#collect-and-preserve-responses">Collect and preserve responses</a></li>
-  <li><a href="#establish-a-reference-collection" id="toc-establish-a-reference-collection" class="nav-link" data-scroll-target="#establish-a-reference-collection">Establish a reference collection</a></li>
-  <li><a href="#code-resource-and-claim-records" id="toc-code-resource-and-claim-records" class="nav-link" data-scroll-target="#code-resource-and-claim-records">Code resource and claim records</a></li>
+  <li><a href="#find-the-run-and-its-prompt" id="toc-find-the-run-and-its-prompt" class="nav-link active" data-scroll-target="#find-the-run-and-its-prompt">1. Find the run and its prompt</a></li>
+  <li><a href="#save-the-first-response-and-update-the-run" id="toc-save-the-first-response-and-update-the-run" class="nav-link" data-scroll-target="#save-the-first-response-and-update-the-run">2. Save the first response and update the run</a></li>
+  <li><a href="#assemble-dated-reference-evidence" id="toc-assemble-dated-reference-evidence" class="nav-link" data-scroll-target="#assemble-dated-reference-evidence">3. Assemble dated reference evidence</a></li>
+  <li><a href="#link-the-coded-records-to-the-run" id="toc-link-the-coded-records-to-the-run" class="nav-link" data-scroll-target="#link-the-coded-records-to-the-run">4. Link the coded records to the run</a></li>
   </ul>
 </nav>
     </div>
@@ -315,25 +316,99 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="collect-and-preserve-responses" class="level2">
-<h2 class="anchored" data-anchor-id="collect-and-preserve-responses">Collect and preserve responses</h2>
-<p>Open <code>data/cdi/prompts.tsv</code> and <code>data/cdi/runs.tsv</code>. The latter contains 72 pending run IDs. Do not rewrite prompts after collection begins.</p>
-<ol type="1">
-<li>Confirm the actual settings and record them in the protocol. Use a fresh conversation for each run; disable personalization where available and record exceptions.</li>
-<li>Use the exact prompt corresponding to the run’s prompt ID. Preserve the entire first response, source URLs and citation associations. Do not regenerate until a preferred answer appears.</li>
-<li>Save the response as <code>data/cdi/raw/&lt;run_id&gt;.txt</code> (create the directory first). Record the relative path, timestamp with time zone, model label, search mode and contextual notes in the run row.</li>
-<li>Mark the run completed, pending or failed. Record failures honestly; review status is separate.</li>
-<li>Code each response into the linked tables using the rubric. Mark reviewed only when coding is complete, including legitimate zero-recommendation responses.</li>
-</ol>
+<p>Start with one scheduled run and trace it from the exact prompt to the original response and the reviewed records. The bundled schedule contains 72 pending runs. The following walk-through uses a planned run ID to show where each record will go.</p>
+<section id="find-the-run-and-its-prompt" class="level2">
+<h2 class="anchored" data-anchor-id="find-the-run-and-its-prompt">1. Find the run and its prompt</h2>
+<p>Open <code>data/cdi/runs.tsv</code> and find <code>T-A-1-1</code>. This is the first scheduled ChatGPT repetition for prompt <code>T-A</code>. Look up that prompt ID in <code>data/cdi/prompts.tsv</code>:</p>
+<blockquote class="blockquote">
+<p>Where can I learn microbiome analysis in R using AI-assisted worked examples?</p>
+</blockquote>
+<p>Use that wording exactly. Follow the baseline protocol for model and search settings, open a fresh conversation, and record any differences from the planned conditions.</p>
 </section>
-<section id="establish-a-reference-collection" class="level2">
-<h2 class="anchored" data-anchor-id="establish-a-reference-collection">Establish a reference collection</h2>
-<p>Start from <a href="https://complexdatainsights.com/">CDI</a>, its linked guides and source repositories. Capture dated evidence for each checked claim, including comparator sources. Record URL, retrieval date, relevant passage and why it supports, contradicts or leaves the claim unclear. Do not treat another AI answer as independent evidence.</p>
-<p>Use <code>templates/resources.tsv</code> for stable resource IDs, names, URLs, inclusion decisions and aliases. Use <code>templates/review-log.tsv</code> for disputes and decisions. Use a common grain (platform or provider); do not count individual CDI guide URLs as separate providers.</p>
+<section id="save-the-first-response-and-update-the-run" class="level2">
+<h2 class="anchored" data-anchor-id="save-the-first-response-and-update-the-run">2. Save the first response and update the run</h2>
+<p>Create <code>data/cdi/raw/</code> if needed. Save the full first response to <code>data/cdi/raw/T-A-1-1.txt</code>, including the original wording, source URLs, and which claims the sources accompany. Use the scheduled run ID consistently throughout collection and coding.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field in <code>runs.tsv</code></th>
+<th>What to enter for this run</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>timestamp</code></td>
+<td>The actual collection date and time with its time zone.</td>
+</tr>
+<tr class="even">
+<td><code>model</code> and <code>search_mode</code></td>
+<td>The model label and search mode observed during collection. Note any setting you could not establish.</td>
+</tr>
+<tr class="odd">
+<td><code>raw_path</code></td>
+<td><code>raw/T-A-1-1.txt</code>, relative to <code>data/cdi/</code>.</td>
+</tr>
+<tr class="even">
+<td><code>status</code></td>
+<td><code>completed</code> once the response is saved, or <code>failed</code> if the attempt fails. Keep unattempted runs <code>pending</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>notes</code></td>
+<td>Relevant settings, context, deviations, or the reason for failure.</td>
+</tr>
+<tr class="even">
+<td><code>review_status</code></td>
+<td>Keep <code>pending</code> until coding and human review are complete, then set to <code>reviewed</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Preserve the first response even if it recommends no resources. Record failed attempts with their run IDs and reasons. A repeat or retry should be documented according to the collection protocol.</p>
 </section>
-<section id="code-resource-and-claim-records" class="level2">
-<h2 class="anchored" data-anchor-id="code-resource-and-claim-records">Code resource and claim records</h2>
-<p>One resource per run in mentions.tsv; one atomic statement per row in claims.tsv; one citation–claim relationship per row in citations.tsv. Record a blank rank for unordered mentions. Multiple citations for a claim remain separate records. Review all in-scope claims, not only CDI claims.</p>
+<section id="assemble-dated-reference-evidence" class="level2">
+<h2 class="anchored" data-anchor-id="assemble-dated-reference-evidence">3. Assemble dated reference evidence</h2>
+<p>Capture relevant excerpts from the CDI site, its linked guides and source repositories, and equivalent sources for other providers in scope. Record the source URL, access date, and passage that supports, contradicts, or leaves the claim unclear. Assess the claim using the dated evidence, then evaluate separately whether the original citation supports it.</p>
+<p>Use <code>templates/resources.tsv</code> to document canonical provider IDs, aliases, and inclusion decisions. Use one resource ID per provider across the study. When a CDI guide is mentioned, retain its exact title or URL in the original response and use the CDI provider ID in the coded tables. Record review disagreements and resolutions using <code>templates/review-log.tsv</code>.</p>
+</section>
+<section id="link-the-coded-records-to-the-run" class="level2">
+<h2 class="anchored" data-anchor-id="link-the-coded-records-to-the-run">4. Link the coded records to the run</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input table</th>
+<th>What to record</th>
+<th>How to link it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>mentions.tsv</code></td>
+<td>One row per distinct provider in the response. Code whether it was recommended, record its rank if ordered, and judge relevance against the exact prompt.</td>
+<td><code>run_id</code> and <code>resource_id</code></td>
+</tr>
+<tr class="even">
+<td><code>claims.tsv</code></td>
+<td>One row per independently assessable factual claim. Record its verdict, evidence, and reviewer. Apply the same rules to CDI and other providers.</td>
+<td><code>run_id</code> and a unique <code>claim_id</code></td>
+</tr>
+<tr class="odd">
+<td><code>citations.tsv</code></td>
+<td>One row per citation–claim relationship. Preserve the cited URL and record whether it supports that claim.</td>
+<td><code>run_id</code>, matching <code>claim_id</code>, and a unique <code>citation_id</code></td>
+</tr>
+</tbody>
+</table>
+<p>When one source accompanies multiple claims, review each relationship separately. A claim with no citation can still have independent evidence in <code>claims.tsv</code>. Leave genuinely absent citation links out of <code>citations.tsv</code>.</p>
+<p>For a completed response without recommendations, review the full text for any mentions or factual claims that still need coding. Mark the run as reviewed once all in-scope records have been checked. The analysis uses the saved response and review status to distinguish a genuine absence of recommendations from a run that remains pending.</p>
+<p>See <a href="../../99-inputs-and-checks.html">Inputs and checks</a> for the field definitions. Continue to <a href="../../examples/cdi/03-check-the-data.html">Check the data</a> to validate the links and review the baseline for gaps.</p>
 
 
 </section>

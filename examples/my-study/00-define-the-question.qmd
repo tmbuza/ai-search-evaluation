@@ -1,11 +1,45 @@
 # Define the question
 
-## Define a transferable question
+Choose a task for which someone might ask an AI assistant to find learning resources. Define the intended audience and the criteria for a useful recommendation before collecting any responses.
 
-Choose a resource or topic and an audience. For example: How consistently do AI assistants recommend free introductory SQL learning resources suitable for a beginner?
+## 1. Write one question
 
-Specify whether one provider is the target or the objective is broader evaluation of recommendations. Define eligibility criteria before seeing responses: cost, audience, language, topic or other constraints.
+For this planning example, the audience is a beginner looking for free SQL practice:
 
-Choose two or more prompt variants, platforms and a feasible number of repeat runs. Decide what constitutes a mention, recommendation, relevant resource, supported claim and valid citation. Document declared conflicts of interest.
+> How consistently do AI assistants recommend free introductory SQL learning resources that include practice exercises?
 
-Use the same core question throughout the study. Avoid questions that cannot be checked against dated evidence.
+A question like this can be answered with saved responses and dated evidence. It identifies the subject, the intended level, and two criteria that a reviewer can check: access cost and the availability of exercises.
+
+For your own study, write one question and use it throughout the workflow and report. If you care about whether a particular provider appears, name the provider in your research question and decide whether each prompt will name it or leave the choice open. For a broader study, choose a reference provider for `target_resource_id` in `study.json` before collection. The current workflow uses that field for the target visibility summary, and `resources.tsv` gives recommendation counts for the providers observed in the responses.
+
+## 2. Write criteria a reviewer can apply
+
+| Decision | Example for introductory SQL |
+|---|---|
+| Audience | A beginner with no prior SQL experience |
+| Relevant recommendation | Introductory SQL instruction with practice exercises available at no charge |
+| Unit of comparison | The provider, using the same ID for aliases and multiple pages from that provider |
+| Primary measure | Mean Jaccard similarity of recommendation sets across repeats of the same prompt on the same platform |
+| Supporting measures | Target recommendation frequency, recommendation relevance, factual claim accuracy, and citation support |
+| Reference evidence | Dated course pages or documentation showing topic, audience, exercise availability, and price or access terms |
+
+Decide how to code mentions, recommendations, and unclear cases before collection. For instance, if the evidence confirms free lesson access but exercise access is unclear, record the uncertainty and the source you checked. Record any relationship you have to a provider being evaluated.
+
+## 3. Bound the collection plan
+
+Draft two exact prompt variants with the same scope. For example:
+
+| Prompt ID | Exact wording |
+|---|---|
+| SQL-A | Recommend free introductory SQL learning resources with practice exercises for a beginner. |
+| SQL-B | Where can a beginner find free SQL lessons that include practice exercises? |
+
+Choose platforms and a feasible number of repeats. Two platforms with two prompts and three repeats each would give **12 planned runs**. Record the collection window, the intended search settings, and how you will handle failed requests. Save the chosen question, prompts, criteria, and schedule in your study protocol before running the prompts.
+
+::: {.callout-note}
+## Before you move on
+
+You should have one question, a defined audience, checkable eligibility criteria, a reference provider ID, and a small collection plan you can carry out and review.
+:::
+
+Continue to [Preview the analysis](01-preview-the-analysis.qmd) to plan which outputs will answer your question.

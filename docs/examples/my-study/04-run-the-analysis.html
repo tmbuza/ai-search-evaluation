@@ -322,7 +322,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#run-your-evaluation" id="toc-run-your-evaluation" class="nav-link active" data-scroll-target="#run-your-evaluation">Run your evaluation</a></li>
+  <li><a href="#generate-the-tables-and-figures" id="toc-generate-the-tables-and-figures" class="nav-link active" data-scroll-target="#generate-the-tables-and-figures">1. Generate the tables and figures</a></li>
+  <li><a href="#read-the-measure-that-answers-your-question" id="toc-read-the-measure-that-answers-your-question" class="nav-link" data-scroll-target="#read-the-measure-that-answers-your-question">2. Read the measure that answers your question</a></li>
+  <li><a href="#preserve-what-you-need-to-verify-the-results" id="toc-preserve-what-you-need-to-verify-the-results" class="nav-link" data-scroll-target="#preserve-what-you-need-to-verify-the-results">3. Preserve what you need to verify the results</a></li>
   </ul>
 </nav>
     </div>
@@ -348,12 +350,67 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="run-your-evaluation" class="level2">
-<h2 class="anchored" data-anchor-id="run-your-evaluation">Run your evaluation</h2>
+<p>Use the reviewed inputs from <a href="../../examples/my-study/03-check-the-data.html">Check the data</a> to calculate the measures chosen in <a href="../../examples/my-study/01-preview-the-analysis.html">Preview the analysis</a>. Begin with the primary measure that answers your study question.</p>
+<section id="generate-the-tables-and-figures" class="level2">
+<h2 class="anchored" data-anchor-id="generate-the-tables-and-figures">1. Generate the tables and figures</h2>
+<p>From the project root, with the virtual environment active, run:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/run_workflow.py data/my-study results/my-study</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/python/plot_results.py results/my-study assets/figures/my-study</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Review summary.json, visibility.tsv, resources.tsv and evidence.tsv. Interpret the figures against the exact wording and settings used. Do not combine named and unprompted discovery rates as if they measured the same thing.</p>
-<p>For any additional measure, define its denominator and independently verify its calculation. Keep a copy of the original pipeline and document any modifications.</p>
+<p>If you use a different study folder, update the input and output paths. The plotting script reads the results folder produced by the first command.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Output</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>summary.json</code></td>
+<td>Check overall run coverage and verdict counts.</td>
+</tr>
+<tr class="even">
+<td><code>visibility.tsv</code></td>
+<td>Read target mention and recommendation counts, rates, and mean recommendation-set similarity by platform and exact prompt.</td>
+</tr>
+<tr class="odd">
+<td><code>resources.tsv</code></td>
+<td>Compare recommendation counts for providers within the same platform and prompt.</td>
+</tr>
+<tr class="even">
+<td><code>evidence.tsv</code></td>
+<td>Read relevance, claim, and citation verdict counts by provider, platform, prompt, and measure.</td>
+</tr>
+<tr class="odd">
+<td><code>visibility.svg</code></td>
+<td>Plot reference-provider recommendation frequency.</td>
+</tr>
+<tr class="even">
+<td><code>consistency.svg</code></td>
+<td>Plot mean pairwise recommendation-set similarity.</td>
+</tr>
+<tr class="odd">
+<td><code>claims.svg</code></td>
+<td>Plot overall factual claim verdict counts.</td>
+</tr>
+</tbody>
+</table>
+<p>The starter tables have no collected responses. With these inputs, the scripts produce an empty comparison table and figures showing that reviewed observations are unavailable.</p>
+</section>
+<section id="read-the-measure-that-answers-your-question" class="level2">
+<h2 class="anchored" data-anchor-id="read-the-measure-that-answers-your-question">2. Read the measure that answers your question</h2>
+<p>For the introductory SQL example, open <code>visibility.tsv</code> and start with <code>SQL-A</code> on your first platform. Confirm the scheduled and completed counts, then read <code>mean_jaccard</code> with <code>comparable_pairs</code>. The first describes overlap in the full recommendation sets across repeated responses. The second tells you how many pairs contributed to that mean.</p>
+<p>Repeat the same reading for <code>SQL-B</code> on the same platform. Record the exact prompt IDs, completed counts, and pair counts when describing a difference. Compare results across groups with comparable settings. The workflow groups results by platform and exact prompt, so review the run log if model or search settings varied within a group.</p>
+<p>Use <code>evidence.tsv</code> to examine whether the recommendations met the SQL criteria. Keep relevance, factual accuracy, and citation support as separate measures. If your primary question is about whether a particular provider appears, use the target mention or recommendation count and the completed-response denominator. Report direct prompts separately from prompts that leave the provider open.</p>
+</section>
+<section id="preserve-what-you-need-to-verify-the-results" class="level2">
+<h2 class="anchored" data-anchor-id="preserve-what-you-need-to-verify-the-results">3. Preserve what you need to verify the results</h2>
+<p>Keep the input version, run log, script version or Git commit, and generated tables for the study. For each figure in your report, note which table and rows support it. If you calculate an additional measure, document its unit, denominator, and handling of missing or unclear records so another person can reproduce it.</p>
+<p>Continue to <a href="../../examples/my-study/05-verify-and-explain.html">Verify and explain</a> to reproduce selected calculations and check them against the original responses.</p>
 
 
 </section>

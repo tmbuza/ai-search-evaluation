@@ -287,7 +287,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#preview-the-intended-output" id="toc-preview-the-intended-output" class="nav-link active" data-scroll-target="#preview-the-intended-output">Preview the intended output</a></li>
+  <li><a href="#turn-the-plan-into-a-comparison-table" id="toc-turn-the-plan-into-a-comparison-table" class="nav-link active" data-scroll-target="#turn-the-plan-into-a-comparison-table">1. Turn the plan into a comparison table</a></li>
+  <li><a href="#match-each-measure-to-an-output" id="toc-match-each-measure-to-an-output" class="nav-link" data-scroll-target="#match-each-measure-to-an-output">2. Match each measure to an output</a></li>
+  <li><a href="#decide-how-to-show-incomplete-evidence" id="toc-decide-how-to-show-incomplete-evidence" class="nav-link" data-scroll-target="#decide-how-to-show-incomplete-evidence">3. Decide how to show incomplete evidence</a></li>
   </ul>
 </nav>
     </div>
@@ -313,11 +315,121 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="preview-the-intended-output" class="level2">
-<h2 class="anchored" data-anchor-id="preview-the-intended-output">Preview the intended output</h2>
-<p>Review the synthetic example to understand the expected tables and plots. Create a design table with prompt categories, exact variants, platforms, repeats and expected run count.</p>
-<p>Choose your primary measure before collection, such as the proportion of completed responses recommending a target. Treat claim accuracy, relevance, citation support and repeat similarity as distinct measures.</p>
-<p>Specify how failed requests, empty recommendations, inaccessible references and uncertain judgments will be handled. Do not assign missing measurements a value of zero.</p>
+<p>Before collecting responses, sketch the table or figure that will answer your study question. Use the <a href="../../examples/synthetic/01-preview-the-analysis.html">synthetic preview</a> as a model for how to display counts, denominators, and evidence verdicts.</p>
+<section id="turn-the-plan-into-a-comparison-table" class="level2">
+<h2 class="anchored" data-anchor-id="turn-the-plan-into-a-comparison-table">1. Turn the plan into a comparison table</h2>
+<p>In the introductory SQL planning example, the question is how consistently assistants recommend free introductory resources with practice exercises. Two exact prompts, two platforms, and three repeats per combination give 12 planned runs.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Exact prompt ID</th>
+<th>Platform</th>
+<th style="text-align: right;">Scheduled runs</th>
+<th>Completed runs</th>
+<th>Comparable pairs</th>
+<th>Mean Jaccard similarity</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SQL-A</td>
+<td>Platform A</td>
+<td style="text-align: right;">3</td>
+<td>After review</td>
+<td>After review</td>
+<td>After review</td>
+</tr>
+<tr class="even">
+<td>SQL-B</td>
+<td>Platform A</td>
+<td style="text-align: right;">3</td>
+<td>After review</td>
+<td>After review</td>
+<td>After review</td>
+</tr>
+<tr class="odd">
+<td>SQL-A</td>
+<td>Platform B</td>
+<td style="text-align: right;">3</td>
+<td>After review</td>
+<td>After review</td>
+<td>After review</td>
+</tr>
+<tr class="even">
+<td>SQL-B</td>
+<td>Platform B</td>
+<td style="text-align: right;">3</td>
+<td>After review</td>
+<td>After review</td>
+<td>After review</td>
+</tr>
+</tbody>
+</table>
+<p>Use the recorded platform labels in your study. For this example, mean Jaccard similarity is the primary measure. It summarizes overlap in the full recommendation sets across completed repeats of the same exact prompt on the same platform. Three completed responses produce up to three comparable pairs. Pairs with two empty sets are excluded.</p>
+<p>Eligibility is a separate check. The default similarity calculation uses all coded recommendations in a group. Use the relevance records to assess whether those resources meet the SQL criteria. If you plan to calculate similarity among relevant recommendations only, document that as a separate calculation before collection.</p>
+</section>
+<section id="match-each-measure-to-an-output" class="level2">
+<h2 class="anchored" data-anchor-id="match-each-measure-to-an-output">2. Match each measure to an output</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>Where to look</th>
+<th>What to report</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Recommendation-set consistency</td>
+<td><code>visibility.tsv</code> and <code>consistency.svg</code></td>
+<td>Mean similarity and the number of comparable pairs by exact prompt and platform</td>
+</tr>
+<tr class="even">
+<td>Target recommendation frequency</td>
+<td><code>visibility.tsv</code> and <code>visibility.svg</code></td>
+<td>Completed responses recommending the reference provider out of all completed responses in the group</td>
+</tr>
+<tr class="odd">
+<td>Other provider recommendations</td>
+<td><code>resources.tsv</code></td>
+<td>Recommendation counts and denominators for observed providers by prompt and platform</td>
+</tr>
+<tr class="even">
+<td>Relevance, factual claims, and citation support</td>
+<td><code>evidence.tsv</code></td>
+<td>Counts by measure, verdict, provider, prompt, and platform, including unclear verdicts</td>
+</tr>
+<tr class="odd">
+<td>Overall coverage and factual claim counts</td>
+<td><code>summary.json</code> and <code>claims.svg</code></td>
+<td>Run statuses in the summary and overall claim verdict counts in the figure</td>
+</tr>
+</tbody>
+</table>
+<p>If your question is about a named provider’s discoverability, you may use target recommendation frequency as your primary measure. Keep prompts that name the provider separate from prompts that leave the choice open.</p>
+</section>
+<section id="decide-how-to-show-incomplete-evidence" class="level2">
+<h2 class="anchored" data-anchor-id="decide-how-to-show-incomplete-evidence">3. Decide how to show incomplete evidence</h2>
+<ul>
+<li>Planned runs stay visible in the schedule. Use completed, reviewed responses for rates and report failed and pending counts separately.</li>
+<li>A completed, reviewed response with an empty recommendation set counts in the response denominator. A pair containing that response and a nonempty set has zero similarity.</li>
+<li>A blank rate or mean indicates that a calculation has no eligible denominator. Display it as unavailable.</li>
+<li>Use an unclear verdict when available evidence cannot resolve a claim, relevance judgment, or citation check. Report the unclear count alongside the other verdicts.</li>
+</ul>
+<p>Before moving on, write down your primary measure, comparison groups, denominator, and the output file you will use. Then continue to <a href="../../examples/my-study/02-meet-the-data.html">Meet the data</a> to prepare the input tables.</p>
 
 
 </section>

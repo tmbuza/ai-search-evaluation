@@ -1,13 +1,40 @@
 # Verify and explain
 
-## Verify and explain
+Check a result against the saved responses, then explain how it answers your original question. Keep the calculation, the evidence supporting the coding, and the interpretation visible in your notes.
+
+## 1. Verify the saved outputs
+
+From the project root, after running the workflow, use:
 
 ```bash
 python scripts/python/verify_results.py data/my-study results/my-study
 ```
 
-Independently reproduce at least one frequency and one similarity calculation with the original rows. Audit a sample of verdicts against independent reference material.
+Adjust the paths if you used a different study folder. The script recomputes selected counts, evidence verdict totals, recommendation rates, and pairwise similarities from the encoded inputs. A pass shows agreement for the checked calculations. The empty starter tables can also pass, so check the number of completed runs before drawing conclusions.
 
-Explain why a difference could arise without assuming causation. Distinguish missing evidence from evidence of absence. If uncertainty is large, narrow the claim rather than exaggerate the conclusion.
+## 2. Reproduce a result by hand
 
-Results describe only the study's selected prompts, platforms, collection period and coding decisions.
+Choose one exact prompt and platform with completed, reviewed runs. In the SQL example, you could use `SQL-A` on your first platform.
+
+1. List the completed run IDs from `runs.tsv`. Open the saved responses and write down the distinct providers recommended in each.
+2. Count the runs recommending your reference provider. Divide by the number of completed runs, including reviewed responses that recommend no resources. Compare the count and rate with `visibility.tsv`.
+3. For each pair of responses, divide the number of providers they share by the number of distinct providers across both responses. Skip pairs with two empty sets. Compute the mean of the remaining pair scores and compare it and the pair count with `mean_jaccard` and `comparable_pairs`.
+4. Save the run IDs, sets, calculation, and comparison with the output row. If there are no comparable pairs, record similarity as unavailable.
+
+For a worked numerical calculation, see [Verify and explain in the synthetic example](../synthetic/05-verify-and-explain.qmd).
+
+## 3. Check a sample of the evidence judgments
+
+Trace selected records back to the original text and dated evidence. For the SQL example, verify that an item coded relevant has beginner-level SQL instruction and free exercises. When exercise access cannot be determined from the available evidence, review whether `unclear` is the appropriate verdict.
+
+Check whether each selected claim agrees with its independent reference evidence. For citations, check whether the URL in the response supports the particular claim it accompanies. Record disagreements and corrections in the review log. If you change the input tables, regenerate the results and rerun verification.
+
+## 4. Explain the result within the study's scope
+
+Use your primary measure to answer the question and cite the relevant prompt, platform, and denominator. For the SQL planning example, a reporting sentence could take this form:
+
+> For [exact prompt] on [platform], the mean recommendation-set similarity was [value] across [number] comparable pairs drawn from [number] completed responses.
+
+Then describe relevance using the separate verdict counts. Similarity captures overlap in the recommendation sets. Relevance captures whether the providers fit the criteria. If you compare variants or platforms, document differences in wording, settings, and collection dates that might affect the comparison. Limit conclusions to the studied prompts, conditions, and reviewed evidence.
+
+Continue to [Write the report](06-write-the-report.qmd).

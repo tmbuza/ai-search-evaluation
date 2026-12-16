@@ -287,7 +287,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#define-a-transferable-question" id="toc-define-a-transferable-question" class="nav-link active" data-scroll-target="#define-a-transferable-question">Define a transferable question</a></li>
+  <li><a href="#write-one-question" id="toc-write-one-question" class="nav-link active" data-scroll-target="#write-one-question">1. Write one question</a></li>
+  <li><a href="#write-criteria-a-reviewer-can-apply" id="toc-write-criteria-a-reviewer-can-apply" class="nav-link" data-scroll-target="#write-criteria-a-reviewer-can-apply">2. Write criteria a reviewer can apply</a></li>
+  <li><a href="#bound-the-collection-plan" id="toc-bound-the-collection-plan" class="nav-link" data-scroll-target="#bound-the-collection-plan">3. Bound the collection plan</a></li>
   </ul>
 </nav>
     </div>
@@ -313,12 +315,98 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="define-a-transferable-question" class="level2">
-<h2 class="anchored" data-anchor-id="define-a-transferable-question">Define a transferable question</h2>
-<p>Choose a resource or topic and an audience. For example: How consistently do AI assistants recommend free introductory SQL learning resources suitable for a beginner?</p>
-<p>Specify whether one provider is the target or the objective is broader evaluation of recommendations. Define eligibility criteria before seeing responses: cost, audience, language, topic or other constraints.</p>
-<p>Choose two or more prompt variants, platforms and a feasible number of repeat runs. Decide what constitutes a mention, recommendation, relevant resource, supported claim and valid citation. Document declared conflicts of interest.</p>
-<p>Use the same core question throughout the study. Avoid questions that cannot be checked against dated evidence.</p>
+<p>Choose a task for which someone might ask an AI assistant to find learning resources. Define the intended audience and the criteria for a useful recommendation before collecting any responses.</p>
+<section id="write-one-question" class="level2">
+<h2 class="anchored" data-anchor-id="write-one-question">1. Write one question</h2>
+<p>For this planning example, the audience is a beginner looking for free SQL practice:</p>
+<blockquote class="blockquote">
+<p>How consistently do AI assistants recommend free introductory SQL learning resources that include practice exercises?</p>
+</blockquote>
+<p>A question like this can be answered with saved responses and dated evidence. It identifies the subject, the intended level, and two criteria that a reviewer can check: access cost and the availability of exercises.</p>
+<p>For your own study, write one question and use it throughout the workflow and report. If you care about whether a particular provider appears, name the provider in your research question and decide whether each prompt will name it or leave the choice open. For a broader study, choose a reference provider for <code>target_resource_id</code> in <code>study.json</code> before collection. The current workflow uses that field for the target visibility summary, and <code>resources.tsv</code> gives recommendation counts for the providers observed in the responses.</p>
+</section>
+<section id="write-criteria-a-reviewer-can-apply" class="level2">
+<h2 class="anchored" data-anchor-id="write-criteria-a-reviewer-can-apply">2. Write criteria a reviewer can apply</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Decision</th>
+<th>Example for introductory SQL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Audience</td>
+<td>A beginner with no prior SQL experience</td>
+</tr>
+<tr class="even">
+<td>Relevant recommendation</td>
+<td>Introductory SQL instruction with practice exercises available at no charge</td>
+</tr>
+<tr class="odd">
+<td>Unit of comparison</td>
+<td>The provider, using the same ID for aliases and multiple pages from that provider</td>
+</tr>
+<tr class="even">
+<td>Primary measure</td>
+<td>Mean Jaccard similarity of recommendation sets across repeats of the same prompt on the same platform</td>
+</tr>
+<tr class="odd">
+<td>Supporting measures</td>
+<td>Target recommendation frequency, recommendation relevance, factual claim accuracy, and citation support</td>
+</tr>
+<tr class="even">
+<td>Reference evidence</td>
+<td>Dated course pages or documentation showing topic, audience, exercise availability, and price or access terms</td>
+</tr>
+</tbody>
+</table>
+<p>Decide how to code mentions, recommendations, and unclear cases before collection. For instance, if the evidence confirms free lesson access but exercise access is unclear, record the uncertainty and the source you checked. Record any relationship you have to a provider being evaluated.</p>
+</section>
+<section id="bound-the-collection-plan" class="level2">
+<h2 class="anchored" data-anchor-id="bound-the-collection-plan">3. Bound the collection plan</h2>
+<p>Draft two exact prompt variants with the same scope. For example:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Prompt ID</th>
+<th>Exact wording</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SQL-A</td>
+<td>Recommend free introductory SQL learning resources with practice exercises for a beginner.</td>
+</tr>
+<tr class="even">
+<td>SQL-B</td>
+<td>Where can a beginner find free SQL lessons that include practice exercises?</td>
+</tr>
+</tbody>
+</table>
+<p>Choose platforms and a feasible number of repeats. Two platforms with two prompts and three repeats each would give <strong>12 planned runs</strong>. Record the collection window, the intended search settings, and how you will handle failed requests. Save the chosen question, prompts, criteria, and schedule in your study protocol before running the prompts.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Before you move on
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>You should have one question, a defined audience, checkable eligibility criteria, a reference provider ID, and a small collection plan you can carry out and review.</p>
+</div>
+</div>
+<p>Continue to <a href="../../examples/my-study/01-preview-the-analysis.html">Preview the analysis</a> to plan which outputs will answer your question.</p>
 
 
 </section>

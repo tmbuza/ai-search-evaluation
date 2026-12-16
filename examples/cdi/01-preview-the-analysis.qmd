@@ -1,19 +1,37 @@
 # Preview the analysis
 
-## Preview the evaluation, not the findings
+The bundled CDI baseline is a collection plan. Its 72 runs are marked `pending`. This chapter shows how to read the outputs once responses have been collected and reviewed. The [synthetic preview](../synthetic/01-preview-the-analysis.qmd) provides a completed example of the same measures.
 
-No real responses have been collected for this guide. The following is the planned design:
+## 1. Check coverage before interpreting rates
 
-| Category | Prompts | Platforms | Repeats per prompt/platform | Runs |
-|---|---:|---:|---:|---:|
-| Direct | 2 | 3 | 3 | 18 |
-| Domain | 2 | 3 | 3 | 18 |
-| Task | 2 | 3 | 3 | 18 |
-| Comparative | 2 | 3 | 3 | 18 |
-| Total | 8 | | | 72 |
+Start with `summary.json` for the overall run status counts, then open `visibility.tsv` to see scheduled and completed runs by platform and exact prompt. Each prompt–platform combination has three planned runs.
 
-54 runs ask about resources without naming CDI; 18 explicitly name it. Compare these categories separately.
+| Prompt category | Planned runs | What to examine |
+|---|---:|---|
+| Direct | 18 | How assistants describe CDI when the prompt names it. |
+| Domain | 18 | Whether CDI appears among practical bioinformatics and data science resources. |
+| Task | 18 | Whether CDI appears among resources for AI-assisted microbiome analysis in R. |
+| Comparative | 18 | Whether CDI appears in comparisons of independent providers. |
+| **Total** | **72** | **18 direct runs and 54 indirect runs.** |
 
-Expected outputs: visibility rates, recommendation frequencies for observed comparators, coded claim/citation evidence, and within-platform repeat consistency. Variant A/B contrasts will be descriptive. The synthetic example shows the format of these outputs, not what CDI should obtain.
+Report the completed denominator beside each count. A completed response with no CDI mention contributes to the visibility denominator. Failed and pending runs are counted separately and excluded from rates. A blank rate indicates that the group has no eligible responses.
 
-Interpret all real findings relative to the observed time, prompts, platform configurations and reference evidence.
+## 2. Read the results alongside the evidence
+
+| Question | Output to open | What to read |
+|---|---|---|
+| Was CDI mentioned or recommended? | `visibility.tsv` and `visibility.svg` | Read target mention and recommendation counts in the table. The figure shows recommendation frequency. Keep direct prompts separate when interpreting discovery. |
+| Which other providers appeared? | `resources.tsv` | Compare recommendation counts and completed denominators for providers under the same prompt and platform. |
+| How well did recommendations fit the prompt? | `evidence.tsv` | Review relevance verdicts for recommended resources, including unclear cases. |
+| Were factual claims and citations supported? | `evidence.tsv` and `claims.svg` | Use the table to isolate CDI and the relevant group and measure. The figure summarizes factual claim verdicts across the study. Citation verdicts are read separately from the table. |
+| How similar were repeated recommendations? | `visibility.tsv` and `consistency.svg` | Read mean Jaccard similarity alongside the number of comparable response pairs. Similarity concerns the full recommendation sets. |
+
+For any reported rate, retain the relevant unit. Recommendation frequency uses completed responses. Claim support uses reviewed claims, including unclear verdicts. Citation support uses reviewed citation–claim relationships.
+
+## 3. Plan the first comparison
+
+Start with the task prompt `T-A`. For each platform, read the scheduled count, completed count, CDI mentions, and CDI recommendations from `visibility.tsv`. Then inspect the CDI rows in `evidence.tsv` to see whether a recommendation satisfied the task and whether descriptions of CDI were supported. Trace any reported claim or citation verdict to the coded record and dated evidence.
+
+Next, compare `T-A` with `T-B` within the same platform. Record the exact wording, denominators, settings, and collection window. Describe differences as observations from these runs, with three scheduled repeats per variant and platform.
+
+Continue to [Meet the data](02-meet-the-data.qmd) to see how prompts, runs, original responses, and reviewed evidence are connected.

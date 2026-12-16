@@ -287,7 +287,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#prepare-your-inputs" id="toc-prepare-your-inputs" class="nav-link active" data-scroll-target="#prepare-your-inputs">Prepare your inputs</a></li>
+  <li><a href="#set-up-the-study-files" id="toc-set-up-the-study-files" class="nav-link active" data-scroll-target="#set-up-the-study-files">1. Set up the study files</a></li>
+  <li><a href="#turn-the-plan-into-prompts-and-scheduled-runs" id="toc-turn-the-plan-into-prompts-and-scheduled-runs" class="nav-link" data-scroll-target="#turn-the-plan-into-prompts-and-scheduled-runs">2. Turn the plan into prompts and scheduled runs</a></li>
+  <li><a href="#save-each-response-and-document-its-context" id="toc-save-each-response-and-document-its-context" class="nav-link" data-scroll-target="#save-each-response-and-document-its-context">3. Save each response and document its context</a></li>
+  <li><a href="#link-the-reviewed-records" id="toc-link-the-reviewed-records" class="nav-link" data-scroll-target="#link-the-reviewed-records">4. Link the reviewed records</a></li>
   </ul>
 </nav>
     </div>
@@ -313,11 +316,92 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="prepare-your-inputs" class="level2">
-<h2 class="anchored" data-anchor-id="prepare-your-inputs">Prepare your inputs</h2>
-<p>Copy the empty tables from <code>data/my-study/</code> and keep the originals as a template. Set your study label and target resource ID in study.json. For a broad domain study select a clearly defined target for the visibility calculation; resources.tsv also covers other observed providers.</p>
-<p>Populate prompts.tsv, then runs.tsv with one planned execution per row and pending status. Use distinct IDs and stable resource identifiers. Preserve original responses under raw/ and collect dated supporting evidence.</p>
-<p>Copy the protocol, resource registry and review log templates. Follow the coding workflow in the CDI worked example. Do not include private account information or personal identifiers in public datasets.</p>
+<p>Prepare the tables for your study before collecting responses. In your own copy of the project, use <code>data/my-study/</code> as the working input folder. The bundled tables start with headers only. Keep a clean copy of the templates so you can reuse them for another study.</p>
+<section id="set-up-the-study-files" class="level2">
+<h2 class="anchored" data-anchor-id="set-up-the-study-files">1. Set up the study files</h2>
+<p>In <code>study.json</code>, set <code>study</code> to your study label and replace <code>SET_TARGET</code> in <code>target_resource_id</code> with the stable ID of the reference provider you chose. Use that same ID wherever the provider appears in a coded table.</p>
+<p>Copy <code>templates/protocol.md</code>, <code>templates/resources.tsv</code>, and <code>templates/review-log.tsv</code> into your study materials. In the resource registry, record a canonical provider ID, its name, aliases, and the evidence for inclusion. Keep the original names and URLs in the saved responses so your coding decisions can be traced.</p>
+</section>
+<section id="turn-the-plan-into-prompts-and-scheduled-runs" class="level2">
+<h2 class="anchored" data-anchor-id="turn-the-plan-into-prompts-and-scheduled-runs">2. Turn the plan into prompts and scheduled runs</h2>
+<p>Add one row per exact prompt to <code>prompts.tsv</code>. For the SQL planning example, <code>SQL-A</code> and <code>SQL-B</code> are two variants in the same category. Enter the wording from your protocol in the <code>text</code> column.</p>
+<p>In <code>runs.tsv</code>, add one row for each planned prompt, platform, and repetition. The SQL design in the preview would produce 12 rows. The first planned row could look like this, with <code>Platform A</code> replaced by the platform you choose:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><code>run_id</code></th>
+<th><code>prompt_id</code></th>
+<th><code>platform</code></th>
+<th style="text-align: right;"><code>repeat</code></th>
+<th><code>status</code></th>
+<th><code>review_status</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SQL-A-P1-R1</code></td>
+<td><code>SQL-A</code></td>
+<td>Platform A</td>
+<td style="text-align: right;">1</td>
+<td><code>pending</code></td>
+<td><code>pending</code></td>
+</tr>
+</tbody>
+</table>
+<p>Keep all the columns in the supplied TSV. Fill in collection metadata when the run takes place. Give every run a unique ID and keep the prompt, platform, and repeat combination unique.</p>
+</section>
+<section id="save-each-response-and-document-its-context" class="level2">
+<h2 class="anchored" data-anchor-id="save-each-response-and-document-its-context">3. Save each response and document its context</h2>
+<ol type="1">
+<li>Submit the exact prompt under the conditions in your protocol. Preserve the first response, including source URLs and which claims they accompany.</li>
+<li>Save its text under <code>data/my-study/raw/</code>. For the example run, store <code>raw/SQL-A-P1-R1.txt</code> in the run’s <code>raw_path</code> field. This path is relative to the study input folder.</li>
+<li>Record the timestamp and time zone, model label, search mode, and any deviations in the run log. Mark the saved response as <code>completed</code> and keep <code>review_status</code> as <code>pending</code> during coding. Record failed attempts and their reasons in the log.</li>
+</ol>
+<p>Collect dated reference evidence for the claims you evaluate. For the SQL example, course pages can document beginner level, pricing, and exercise access. Save the relevant excerpt, source, and access date. Review saved material for personal or account information before sharing it.</p>
+</section>
+<section id="link-the-reviewed-records" class="level2">
+<h2 class="anchored" data-anchor-id="link-the-reviewed-records">4. Link the reviewed records</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Table</th>
+<th>One row represents</th>
+<th>Key link</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>mentions.tsv</code></td>
+<td>One distinct provider mentioned in a completed response, with recommendation and relevance codes</td>
+<td><code>run_id</code> and <code>resource_id</code></td>
+</tr>
+<tr class="even">
+<td><code>claims.tsv</code></td>
+<td>One independently assessable factual claim, with a verdict and supporting evidence notes</td>
+<td><code>run_id</code> and a unique <code>claim_id</code></td>
+</tr>
+<tr class="odd">
+<td><code>citations.tsv</code></td>
+<td>One relationship between a cited URL and the claim it accompanies, with its own verdict</td>
+<td><code>run_id</code>, <code>claim_id</code>, and a unique <code>citation_id</code></td>
+</tr>
+</tbody>
+</table>
+<p>If a response recommends nothing, check whether it still mentions resources or makes factual claims. A completed response can have no recommendation records. Mark the run <code>reviewed</code> once all in-scope coding has been checked against the saved response and reference evidence.</p>
+<p>Use <a href="../../99-inputs-and-checks.html">Inputs and checks</a> for the full field definitions and the <a href="../../examples/cdi/02-meet-the-data.html">CDI collection example</a> for a second walk-through. Continue to <a href="../../examples/my-study/03-check-the-data.html">Check the data</a> before generating results.</p>
 
 
 </section>
