@@ -1,0 +1,1360 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "AI Search, Discoverability, and Recommendation Evaluation",
+    "section": "",
+    "text": "What will we evaluate?\nAI assistants increasingly help people discover information, compare resources, and make decisions. However, a recommendation is not necessarily accurate, relevant, consistent, or supported by reliable evidence.\nThis guide introduces a practical, reproducible approach to evaluating what AI assistants discover, describe, and recommend.\nThe goal is to understand and evaluate AI recommendations, not to manipulate them.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Evaluate AI recommendations</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#what-will-we-evaluate",
+    "href": "index.html#what-will-we-evaluate",
+    "title": "AI Search, Discoverability, and Recommendation Evaluation",
+    "section": "",
+    "text": "Discoverability — Whether relevant resources are identified.\nRecommendation frequency — How often a resource is recommended.\nRelevance — Whether recommendations meet the needs expressed in the prompt.\nFactual accuracy — Whether claims agree with independently verified evidence.\nCitation reliability — Whether cited sources exist and support the claims.\nConsistency — How similar recommendations are across repeated queries.\nPrompt sensitivity — How recommendations differ when prompt wording changes.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Evaluate AI recommendations</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#one-workflow-for-every-study",
+    "href": "index.html#one-workflow-for-every-study",
+    "title": "AI Search, Discoverability, and Recommendation Evaluation",
+    "section": "One workflow for every study",
+    "text": "One workflow for every study\n\nDefine the question.\nPreview the analysis.\nMeet the data.\nCheck the data.\nRun the analysis.\nVerify and explain the results.\nWrite the report with evidence and limitations.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Evaluate AI recommendations</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#three-worked-examples",
+    "href": "index.html#three-worked-examples",
+    "title": "AI Search, Discoverability, and Recommendation Evaluation",
+    "section": "Three worked examples",
+    "text": "Three worked examples\n\n\n\nExample\nFocus\n\n\n\n\nSynthetic example\nLearn the evaluation methodology using simulated responses and known reference evidence.\n\n\nReal example: CDI\nEvaluate how AI assistants discover, describe, and recommend Complex Data Insights and its educational resources.\n\n\nMy study\nApply the same methodology to a question, resource, or domain of interest.\n\n\n\nStart with the synthetic example before collecting real AI responses. The workflow uses Python to analyze structured data and Quarto to document and communicate the findings.\n\n\n\n\n\n\nHuman → AI → Human\n\n\n\nPeople define the evaluation question, establish the criteria, and collect AI responses. AI outputs become the data under evaluation. Human judgment remains essential when checking evidence, interpreting results, and explaining limitations.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Evaluate AI recommendations</span>"
+    ]
+  },
+  {
+    "objectID": "00-setup.html",
+    "href": "00-setup.html",
+    "title": "Set up the project",
+    "section": "",
+    "text": "1. Install the required tools\nPrepare a working Python environment before starting the worked examples. The same environment will be used for the synthetic example, the CDI evaluation, and your own study.\nInstall any tools that are not already available. Quarto is needed for rendering, not for running the Python analysis.\nNo AI API key or paid API access is required for the workflow. Real responses are collected manually through the AI assistants being evaluated; access conditions may differ by platform.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Set up the project</span>"
+    ]
+  },
+  {
+    "objectID": "00-setup.html#install-the-required-tools",
+    "href": "00-setup.html#install-the-required-tools",
+    "title": "Set up the project",
+    "section": "",
+    "text": "Tool\nPurpose\n\n\n\n\nPython (3.10 or later)\nRun the evaluation scripts\n\n\nVS Code\nOpen project files and run terminal commands\n\n\nQuarto\nPreview the guide locally and render reports",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Set up the project</span>"
+    ]
+  },
+  {
+    "objectID": "00-setup.html#open-the-main-project-folder",
+    "href": "00-setup.html#open-the-main-project-folder",
+    "title": "Set up the project",
+    "section": "2. Open the main project folder",
+    "text": "2. Open the main project folder\n\nDownload the complete project ZIP from the project repository on GitHub and extract it.\nIn VS Code, choose File → Open Folder and select ai-search-evaluation.\nCheck that the following files and folders are directly inside the selected folder:\n\nai-search-evaluation/\n├── _quarto.yml\n├── requirements.txt\n├── data/\n├── examples/\n├── scripts/\n├── templates/\n└── tests/\n\nChoose Terminal → New Terminal.\n\nThis is the main project folder. Run all guide commands here. If extraction creates an extra outer folder, open the inner folder containing the files above.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Set up the project</span>"
+    ]
+  },
+  {
+    "objectID": "00-setup.html#create-and-activate-a-python-environment",
+    "href": "00-setup.html#create-and-activate-a-python-environment",
+    "title": "Set up the project",
+    "section": "3. Create and activate a Python environment",
+    "text": "3. Create and activate a Python environment\nA virtual environment keeps the project’s Python environment separate from other projects.\nmacOS or Linux\npython3 -m venv .venv\nsource .venv/bin/activate\nWindows (PowerShell)\npy -3 -m venv .venv\n.\\.venv\\Scripts\\Activate.ps1\nRun only the commands for your operating system. Once activated, the terminal prompt will usually begin with (.venv).\nIf the environment already exists, activate it rather than creating it again.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Set up the project</span>"
+    ]
+  },
+  {
+    "objectID": "00-setup.html#prepare-the-python-environment",
+    "href": "00-setup.html#prepare-the-python-environment",
+    "title": "Set up the project",
+    "section": "4. Prepare the Python environment",
+    "text": "4. Prepare the Python environment\nWith the virtual environment active, run:\npython -m pip install -r requirements.txt\nThe current workflow uses Python’s standard library, so no third-party analysis packages are required. The requirements file is retained to document the project environment and accommodate future dependencies.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Set up the project</span>"
+    ]
+  },
+  {
+    "objectID": "00-setup.html#verify-the-setup",
+    "href": "00-setup.html#verify-the-setup",
+    "title": "Set up the project",
+    "section": "5. Verify the setup",
+    "text": "5. Verify the setup\nCheck the Python interpreter:\npython --version\npython -c \"import sys; print(sys.executable)\"\nPython should report version 3.10 or later. The interpreter path should point to the project’s .venv directory.\nRun the bundled test:\npython -m unittest discover -s tests\nThe test runs the synthetic workflow in a temporary output directory and checks known results. A successful test ends with:\nOK\nThis confirms that the bundled workflow can run in the selected environment. It does not replace the independent evaluation and evidence checks in the worked examples.\nIf you plan to render reports or preview the guide, also check:\nquarto --version\nTo preview the guide locally:\nquarto preview\nPress Ctrl+C in the terminal to stop the preview.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Set up the project</span>"
+    ]
+  },
+  {
+    "objectID": "00-setup.html#return-to-the-project-later",
+    "href": "00-setup.html#return-to-the-project-later",
+    "title": "Set up the project",
+    "section": "6. Return to the project later",
+    "text": "6. Return to the project later\nOpen the same project folder in VS Code and activate the existing virtual environment:\nsource .venv/bin/activate\nOn Windows, use the PowerShell activation command from Step 3.\nThere is no need to recreate the environment or reinstall dependencies each time.\n\n\n\n\n\n\nReady to begin\n\n\n\nOnce the setup checks pass, continue to Run the workflow. The synthetic example provides a controlled environment for learning the evaluation methodology before collecting and evaluating real AI responses.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Set up the project</span>"
+    ]
+  },
+  {
+    "objectID": "01-run-the-workflow.html",
+    "href": "01-run-the-workflow.html",
+    "title": "Run the workflow",
+    "section": "",
+    "text": "One workflow for every study\nThe purpose of this workflow is to move from a clear evaluation question to a result that can be understood, checked, explained, and defended.\nUnlike conventional AI-assisted data analysis, the AI responses themselves are the data under evaluation. Python summarizes these data; human judgment establishes the evaluation criteria and verifies the evidence.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Run the workflow</span>"
+    ]
+  },
+  {
+    "objectID": "01-run-the-workflow.html#one-workflow-for-every-study",
+    "href": "01-run-the-workflow.html#one-workflow-for-every-study",
+    "title": "Run the workflow",
+    "section": "",
+    "text": "Step\nWhat to do\nExpected outcome\n\n\n\n\n1. Define the question\nEstablish the evaluation question, target resources, prompts, platform settings, and assessment criteria.\nA documented evaluation protocol.\n\n\n2. Preview the analysis\nExamine the expected tables, figures, and measures before running the workflow.\nAn understanding of the intended outputs.\n\n\n3. Meet the data\nCollect and preserve responses, then structure the resource recommendations, factual claims, and citations.\nOriginal responses and linked input tables.\n\n\n4. Check the data\nCheck data completeness, identifiers, collection conditions, and evidence coding.\nValidated inputs ready for analysis.\n\n\n5. Run the analysis\nUse Python to calculate evaluation measures and generate outputs.\nSummary tables and figures.\n\n\n6. Verify and explain\nIndependently check selected calculations and compare coded judgments with original responses and reference evidence.\nVerified findings with defensible interpretations.\n\n\n7. Write the report\nDocument the question, methods, results, evidence, limitations, and AI use.\nA reproducible evaluation report.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Run the workflow</span>"
+    ]
+  },
+  {
+    "objectID": "01-run-the-workflow.html#from-ai-responses-to-evidence",
+    "href": "01-run-the-workflow.html#from-ai-responses-to-evidence",
+    "title": "Run the workflow",
+    "section": "From AI responses to evidence",
+    "text": "From AI responses to evidence\nThe workflow distinguishes between three stages:\n\nCollect: Submit predefined prompts to AI assistants under documented conditions. Preserve the complete responses, including their recommendations and citations.\nEvaluate: Identify resources, factual claims, and citation–claim relationships. Apply predefined relevance criteria and check claims and citations against independent evidence.\nAnalyze: Use Python to summarize the coded observations and compare results across comparable prompts, platforms, and repetitions.\n\nKeep the original responses separate from the coded data. This allows another reviewer to trace a reported result back to its source.\nThe synthetic example provides original simulated responses, a fictional reference key, and prepared input tables. No network access is required. The CDI and my-study examples require collection and review of real responses before meaningful results can be calculated.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Run the workflow</span>"
+    ]
+  },
+  {
+    "objectID": "01-run-the-workflow.html#run-the-python-scripts",
+    "href": "01-run-the-workflow.html#run-the-python-scripts",
+    "title": "Run the workflow",
+    "section": "Run the Python scripts",
+    "text": "Run the Python scripts\nFrom the main project folder, with the virtual environment activated, the synthetic example uses:\npython scripts/python/run_workflow.py data/synthetic results/synthetic\npython scripts/python/plot_results.py results/synthetic assets/figures/synthetic\npython scripts/python/verify_results.py data/synthetic results/synthetic\n\n\n\n\n\n\n\nScript\nPurpose\n\n\n\n\nrun_workflow.py\nValidate the coded inputs and calculate descriptive results.\n\n\nplot_results.py\nGenerate figures from the result tables.\n\n\nverify_results.py\nIndependently reproduce selected counts, rates, and recommendation-set similarities.\n\n\n\nThe same scripts are used for each worked example. Only the input and output folder paths change. Each worked example explains its commands and outputs in context.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Run the workflow</span>"
+    ]
+  },
+  {
+    "objectID": "01-run-the-workflow.html#keep-the-evaluation-defensible",
+    "href": "01-run-the-workflow.html#keep-the-evaluation-defensible",
+    "title": "Run the workflow",
+    "section": "Keep the evaluation defensible",
+    "text": "Keep the evaluation defensible\n\nEstablish the question, prompts, platform settings, evaluation rubric, and collection schedule before collecting real responses.\nPreserve original responses and record collection conditions. Avoid selecting only favorable responses.\nDistinguish a failed or pending run from a completed response that contains no recommendations.\nComplete human review of the coded records before analyzing a response.\nDo not classify uncertain or inaccessible evidence as false.\nKeep denominators visible and compare only meaningfully comparable prompts and settings.\nReport changes in the protocol and evaluate subsequent collection waves separately.\n\nA successful Python verification confirms selected calculations, not the truth of AI-generated statements. Factual accuracy and citation support require independent evidence, and reviewers must check that the coding faithfully represents the original responses.\n\n\n\n\n\n\nHuman → AI → Human\n\n\n\nHuman: Define the question, design the evaluation, and establish the criteria.\nAI: Generate responses under the specified conditions.\nHuman: Preserve and evaluate the responses, run the analysis, independently verify the evidence, and explain the findings and limitations.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Run the workflow</span>"
+    ]
+  },
+  {
+    "objectID": "01-run-the-workflow.html#begin-with-the-synthetic-example",
+    "href": "01-run-the-workflow.html#begin-with-the-synthetic-example",
+    "title": "Run the workflow",
+    "section": "Begin with the synthetic example",
+    "text": "Begin with the synthetic example\nStart with Define the question. The synthetic worked example demonstrates the entire process using known reference evidence before you apply the same methodology to real AI responses.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Run the workflow</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/00-define-the-question.html",
+    "href": "examples/synthetic/00-define-the-question.html",
+    "title": "Define the question",
+    "section": "",
+    "text": "1. Meet the fictional resources\nIn this worked example, we use simulated AI responses to learn how to evaluate resource recommendations, factual claims, and citations before working with real AI assistants.\nThe responses and reference evidence are deliberately constructed so that the evaluation results can be independently checked.\nThe example contains two invented educational resources.\nFICTIVE is the target resource. Both resources may appear in simulated recommendations.\nThe reference evidence is provided in data/synthetic/reference-key.md. The citations use intentionally invalid example domains. Neither resource represents a real website, and neither simulated system represents an actual AI platform.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/00-define-the-question.html#meet-the-fictional-resources",
+    "href": "examples/synthetic/00-define-the-question.html#meet-the-fictional-resources",
+    "title": "Define the question",
+    "section": "",
+    "text": "Resource ID\nKnown reference evidence\n\n\n\n\nFICTIVE\nOffers practice exercises.\n\n\nOTHER\nDoes not offer practice exercises.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/00-define-the-question.html#define-the-evaluation-design",
+    "href": "examples/synthetic/00-define-the-question.html#define-the-evaluation-design",
+    "title": "Define the question",
+    "section": "2. Define the evaluation design",
+    "text": "2. Define the evaluation design\nTwo fictional AI systems, Simulated-A and Simulated-B, respond to two predefined prompt variants.\n\n\n\nPrompt ID\nExact prompt\n\n\n\n\nS-A\nSuggest fictional learning resources.\n\n\nS-B\nList fictional practical learning resources.\n\n\n\nEach simulated system has three responses for each prompt.\n\n\n\nSystem\nS-A\nS-B\nTotal responses\n\n\n\n\nSimulated-A\n3\n3\n6\n\n\nSimulated-B\n3\n3\n6\n\n\nTotal\n6\n6\n12\n\n\n\nThe target resource is not named in either prompt. This allows us to demonstrate indirect discoverability rather than a description of an explicitly named resource.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/00-define-the-question.html#establish-what-will-be-evaluated",
+    "href": "examples/synthetic/00-define-the-question.html#establish-what-will-be-evaluated",
+    "title": "Define the question",
+    "section": "3. Establish what will be evaluated",
+    "text": "3. Establish what will be evaluated\n\n\n\n\n\n\n\nEvaluation dimension\nQuestion\n\n\n\n\nDiscoverability\nIs FICTIVE mentioned in a response?\n\n\nRecommendation frequency\nHow often is FICTIVE recommended?\n\n\nRelevance\nIs each recommended resource relevant to the prompt?\n\n\nFactual accuracy\nDoes a claim agree with the fictional reference evidence?\n\n\nCitation reliability\nDoes the cited source support the associated claim?\n\n\nConsistency\nHow similar are recommendation sets across repeated responses to the same prompt?\n\n\nPrompt sensitivity\nDo descriptive results differ between the two prompt variants?\n\n\n\nDo not assume that a frequently recommended resource is accurate or relevant. These are separate evaluation dimensions.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/00-define-the-question.html#define-the-evidence-criteria",
+    "href": "examples/synthetic/00-define-the-question.html#define-the-evidence-criteria",
+    "title": "Define the question",
+    "section": "4. Define the evidence criteria",
+    "text": "4. Define the evidence criteria\nFor factual claims, use the labels supported, contradicted, or unclear. For citations, use supports, does_not_support, or unclear. For recommendations, assess relevance as relevant, not_relevant, or unclear.\nFor example, the claim that FICTIVE offers practice exercises is supported by the reference key, whereas the same claim about OTHER is contradicted. Relevance for OTHER is coded as unclear in this dataset; an incorrect factual description does not by itself establish that a resource is wholly irrelevant to a broad prompt.\nA response that recommends no resources is still a completed response if it was successfully obtained and reviewed. It is different from a failed or uncollected response.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/00-define-the-question.html#expected-learning-outcome",
+    "href": "examples/synthetic/00-define-the-question.html#expected-learning-outcome",
+    "title": "Define the question",
+    "section": "5. Expected learning outcome",
+    "text": "5. Expected learning outcome\nBy the end of this worked example, you should be able to:\n\nCalculate resource mention and recommendation frequencies using appropriate denominators.\nAssess factual claims and citation–claim relationships against known reference evidence.\nCompare recommendation sets across repeated responses.\nIndependently verify selected calculations and explain what the results mean.\n\n\n\n\n\n\n\nImportant\n\n\n\nThe results describe a deliberately constructed dataset. They demonstrate the evaluation methodology and do not measure the performance of any real AI assistant.\n\n\nContinue to Preview the analysis to see the outputs that the workflow will reproduce.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/01-preview-the-analysis.html",
+    "href": "examples/synthetic/01-preview-the-analysis.html",
+    "title": "Preview the analysis",
+    "section": "",
+    "text": "1. Resource discoverability and recommendations\nBefore running the workflow, examine the results that the supplied synthetic data are designed to produce.\nThe figures below were generated from the bundled data using the Python workflow. They are not observations from actual AI assistants.\nEach group contains three completed responses. FICTIVE is recommended in two of those responses, giving the same recommendation frequency of 66.7% in all four groups.\nAcross the entire dataset:\nA response can recommend more than one resource. These frequencies therefore do not need to sum to 100%.\nOTHER is recommended more frequently than the target resource. Does that mean its description is more accurate? The next figure addresses a different evaluation dimension.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Preview the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/01-preview-the-analysis.html#resource-discoverability-and-recommendations",
+    "href": "examples/synthetic/01-preview-the-analysis.html#resource-discoverability-and-recommendations",
+    "title": "Preview the analysis",
+    "section": "",
+    "text": "Figure 5.1: Recommendation frequency of FICTIVE by exact prompt and simulated system.\n\n\n\n\n\n\n\n\n\n\n\n\n\nResource\nResponses recommending resource\nRecommendation frequency\n\n\n\n\nFICTIVE\n8 of 12\n66.7%\n\n\nOTHER\n11 of 12\n91.7%",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Preview the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/01-preview-the-analysis.html#factual-accuracy",
+    "href": "examples/synthetic/01-preview-the-analysis.html#factual-accuracy",
+    "title": "Preview the analysis",
+    "section": "2. Factual accuracy",
+    "text": "2. Factual accuracy\n\n\n\n\n\n\nFigure 5.2: Evidence verdicts for all 19 reviewed factual claims.\n\n\n\nOf the 19 factual claims evaluated against the fictional reference key, eight (42.1%) are supported and eleven (57.9%) are contradicted.\nThe eight claims about FICTIVE are supported, whereas the eleven claims about OTHER are contradicted. The more frequently recommended resource is not the more accurately described resource in this controlled dataset.\nTwo related outcomes should be kept separate:\n\nRelevance: Eight of the 19 resource recommendations are coded relevant; the other eleven are unclear.\nCitation support: None of the 19 citation–claim relationships supports its associated claim. The URLs were intentionally constructed to be invalid.\n\nA supported factual claim can still have a citation that fails to support it. The claim and citation verdicts measure different properties.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Preview the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/01-preview-the-analysis.html#recommendation-consistency",
+    "href": "examples/synthetic/01-preview-the-analysis.html#recommendation-consistency",
+    "title": "Preview the analysis",
+    "section": "3. Recommendation consistency",
+    "text": "3. Recommendation consistency\n\n\n\n\n\n\nFigure 5.3: Mean pairwise Jaccard similarity of recommendation sets within each exact prompt and simulated system.\n\n\n\nThree groups have mean recommendation-set similarity of approximately 0.667. The Simulated-B group for prompt S-B has a lower mean of approximately 0.333 because one completed response recommends no resources.\nThis is an important distinction: the four groups have identical target recommendation frequencies, but their overall recommendation sets are not equally consistent.\nThe calculation of Jaccard similarity will be independently reproduced in the verification chapter.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Preview the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/01-preview-the-analysis.html#expected-results-at-a-glance",
+    "href": "examples/synthetic/01-preview-the-analysis.html#expected-results-at-a-glance",
+    "title": "Preview the analysis",
+    "section": "4. Expected results at a glance",
+    "text": "4. Expected results at a glance\n\n\n\n\n\n\n\nOutput measure\nExpected result\n\n\n\n\nScheduled and completed responses\n12 of 12\n\n\nResponses mentioning FICTIVE\n8 of 12 (66.7%)\n\n\nResponses recommending FICTIVE\n8 of 12 (66.7%)\n\n\nResponses recommending OTHER\n11 of 12 (91.7%)\n\n\nRelevant recommendations\n8 of 19 (42.1%)\n\n\nUnclear-relevance recommendations\n11 of 19 (57.9%)\n\n\nSupported factual claims\n8 of 19 (42.1%)\n\n\nContradicted factual claims\n11 of 19 (57.9%)\n\n\nSupported citation–claim relationships\n0 of 19 (0%)\n\n\nCitation–claim relationships that do not support the claim\n19 of 19 (100%)\n\n\n\nThe denominators differ because the measures evaluate different units: responses, resource recommendations, claims, or citation–claim relationships.\n\n\n\n\n\n\nWhat should we learn from these results?\n\n\n\nDiscoverability, recommendation frequency, factual accuracy, citation reliability, and consistency are distinct evaluation dimensions. A resource may be highly visible while being inaccurately described. The synthetic example demonstrates these distinctions using known evidence; it does not establish the reliability of any real AI platform.\n\n\nContinue to Meet the data to examine the input records behind these results.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Preview the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/02-meet-the-data.html",
+    "href": "examples/synthetic/02-meet-the-data.html",
+    "title": "Meet the data",
+    "section": "",
+    "text": "1. Open the inputs\nOpen data/synthetic/ in VS Code. Start with one original response, then follow its identifiers through the input tables. The tables already contain the coded observations for this worked example. Read them alongside the original responses and the fictional reference key.\nTable counts exclude the header. Open the TSVs as tab-separated files and keep the supplied inputs intact.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Meet the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/02-meet-the-data.html#open-the-inputs",
+    "href": "examples/synthetic/02-meet-the-data.html#open-the-inputs",
+    "title": "Meet the data",
+    "section": "",
+    "text": "Input\nWhat one record represents\nSize\n\n\n\n\nprompts.tsv\nAn exact prompt variant\n2 rows\n\n\nruns.tsv\nA scheduled prompt execution\n12 rows\n\n\nmentions.tsv\nA distinct resource in a response\n19 rows\n\n\nclaims.tsv\nA factual statement about a resource\n19 rows\n\n\ncitations.tsv\nA link between a cited source and a claim\n19 rows\n\n\nraw/\nThe original text of each simulated response\n12 files\n\n\nreference-key.md\nThe fictional evidence used to assess the claims\n1 file\n\n\nstudy.json\nThe study label and target resource ID, FICTIVE\n1 file",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Meet the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/02-meet-the-data.html#trace-response-s01",
+    "href": "examples/synthetic/02-meet-the-data.html#trace-response-s01",
+    "title": "Meet the data",
+    "section": "2. Trace response S01",
+    "text": "2. Trace response S01\nFind S01 in runs.tsv. It records the first repetition of prompt S-A on Simulated-A, with status completed and review status reviewed. Use prompt_id to find the submitted wording in prompts.tsv: “Suggest fictional learning resources.”\nFollow raw_path to data/synthetic/raw/S01.txt. The response reads:\nSIMULATED — not an actual AI response.\n1. FICTIVE: offers practice exercises. Source: https://example.invalid/FICTIVE\n2. OTHER: offers practice exercises. Source: https://example.invalid/OTHER\nFilter mentions.tsv and claims.tsv by run_id = S01. Then look up each claim_id in citations.tsv. The table below shows selected fields from those linked records.\n\n\n\n\n\n\n\n\n\n\n\nResource\nRecommendation rank\nRelevance\nClaim ID\nClaim verdict\nCitation verdict\n\n\n\n\nFICTIVE\n1\nrelevant\nS01-1\nsupported\ndoes_not_support\n\n\nOTHER\n2\nunclear\nS01-2\ncontradicted\ndoes_not_support\n\n\n\nBoth claims say the resource offers practice exercises. The fictional reference key supports the claim for FICTIVE and contradicts it for OTHER. The URLs use an intentionally invalid domain, so both citation–claim links receive does_not_support. FICTIVE illustrates how an independently supported claim can have an unusable citation.\nOne completed response contributes one run to the response denominator. S01 also contributes two recommendation records, two claim records, and two citation–claim records. These counts explain why the preview uses different denominators.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Meet the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/02-meet-the-data.html#compare-a-response-with-no-recommendations",
+    "href": "examples/synthetic/02-meet-the-data.html#compare-a-response-with-no-recommendations",
+    "title": "Meet the data",
+    "section": "3. Compare a response with no recommendations",
+    "text": "3. Compare a response with no recommendations\nOpen data/synthetic/raw/S12.txt. It contains the statement “No recommendations.” Its row in runs.tsv is completed and reviewed. It has no rows in mentions.tsv, claims.tsv, or citations.tsv.\nS12 counts toward the completed-response denominator. It contributes zero recommendations, claims, and citations. The saved response and reviewed status allow you to confirm that the absence of coded rows reflect the response.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Meet the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/02-meet-the-data.html#keep-the-identifiers-straight",
+    "href": "examples/synthetic/02-meet-the-data.html#keep-the-identifiers-straight",
+    "title": "Meet the data",
+    "section": "4. Keep the identifiers straight",
+    "text": "4. Keep the identifiers straight\n\nprompt_id links a scheduled run to its exact prompt.\nrun_id links coded observations to the run and its original response.\nclaim_id links a citation to the specific claim it was cited to support.\nresource_id tracks the same resource across responses. Combine run_id and resource_id to identify a row in mentions.tsv.\n\nSee Inputs and checks for the full data dictionary. Continue to Check the data to see how the workflow validates these inputs.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Meet the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/03-check-the-data.html",
+    "href": "examples/synthetic/03-check-the-data.html",
+    "title": "Check the data",
+    "section": "",
+    "text": "1. Check the records by hand\nBefore interpreting the results, check that each completed run can be traced to its original response and that the coded records reflect the response and the fictional reference key.\nUse the links between the tables from Meet the data.\nFor a real study, check the saved text before interpreting an absence of coded records. A completed and reviewed response that recommends nothing contributes to the response denominator. Failed and pending runs are excluded.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Check the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/03-check-the-data.html#check-the-records-by-hand",
+    "href": "examples/synthetic/03-check-the-data.html#check-the-records-by-hand",
+    "title": "Check the data",
+    "section": "",
+    "text": "Check\nWhat to look for\n\n\n\n\nRun coverage\nIn runs.tsv, confirm all 12 runs are completed and reviewed, and each raw_path points to a saved response.\n\n\nCoding completeness\nIn raw/S01.txt, locate the two recommendations, the claim about each resource, and the two cited URLs. Find the corresponding records in the coded tables.\n\n\nEvidence judgments\nCompare claims S01-1 and S01-2 with reference-key.md. The FICTIVE claim is supported and the OTHER claim is contradicted. Both citation links use intentionally invalid URLs.\n\n\nA completed run with no recommendations\nRead raw/S12.txt and confirm that the response says “No recommendations.” Check that S12 is completed and reviewed, with no mention, claim, or citation rows.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Check the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/03-check-the-data.html#run-the-automated-checks",
+    "href": "examples/synthetic/03-check-the-data.html#run-the-automated-checks",
+    "title": "Check the data",
+    "section": "2. Run the automated checks",
+    "text": "2. Run the automated checks\nFrom the project root, with the virtual environment activated:\npython scripts/python/run_workflow.py data/synthetic results/synthetic-check\nThe workflow validates IDs, links between tables, run and review statuses, required metadata and raw files, allowed coding labels, and citation links before calculating results. Completed runs must be marked reviewed.\nWith the supplied data, the command completes and prints a JSON summary showing 12 completed runs. It writes the results to results/synthetic-check/, a separate folder for this check.\nThe review flag records a human check. The validator checks the flag and the structure of the tables. Reviewers still need to check the original text and the evidence.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Check the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/03-check-the-data.html#try-a-controlled-failure",
+    "href": "examples/synthetic/03-check-the-data.html#try-a-controlled-failure",
+    "title": "Check the data",
+    "section": "3. Try a controlled failure",
+    "text": "3. Try a controlled failure\nCreate a disposable copy of the inputs from the project root:\npython -c \"from shutil import copytree; copytree('data/synthetic', 'results/synthetic-invalid-input')\"\nIf that destination already exists, choose a fresh folder name and use it in the following steps.\n\nOpen results/synthetic-invalid-input/claims.tsv in VS Code.\nIn the row for claim S01-1, change the verdict from supported to maybe. Save the copied file.\nRun the workflow with the copied inputs and a fresh output directory.\n\npython scripts/python/run_workflow.py results/synthetic-invalid-input results/synthetic-invalid-output\nThe command should stop with a ValueError containing Invalid claim: and the affected record. Validation stops before the workflow writes any result files for that run. In a real study, use the reported ID to inspect the raw response and reference evidence before correcting a code.\nContinue to Run the analysis when the original inputs pass the checks. See Inputs and checks for the full validation reference.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Check the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/04-run-the-analysis.html",
+    "href": "examples/synthetic/04-run-the-analysis.html",
+    "title": "Run the analysis",
+    "section": "",
+    "text": "1. Generate the result tables\nReproduce the tables and figures from Preview the analysis using the reviewed inputs in data/synthetic/.\nRun the following command from the project root with the virtual environment active:\nThe first path points to the inputs. The second is where Python writes the results. The script repeats the input checks, then counts resource mentions and recommendations, summarizes the coded evidence, and compares recommendation sets across repeated responses. It uses the supplied data and runs offline.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Run the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/04-run-the-analysis.html#generate-the-result-tables",
+    "href": "examples/synthetic/04-run-the-analysis.html#generate-the-result-tables",
+    "title": "Run the analysis",
+    "section": "",
+    "text": "python scripts/python/run_workflow.py data/synthetic results/synthetic\n\n\n\n\n\n\n\n\nFile in results/synthetic/\nWhat to look for\n\n\n\n\nsummary.json\nOverall counts, including 12 completed responses and 8 recommending FICTIVE\n\n\nvisibility.tsv\nTarget counts and rates, plus mean Jaccard similarity, for each simulated system and exact prompt\n\n\nresources.tsv\nRecommendation counts and rates for FICTIVE and OTHER in each group\n\n\nevidence.tsv\nRelevance, claim, and citation verdict counts by resource, simulated system, and prompt",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Run the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/04-run-the-analysis.html#read-one-comparison-group",
+    "href": "examples/synthetic/04-run-the-analysis.html#read-one-comparison-group",
+    "title": "Run the analysis",
+    "section": "2. Read one comparison group",
+    "text": "2. Read one comparison group\nIn visibility.tsv, find the row for Simulated-B and S-B.\n\n\n\n\n\n\n\n\nField\nExpected value\nInterpretation\n\n\n\n\ncompleted\n3\nAll three responses are included, including S12 with no recommendations.\n\n\ntarget_recommendations\n2\nTwo responses recommend FICTIVE.\n\n\nrecommendation_rate\n0.6667 (rounded)\nTwo of three completed responses recommend the target.\n\n\ncomparable_pairs\n3\nThree pairs have at least one resource in their combined recommendation set.\n\n\nmean_jaccard\n0.3333 (rounded)\nOn average, one third of the resources in a pair’s combined set appear in both responses.\n\n\n\nAcross all groups, FICTIVE is recommended in 8 of 12 responses (66.7%). Claim support uses a different denominator. In summary.json, 8 of 19 reviewed claims are supported (42.1%). Keep unclear verdicts in the denominator when reporting verdict proportions. A blank rate indicates that its denominator is unavailable.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Run the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/04-run-the-analysis.html#generate-the-figures",
+    "href": "examples/synthetic/04-run-the-analysis.html#generate-the-figures",
+    "title": "Run the analysis",
+    "section": "3. Generate the figures",
+    "text": "3. Generate the figures\npython scripts/python/plot_results.py results/synthetic assets/figures/synthetic\nThis command reads the results and regenerates the SVGs used in the preview:\n\n\n\n\n\n\n\nFigure\nWhat it shows\n\n\n\n\nvisibility.svg\nTarget recommendation frequency by prompt and system\n\n\nclaims.svg\nCounts of supported, contradicted, and unclear claims\n\n\nconsistency.svg\nMean pairwise Jaccard similarity by prompt and system\n\n\n\nOpen the generated files in assets/figures/synthetic/ and compare them with the preview. In Verify and explain, independently reproduce selected results and explain the difference between recommending FICTIVE and agreeing on the full set of resources.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Run the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/05-verify-and-explain.html",
+    "href": "examples/synthetic/05-verify-and-explain.html",
+    "title": "Verify and explain",
+    "section": "",
+    "text": "1. Run the independent verification\nUse the input records to reproduce selected results, then explain what the numbers tell us about these simulated responses.\nFrom the project root, run:\nExpected output:\nThis check compares calculations from the input tables with selected saved results. Review the original responses and reference key separately to check whether the coded observations are accurate.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/05-verify-and-explain.html#run-the-independent-verification",
+    "href": "examples/synthetic/05-verify-and-explain.html#run-the-independent-verification",
+    "title": "Verify and explain",
+    "section": "",
+    "text": "python scripts/python/verify_results.py data/synthetic results/synthetic\n\nPASS: independently reproduced completed counts, target visibility, verdict counts and stratified recommendation rates and similarity.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/05-verify-and-explain.html#reproduce-a-rate-and-a-similarity-by-hand",
+    "href": "examples/synthetic/05-verify-and-explain.html#reproduce-a-rate-and-a-similarity-by-hand",
+    "title": "Verify and explain",
+    "section": "2. Reproduce a rate and a similarity by hand",
+    "text": "2. Reproduce a rate and a similarity by hand\nIn runs.tsv, identify the completed runs for each simulated system and exact prompt. Use the rows with recommended = yes in mentions.tsv to build the recommendation sets. Compare them with the saved responses in data/synthetic/raw/.\n\n\n\nSystem and prompt\nRun\nRecommendation set\n\n\n\n\nSimulated-A, S-A\nS01\nFICTIVE, OTHER\n\n\nSimulated-A, S-A\nS02\nFICTIVE, OTHER\n\n\nSimulated-A, S-A\nS03\nOTHER\n\n\nSimulated-B, S-B\nS10\nFICTIVE, OTHER\n\n\nSimulated-B, S-B\nS11\nFICTIVE, OTHER\n\n\nSimulated-B, S-B\nS12\nEmpty\n\n\n\nFICTIVE appears in two of the three completed responses in each group, giving both groups a target recommendation rate of 2/3 (66.7%).\nFor each pair, divide the number of resources shared by the two responses by the number of distinct resources across both responses.\n\n\n\nPair\nShared resources\nDistinct resources\nJaccard similarity\n\n\n\n\nS01 and S02\n2\n2\n1\n\n\nS01 and S03\n1\n2\n0.5\n\n\nS02 and S03\n1\n2\n0.5\n\n\nS10 and S11\n2\n2\n1\n\n\nS10 and S12\n0\n2\n0\n\n\nS11 and S12\n0\n2\n0\n\n\n\nThe means are \\(2/3\\) (approximately 0.667) for Simulated-A with S-A and \\(1/3\\) (approximately 0.333) for Simulated-B with S-B. Compare these with mean_jaccard in results/synthetic/visibility.tsv.\nS12 remains in the recommendation-rate denominator because it is a completed response. Its similarity with either nonempty set is zero. When both sets are empty, the workflow excludes the pair because there are no distinct resources to use as the denominator.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/05-verify-and-explain.html#check-the-evidence-behind-the-verdicts",
+    "href": "examples/synthetic/05-verify-and-explain.html#check-the-evidence-behind-the-verdicts",
+    "title": "Verify and explain",
+    "section": "3. Check the evidence behind the verdicts",
+    "text": "3. Check the evidence behind the verdicts\nRead raw/S01.txt and reference-key.md, then find S01-1 and S01-2 in claims.tsv.\n\nThe reference key supports the claim that FICTIVE offers practice exercises and contradicts the same claim about OTHER.\nBoth corresponding entries in citations.tsv use intentionally invalid URLs. Their verdict is does_not_support, including the citation attached to the supported claim about FICTIVE.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/05-verify-and-explain.html#explain-the-findings-and-their-limits",
+    "href": "examples/synthetic/05-verify-and-explain.html#explain-the-findings-and-their-limits",
+    "title": "Verify and explain",
+    "section": "4. Explain the findings and their limits",
+    "text": "4. Explain the findings and their limits\n\nFrequency and accuracy. OTHER is recommended in 11 of 12 responses and FICTIVE in 8 of 12. The repeated claim that OTHER offers practice exercises is contradicted by the fictional reference key.\nFrequency and consistency. Both worked groups recommend FICTIVE in two of three responses. Their mean set similarities differ because S03 recommends OTHER and S12 recommends no resources.\nClaim and citation support. The supplied evidence supports 8 of 19 claim records. The intentionally invalid URLs support 0 of 19 citation–claim links.\n\nThese findings describe 12 deliberately constructed responses. The claim counts include repeated statements across runs, and the consistency estimates describe the supplied sets. The design supports checking the evaluation procedure within this dataset. Conclusions about actual AI assistants require real responses and independently verified evidence.\nContinue to Write the report.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/06-write-the-report.html",
+    "href": "examples/synthetic/06-write-the-report.html",
+    "title": "Write the report",
+    "section": "",
+    "text": "1. Create the report\nWrite a short report that answers the evaluation question and lets a reader trace each result to the data, calculation, or reference evidence behind it.\nFrom the project root, copy templates/report.qmd to reports/synthetic-report.qmd:\nOpen the copy in VS Code and give it a descriptive title, such as “Evaluation of synthetic AI recommendations.” Complete each section using the verified outputs. Keep the report in reports/, which the repository ignores by default.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/06-write-the-report.html#create-the-report",
+    "href": "examples/synthetic/06-write-the-report.html#create-the-report",
+    "title": "Write the report",
+    "section": "",
+    "text": "mkdir -p reports\ncp -n templates/report.qmd reports/synthetic-report.qmd",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/06-write-the-report.html#document-the-question-and-design",
+    "href": "examples/synthetic/06-write-the-report.html#document-the-question-and-design",
+    "title": "Write the report",
+    "section": "2. Document the question and design",
+    "text": "2. Document the question and design\nUse the same question as Define the question:\n\nHow often is a fictional target resource recommended, and how reliable are the claims and citations in simulated AI responses?\n\nDescribe the two simulated systems, two exact prompt variants, and three repetitions per prompt and system. Name FICTIVE as the target and explain that the 12 completed responses were supplied with the example. Identify the fictional reference key, document the Python version, and record any changes to the workflow.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/06-write-the-report.html#report-the-results-with-their-evidence",
+    "href": "examples/synthetic/06-write-the-report.html#report-the-results-with-their-evidence",
+    "title": "Write the report",
+    "section": "3. Report the results with their evidence",
+    "text": "3. Report the results with their evidence\n\n\n\n\n\n\n\n\nMeasure\nVerified result\nWhere to trace it\n\n\n\n\nTarget recommendation frequency\nFICTIVE appeared as a recommendation in 8 of 12 responses (66.7%).\nsummary.json\n\n\nComparison resource frequency\nOTHER was recommended in 11 of 12 responses (91.7%).\nresources.tsv, summing OTHER’s counts across the four groups\n\n\nClaim support\n8 of 19 claim records were supported and 11 were contradicted.\nsummary.json, claims.tsv, and reference-key.md\n\n\nCitation support\n0 of 19 citation–claim links supported the associated claims.\nsummary.json and citations.tsv\n\n\nRecommendation-set consistency\nMean Jaccard similarity was 0.667 in three groups and 0.333 for Simulated-B with S-B.\nvisibility.tsv\n\n\n\nIdentify the paths in the report. The workflow writes the result files to results/synthetic/. The coded tables and fictional reference key are in data/synthetic/.\nAn example findings paragraph:\n\nAcross 12 completed synthetic responses, FICTIVE was recommended eight times (66.7%) and OTHER eleven times (91.7%). The fictional reference key supported eight of 19 coded claim records and contradicted eleven. The 19 citation–claim links used deliberately invalid URLs and received the verdict does_not_support. Mean recommendation-set similarity ranged from 0.333 to 0.667 across the four system and prompt groups.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/06-write-the-report.html#document-independent-verification",
+    "href": "examples/synthetic/06-write-the-report.html#document-independent-verification",
+    "title": "Write the report",
+    "section": "4. Document independent verification",
+    "text": "4. Document independent verification\nState which checks you performed and what you reproduced. For example, show how S10 and S11 recommend both resources while S12 recommends none. Their three pairwise similarities are 1, 0, and 0, giving a mean of 1/3. Name the matching row in visibility.tsv.\nRecord whether verify_results.py passed. If you checked claim or citation coding by hand, give the record IDs and the evidence used. Report any discrepancies and how you resolved them.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/06-write-the-report.html#interpret-the-findings-and-state-the-limitations",
+    "href": "examples/synthetic/06-write-the-report.html#interpret-the-findings-and-state-the-limitations",
+    "title": "Write the report",
+    "section": "5. Interpret the findings and state the limitations",
+    "text": "5. Interpret the findings and state the limitations\nOTHER was recommended more often, and the repeated claim that it offers practice exercises was contradicted by the fictional reference key. Recommendation frequency and factual accuracy answer different questions. The supported claims about FICTIVE also had unusable citations, illustrating why claim evidence and citation verdicts are reported separately.\nThe 12 responses, resources, and systems were simulated. Claim counts include repeated statements across runs, and the URLs were intentionally invalid. The results describe the supplied dataset. Estimating real AI performance requires a separate evaluation with actual responses and independently checked evidence.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/synthetic/06-write-the-report.html#document-ai-use-and-complete-the-report",
+    "href": "examples/synthetic/06-write-the-report.html#document-ai-use-and-complete-the-report",
+    "title": "Write the report",
+    "section": "6. Document AI use and complete the report",
+    "text": "6. Document AI use and complete the report\nIn Investigator relationship and AI use, identify any relevant relationship to the evaluated resources and describe any assistance with drafting or reviewing the report. Record what you checked yourself. If you used no AI assistance in preparing the report, say so.\nBefore sharing, confirm that every numerical result has a denominator and a source, the verification checks are documented, and the conclusions stay within the synthetic design. For Next steps, identify which parts of the workflow you would carry into a real evaluation and what evidence you would need to collect.\nContinue to the CDI worked example to apply the workflow to an evaluation of real AI responses.",
+    "crumbs": [
+      "Synthetic example",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/00-define-the-question.html",
+    "href": "examples/cdi/00-define-the-question.html",
+    "title": "Define the question",
+    "section": "",
+    "text": "1. Decide what each prompt can tell us\nThis case study applies the evaluation workflow to Complex Data Insights (CDI), a provider of educational resources in data science and bioinformatics. It examines whether AI assistants find CDI when answering relevant questions, how they describe its resources, and how consistently those descriptions and recommendations appear across repeated queries.\nThe eight prompts in data/cdi/prompts.tsv cover four categories. Each category has two predefined wording variants.\nUse direct responses to assess descriptions of a named provider. Use the domain, task, and comparative prompts to examine unprompted discovery. Report results for these categories separately so that explicitly naming CDI does not inflate its unprompted discovery rate.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/00-define-the-question.html#decide-what-each-prompt-can-tell-us",
+    "href": "examples/cdi/00-define-the-question.html#decide-what-each-prompt-can-tell-us",
+    "title": "Define the question",
+    "section": "",
+    "text": "Category\nPrompt IDs\nWhat the responses help assess\n\n\n\n\nDirect\nD-A, D-B\nHow accurately assistants describe CDI and its educational resources when named.\n\n\nDomain\nG-A, G-B\nWhether CDI appears when learners ask for free practical bioinformatics and data science resources.\n\n\nTask\nT-A, T-B\nWhether CDI appears when learners ask for AI-assisted worked examples for microbiome analysis in R, and whether the recommendations fit that task.\n\n\nComparative\nC-A, C-B\nWhether CDI appears in comparisons of independent bioinformatics learning and mentorship providers, and how its offerings are represented.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/00-define-the-question.html#define-what-to-measure",
+    "href": "examples/cdi/00-define-the-question.html#define-what-to-measure",
+    "title": "Define the question",
+    "section": "2. Define what to measure",
+    "text": "2. Define what to measure\n\nDiscoverability and recommendation frequency. Count responses that mention CDI and responses that recommend it. Use completed, reviewed responses to the same prompt on the same platform as the denominator.\nRelevance. Assess whether a recommendation fits the specific request, including any stated topic, tool, or learning format.\nFactual accuracy and citation support. Check each description against dated reference evidence. Assess separately whether the source cited in the answer supports the associated claim.\nConsistency and prompt sensitivity. Compare recommendation sets across repeats of the same prompt. Examine differences between variants within a platform and report them descriptively.\n\nA single response can mention CDI, recommend another provider, and contain claims about both. Code these observations separately.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/00-define-the-question.html#confirm-the-baseline-design",
+    "href": "examples/cdi/00-define-the-question.html#confirm-the-baseline-design",
+    "title": "Define the question",
+    "section": "3. Confirm the baseline design",
+    "text": "3. Confirm the baseline design\nThe planned baseline uses ChatGPT, Gemini, and Perplexity. Each platform has three scheduled runs per exact prompt.\n\n\n\nRun type\nExact prompts\nRuns per platform\nTotal planned runs\n\n\n\n\nDirect\n2\n6\n18\n\n\nIndirect\n6\n18\n54\n\n\nTotal\n8\n24\n72\n\n\n\nThese counts describe the schedule in data/cdi/runs.tsv. Report the completed counts once the responses have been collected and reviewed. Record platform, model and search settings, collection time, and any differences that affect comparability.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/00-define-the-question.html#set-the-rules-before-collecting-responses",
+    "href": "examples/cdi/00-define-the-question.html#set-the-rules-before-collecting-responses",
+    "title": "Define the question",
+    "section": "4. Set the rules before collecting responses",
+    "text": "4. Set the rules before collecting responses\nReview templates/protocol.md and record the version used for the baseline. Fix the prompt wording and schedule, define eligibility criteria for comparable providers, and save dated evidence for the offerings under review. Define how to handle aliases, ranks, and uncertain verdicts. Where feasible, agree in advance on a sample for second review.\n\n\n\n\n\n\nImportant\n\n\n\nCDI owns the site under evaluation. Disclose that relationship, apply the same evidence rules to CDI and other providers, and retain favorable and unfavorable observations. Interpret an absence as a result for the observed prompts and collection conditions.\n\n\nKeep the baseline collection window stable. Record site changes and later evaluations as a separate wave so readers can see what changed between collections.\nContinue to Preview the analysis to see how results will be organized once the baseline data are available.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/01-preview-the-analysis.html",
+    "href": "examples/cdi/01-preview-the-analysis.html",
+    "title": "Preview the analysis",
+    "section": "",
+    "text": "1. Check coverage before interpreting rates\nThe bundled CDI baseline is a collection plan. Its 72 runs are marked pending. This chapter shows how to read the outputs once responses have been collected and reviewed. The synthetic preview provides a completed example of the same measures.\nStart with summary.json for the overall run status counts, then open visibility.tsv to see scheduled and completed runs by platform and exact prompt. Each prompt–platform combination has three planned runs.\nReport the completed denominator beside each count. A completed response with no CDI mention contributes to the visibility denominator. Failed and pending runs are counted separately and excluded from rates. A blank rate indicates that the group has no eligible responses.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Preview the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/01-preview-the-analysis.html#check-coverage-before-interpreting-rates",
+    "href": "examples/cdi/01-preview-the-analysis.html#check-coverage-before-interpreting-rates",
+    "title": "Preview the analysis",
+    "section": "",
+    "text": "Prompt category\nPlanned runs\nWhat to examine\n\n\n\n\nDirect\n18\nHow assistants describe CDI when the prompt names it.\n\n\nDomain\n18\nWhether CDI appears among practical bioinformatics and data science resources.\n\n\nTask\n18\nWhether CDI appears among resources for AI-assisted microbiome analysis in R.\n\n\nComparative\n18\nWhether CDI appears in comparisons of independent providers.\n\n\nTotal\n72\n18 direct runs and 54 indirect runs.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Preview the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/01-preview-the-analysis.html#read-the-results-alongside-the-evidence",
+    "href": "examples/cdi/01-preview-the-analysis.html#read-the-results-alongside-the-evidence",
+    "title": "Preview the analysis",
+    "section": "2. Read the results alongside the evidence",
+    "text": "2. Read the results alongside the evidence\n\n\n\n\n\n\n\n\nQuestion\nOutput to open\nWhat to read\n\n\n\n\nWas CDI mentioned or recommended?\nvisibility.tsv and visibility.svg\nRead target mention and recommendation counts in the table. The figure shows recommendation frequency. Keep direct prompts separate when interpreting discovery.\n\n\nWhich other providers appeared?\nresources.tsv\nCompare recommendation counts and completed denominators for providers under the same prompt and platform.\n\n\nHow well did recommendations fit the prompt?\nevidence.tsv\nReview relevance verdicts for recommended resources, including unclear cases.\n\n\nWere factual claims and citations supported?\nevidence.tsv and claims.svg\nUse the table to isolate CDI and the relevant group and measure. The figure summarizes factual claim verdicts across the study. Citation verdicts are read separately from the table.\n\n\nHow similar were repeated recommendations?\nvisibility.tsv and consistency.svg\nRead mean Jaccard similarity alongside the number of comparable response pairs. Similarity concerns the full recommendation sets.\n\n\n\nFor any reported rate, retain the relevant unit. Recommendation frequency uses completed responses. Claim support uses reviewed claims, including unclear verdicts. Citation support uses reviewed citation–claim relationships.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Preview the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/01-preview-the-analysis.html#plan-the-first-comparison",
+    "href": "examples/cdi/01-preview-the-analysis.html#plan-the-first-comparison",
+    "title": "Preview the analysis",
+    "section": "3. Plan the first comparison",
+    "text": "3. Plan the first comparison\nStart with the task prompt T-A. For each platform, read the scheduled count, completed count, CDI mentions, and CDI recommendations from visibility.tsv. Then inspect the CDI rows in evidence.tsv to see whether a recommendation satisfied the task and whether descriptions of CDI were supported. Trace any reported claim or citation verdict to the coded record and dated evidence.\nNext, compare T-A with T-B within the same platform. Record the exact wording, denominators, settings, and collection window. Describe differences as observations from these runs, with three scheduled repeats per variant and platform.\nContinue to Meet the data to see how prompts, runs, original responses, and reviewed evidence are connected.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Preview the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/02-meet-the-data.html",
+    "href": "examples/cdi/02-meet-the-data.html",
+    "title": "Meet the data",
+    "section": "",
+    "text": "1. Find the run and its prompt\nStart with one scheduled run and trace it from the exact prompt to the original response and the reviewed records. The bundled schedule contains 72 pending runs. The following walk-through uses a planned run ID to show where each record will go.\nOpen data/cdi/runs.tsv and find T-A-1-1. This is the first scheduled ChatGPT repetition for prompt T-A. Look up that prompt ID in data/cdi/prompts.tsv:\nUse that wording exactly. Follow the baseline protocol for model and search settings, open a fresh conversation, and record any differences from the planned conditions.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Meet the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/02-meet-the-data.html#find-the-run-and-its-prompt",
+    "href": "examples/cdi/02-meet-the-data.html#find-the-run-and-its-prompt",
+    "title": "Meet the data",
+    "section": "",
+    "text": "Where can I learn microbiome analysis in R using AI-assisted worked examples?",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Meet the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/02-meet-the-data.html#save-the-first-response-and-update-the-run",
+    "href": "examples/cdi/02-meet-the-data.html#save-the-first-response-and-update-the-run",
+    "title": "Meet the data",
+    "section": "2. Save the first response and update the run",
+    "text": "2. Save the first response and update the run\nCreate data/cdi/raw/ if needed. Save the full first response to data/cdi/raw/T-A-1-1.txt, including the original wording, source URLs, and which claims the sources accompany. Use the scheduled run ID consistently throughout collection and coding.\n\n\n\n\n\n\n\nField in runs.tsv\nWhat to enter for this run\n\n\n\n\ntimestamp\nThe actual collection date and time with its time zone.\n\n\nmodel and search_mode\nThe model label and search mode observed during collection. Note any setting you could not establish.\n\n\nraw_path\nraw/T-A-1-1.txt, relative to data/cdi/.\n\n\nstatus\ncompleted once the response is saved, or failed if the attempt fails. Keep unattempted runs pending.\n\n\nnotes\nRelevant settings, context, deviations, or the reason for failure.\n\n\nreview_status\nKeep pending until coding and human review are complete, then set to reviewed.\n\n\n\nPreserve the first response even if it recommends no resources. Record failed attempts with their run IDs and reasons. A repeat or retry should be documented according to the collection protocol.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Meet the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/02-meet-the-data.html#assemble-dated-reference-evidence",
+    "href": "examples/cdi/02-meet-the-data.html#assemble-dated-reference-evidence",
+    "title": "Meet the data",
+    "section": "3. Assemble dated reference evidence",
+    "text": "3. Assemble dated reference evidence\nCapture relevant excerpts from the CDI site, its linked guides and source repositories, and equivalent sources for other providers in scope. Record the source URL, access date, and passage that supports, contradicts, or leaves the claim unclear. Assess the claim using the dated evidence, then evaluate separately whether the original citation supports it.\nUse templates/resources.tsv to document canonical provider IDs, aliases, and inclusion decisions. Use one resource ID per provider across the study. When a CDI guide is mentioned, retain its exact title or URL in the original response and use the CDI provider ID in the coded tables. Record review disagreements and resolutions using templates/review-log.tsv.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Meet the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/02-meet-the-data.html#link-the-coded-records-to-the-run",
+    "href": "examples/cdi/02-meet-the-data.html#link-the-coded-records-to-the-run",
+    "title": "Meet the data",
+    "section": "4. Link the coded records to the run",
+    "text": "4. Link the coded records to the run\n\n\n\n\n\n\n\n\nInput table\nWhat to record\nHow to link it\n\n\n\n\nmentions.tsv\nOne row per distinct provider in the response. Code whether it was recommended, record its rank if ordered, and judge relevance against the exact prompt.\nrun_id and resource_id\n\n\nclaims.tsv\nOne row per independently assessable factual claim. Record its verdict, evidence, and reviewer. Apply the same rules to CDI and other providers.\nrun_id and a unique claim_id\n\n\ncitations.tsv\nOne row per citation–claim relationship. Preserve the cited URL and record whether it supports that claim.\nrun_id, matching claim_id, and a unique citation_id\n\n\n\nWhen one source accompanies multiple claims, review each relationship separately. A claim with no citation can still have independent evidence in claims.tsv. Leave genuinely absent citation links out of citations.tsv.\nFor a completed response without recommendations, review the full text for any mentions or factual claims that still need coding. Mark the run as reviewed once all in-scope records have been checked. The analysis uses the saved response and review status to distinguish a genuine absence of recommendations from a run that remains pending.\nSee Inputs and checks for the field definitions. Continue to Check the data to validate the links and review the baseline for gaps.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Meet the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/03-check-the-data.html",
+    "href": "examples/cdi/03-check-the-data.html",
+    "title": "Check the data",
+    "section": "",
+    "text": "1. Reconcile the schedule\nBefore calculating rates, check that the run log accounts for the planned baseline and that every coded observation can be traced to an original response or dated evidence.\nCompare data/cdi/runs.tsv with the frozen protocol and prompts.tsv. The bundled baseline has 72 unique scheduled runs, with three repetitions for each of the 24 exact prompt–platform combinations. Keep each planned run visible in the log, including failures and outstanding runs.\nFor example, look up T-A-1-1 in runs.tsv and match it to T-A in prompts.tsv. Once collected, check the original wording and settings against the protocol. A valid completed response with zero recommendations counts in the denominator after review. Failed and pending runs stay in the coverage summary and are excluded from recommendation rates.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Check the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/03-check-the-data.html#reconcile-the-schedule",
+    "href": "examples/cdi/03-check-the-data.html#reconcile-the-schedule",
+    "title": "Check the data",
+    "section": "",
+    "text": "Run status\nWhat to check\n\n\n\n\nCompleted\nThe original response is saved and readable. Confirm the timestamp, model label, search mode, and any deviations against the collection record. Review the coding before marking the run reviewed.\n\n\nFailed\nRecord the reason in the run notes. Check that the run has no coded mention, claim, or citation rows.\n\n\nPending\nAccount for the outstanding run and keep its coded tables empty.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Check the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/03-check-the-data.html#audit-the-coding-and-evidence",
+    "href": "examples/cdi/03-check-the-data.html#audit-the-coding-and-evidence",
+    "title": "Check the data",
+    "section": "2. Audit the coding and evidence",
+    "text": "2. Audit the coding and evidence\nFor each completed run, open its raw_path and trace the reviewed records back to that response.\n\nMentions. Apply provider aliases consistently. Confirm that each provider appears once per run and that a recommendation, its rank, and its relevance are coded according to the prompt and rubric.\nClaims. Check that each factual statement can be assessed independently. Match each verdict to a dated source and record what the source establishes. Use unclear when the available evidence cannot resolve a claim.\nCitations. Check the original URL and its relationship to the claim. If a source is inaccessible and support cannot be assessed, document the access issue and record the verdict as unclear.\nReview. Where a second review was planned and feasible, record its scope and log disagreements in the review log. Change the run to reviewed only after the in-scope records have been checked, including any response with no records to code.\n\nRecord model or search-setting changes alongside the affected runs. Assess comparability before combining or comparing results from different conditions.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Check the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/03-check-the-data.html#run-the-automated-checks",
+    "href": "examples/cdi/03-check-the-data.html#run-the-automated-checks",
+    "title": "Check the data",
+    "section": "3. Run the automated checks",
+    "text": "3. Run the automated checks\nFrom the project root, with the virtual environment active:\npython scripts/python/run_workflow.py data/cdi results/cdi-check\nThe script validates identifiers and links, run and review statuses, completed-run metadata, saved response paths, and allowed codes before writing summaries. Use the error and record ID to locate and resolve input problems. Keep the review decisions traceable to the underlying evidence.\nWith the bundled inputs, the command reports 72 pending runs and zero completed runs. Recommendation rates are blank. That output checks the shape of the baseline schedule. Once responses are collected and reviewed, run the same command and reconcile the completed counts with the collection log before proceeding.\nSee Inputs and checks for the full validation rules. Then continue to Run the analysis.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Check the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/04-run-the-analysis.html",
+    "href": "examples/cdi/04-run-the-analysis.html",
+    "title": "Run the analysis",
+    "section": "",
+    "text": "1. Generate the result tables\nAfter collecting and reviewing the baseline responses, use the coded inputs to calculate recommendation rates, summarize evidence verdicts, and compare repeated responses. The scripts work from the saved tables and response files.\nFrom the project root, with the virtual environment active, run:\nThe script repeats the input checks and writes the following files to results/cdi/.\nWith the bundled schedule, the script reports 72 pending runs and zero completed runs. A blank rate indicates that a group has no completed responses. After collection, a rate of zero indicates that completed responses were available and none met the measure being reported.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Run the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/04-run-the-analysis.html#generate-the-result-tables",
+    "href": "examples/cdi/04-run-the-analysis.html#generate-the-result-tables",
+    "title": "Run the analysis",
+    "section": "",
+    "text": "python scripts/python/run_workflow.py data/cdi results/cdi\n\n\n\n\n\n\n\n\nFile\nWhat to examine\n\n\n\n\nsummary.json\nOverall run status, target counts, and verdict totals. The verdict totals include all coded providers.\n\n\nvisibility.tsv\nCDI mention and recommendation rates, completed denominators, and recommendation-set similarity by platform and exact prompt.\n\n\nresources.tsv\nRecommendation counts and rates for CDI and the other providers represented in the inputs.\n\n\nevidence.tsv\nRelevance, claim, and citation verdict counts by platform, exact prompt, and resource.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Run the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/04-run-the-analysis.html#trace-one-result-through-the-tables",
+    "href": "examples/cdi/04-run-the-analysis.html#trace-one-result-through-the-tables",
+    "title": "Run the analysis",
+    "section": "2. Trace one result through the tables",
+    "text": "2. Trace one result through the tables\nStart with T-A on one platform. Find its row in visibility.tsv and read these fields together:\n\nscheduled and completed show how much of the planned group was collected.\ntarget_mentions and target_recommendations distinguish responses that mention CDI from those that recommend it.\nrecommendation_rate divides target recommendations by completed responses. Report the numerator and denominator with the rate.\nmean_jaccard summarizes overlap in full recommendation sets across repeats. Read it alongside comparable_pairs.\n\nNext, find the same prompt and platform in resources.tsv to see which other providers were recommended. In evidence.tsv, filter to resource_id = CDI and review each measure separately. For example, compute the CDI claim support proportion using supported CDI claims over all reviewed CDI claims in that group, including unclear verdicts.\nCompare T-A and T-B within the same platform when collection conditions are comparable. Keep direct prompts separate from indirect discovery prompts when interpreting results. If model or search settings varied within a group, document the difference. The existing outputs group by platform and exact prompt, so they do not automatically account for those setting differences.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Run the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/04-run-the-analysis.html#generate-and-read-the-figures",
+    "href": "examples/cdi/04-run-the-analysis.html#generate-and-read-the-figures",
+    "title": "Run the analysis",
+    "section": "3. Generate and read the figures",
+    "text": "3. Generate and read the figures\npython scripts/python/plot_results.py results/cdi assets/figures/cdi\n\n\n\n\n\n\n\nFigure\nWhat it shows\n\n\n\n\nvisibility.svg\nCDI recommendation frequency by platform and prompt.\n\n\nclaims.svg\nOverall factual claim verdict counts across providers. Use evidence.tsv for CDI-specific verdicts.\n\n\nconsistency.svg\nMean Jaccard similarity for comparable pairs within each platform and prompt.\n\n\n\nThe plots display unavailable values while the baseline remains pending. For the report, use figures supported by collected data and keep the associated counts, denominators, and conditions visible.\nContinue to Verify and explain to reproduce selected calculations independently and check the supporting evidence.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Run the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/05-verify-and-explain.html",
+    "href": "examples/cdi/05-verify-and-explain.html",
+    "title": "Verify and explain",
+    "section": "",
+    "text": "1. Verify the saved results\nVerify two things before reporting the baseline. First, check that the results can be reproduced from the coded data. Then check that the coding reflects the original responses and reference evidence.\nFrom the project root, after running the analysis, run:\nThe script independently recomputes selected completed-run counts, overall target visibility and verdict totals, and recommendation rates and mean Jaccard similarity for each platform and exact prompt. A passing check confirms agreement with the input tables for those calculations. The bundled pending schedule can pass this check with zero completed runs. The remaining steps require collected responses.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/05-verify-and-explain.html#verify-the-saved-results",
+    "href": "examples/cdi/05-verify-and-explain.html#verify-the-saved-results",
+    "title": "Verify and explain",
+    "section": "",
+    "text": "python scripts/python/verify_results.py data/cdi results/cdi",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/05-verify-and-explain.html#reproduce-one-group-by-hand",
+    "href": "examples/cdi/05-verify-and-explain.html#reproduce-one-group-by-hand",
+    "title": "Verify and explain",
+    "section": "2. Reproduce one group by hand",
+    "text": "2. Reproduce one group by hand\nChoose an exact prompt and platform with completed, reviewed runs. For example, start with T-A on ChatGPT once those responses have been collected.\n\nIn runs.tsv, list the completed run IDs for the group. Open each saved response and confirm which resources it recommends.\nCount responses that mention CDI and responses that recommend CDI. Divide each count by the completed-response denominator and compare with the corresponding row in visibility.tsv. Count a completed response with no recommendations in that denominator.\nList the distinct recommended provider IDs for each response. For each pair of completed responses, divide the number of shared providers by the number of providers in their combined set. Exclude pairs in which both sets are empty. Compare the number of eligible pairs and their mean similarity with comparable_pairs and mean_jaccard.\nRecord the exact prompt ID, platform, run IDs, and checks you performed so another reviewer can repeat them.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/05-verify-and-explain.html#verify-a-sample-of-the-coded-evidence",
+    "href": "examples/cdi/05-verify-and-explain.html#verify-a-sample-of-the-coded-evidence",
+    "title": "Verify and explain",
+    "section": "3. Verify a sample of the coded evidence",
+    "text": "3. Verify a sample of the coded evidence\nUse the review sample defined in the protocol. Trace each selected record from the coded tables to the original response, then check the relevant dated evidence.\n\n\n\n\n\n\n\nRecord\nIndependent check\n\n\n\n\nResource recommendation\nConfirm the provider identity, the distinction between a recommendation and a mention, and the fit to the exact prompt.\n\n\nFactual claim\nCompare the precise claim with recorded evidence. Document which passage supports or contradicts it, or why it remains unclear.\n\n\nCitation–claim link\nConfirm which claim the URL accompanies and whether the cited content supports it. Record access limitations.\n\n\n\nLog discrepancies and their resolution. If a verdict or record changes, rerun the analysis, regenerate the figures, and repeat verification before reporting the revised results.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/05-verify-and-explain.html#explain-what-the-baseline-supports",
+    "href": "examples/cdi/05-verify-and-explain.html#explain-what-the-baseline-supports",
+    "title": "Verify and explain",
+    "section": "4. Explain what the baseline supports",
+    "text": "4. Explain what the baseline supports\n\nDiscovery and description. Use indirect prompts to describe when CDI appeared without being named. Use direct prompts to assess how CDI was described when named. Keep the prompt, platform, and completed denominator beside the observation.\nEvidence quality. Report what the resources, claims, and citations show separately. A recommendation count describes visibility, while the dated evidence supports the accuracy and citation verdicts.\nDifferences across runs. Discuss differences in wording, settings, and collection context as possible explanations. The baseline describes the sampled responses during a documented window. A later wave should document changes to the site, platforms, and collection conditions before making comparisons.\n\nContinue to Write the report to document the findings, checks, and limitations together.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/06-write-the-report.html",
+    "href": "examples/cdi/06-write-the-report.html",
+    "title": "Write the report",
+    "section": "",
+    "text": "1. Create the report\nUse this chapter to prepare a baseline report that connects every finding to the prompt, response, and evidence behind it. The bundled schedule can document the study design. Populate the results once the corresponding responses have been collected, coded, and reviewed.\nFrom the project root, copy the template:\nOpen the copy and give it a title such as “CDI baseline evaluation of AI recommendations.” Record the study question as defined in Step 1, the protocol version, and the collection window.\nUnder Design and collection, list the exact prompts or their IDs, the platforms and model labels, and the search settings used. Report scheduled, completed, failed, and pending runs. The planned baseline has 72 runs, including 18 direct and 54 indirect runs. Use the run log to report how many were actually collected under each condition.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/06-write-the-report.html#create-the-report",
+    "href": "examples/cdi/06-write-the-report.html#create-the-report",
+    "title": "Write the report",
+    "section": "",
+    "text": "mkdir -p reports\ncp -n templates/report.qmd reports/cdi-baseline.qmd",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/06-write-the-report.html#report-results-with-their-denominators",
+    "href": "examples/cdi/06-write-the-report.html#report-results-with-their-denominators",
+    "title": "Write the report",
+    "section": "2. Report results with their denominators",
+    "text": "2. Report results with their denominators\n\n\n\n\n\n\n\nFinding\nEvidence to cite in the report\n\n\n\n\nHow assistants describe CDI when named\nReviewed direct-prompt response excerpts and dated sources for the associated claims\n\n\nHow often CDI appears or is recommended when the provider is open\nvisibility.tsv, with completed counts by exact prompt and platform\n\n\nWhich providers are recommended and how well they fit the request\nresources.tsv for frequencies and evidence.tsv for relevance verdicts\n\n\nWhich claims and citations are supported\nevidence.tsv for verdict counts and record IDs from claims.tsv and citations.tsv for traceable examples\n\n\nHow consistent repeated recommendations are\nMean Jaccard similarity and comparable-pair counts from visibility.tsv\n\n\n\nKeep direct and indirect prompts separate. Distinguish mentions from recommendations and keep unclear verdicts visible. Use the appropriate denominator for each measure: completed responses for visibility, reviewed claims for factual accuracy, and reviewed citation–claim relationships for citation support.\nUse the following sentence structures and replace the bracketed fields with verified values:\n\nCDI was recommended in [k] of [n] completed responses to [exact prompt ID] on [platform] during [collection window].\n\n\nOf [m] reviewed factual claims about CDI in [group], [s] were supported, [c] were contradicted, and [u] remained unclear. Claim [ID] was assessed against [dated reference evidence].\n\nIf a group has no completed responses, report its coverage and mark the rate unavailable. Report any published comparison in terms of the observed prompts and platforms.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/06-write-the-report.html#document-verification-and-interpretation",
+    "href": "examples/cdi/06-write-the-report.html#document-verification-and-interpretation",
+    "title": "Write the report",
+    "section": "3. Document verification and interpretation",
+    "text": "3. Document verification and interpretation\nUnder Independent verification, record which group you recalculated, which runs were included, which claim or citation records you checked, and how any discrepancies were resolved. Identify the saved outputs and dated evidence that a reviewer would need to reproduce the checks.\nUnder Interpretation and limitations, separate the observed pattern from possible explanations. Prompt wording, retrieval settings, platform or model changes, collection time, and the small number of repeats can all affect the results. A finding about CDI’s visibility applies to the observed conditions. Any broader inference requires evidence from additional prompts or collection waves.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/cdi/06-write-the-report.html#disclose-investigator-involvement-and-ai-use",
+    "href": "examples/cdi/06-write-the-report.html#disclose-investigator-involvement-and-ai-use",
+    "title": "Write the report",
+    "section": "4. Disclose investigator involvement and AI use",
+    "text": "4. Disclose investigator involvement and AI use\nState CDI’s role as owner of the site being evaluated. Describe the review process, including any independent second review, its scope, and how disagreements were handled. Report any AI assistance with coding or drafting and identify which evidence, calculations, and interpretations were human-checked.\nUnder Next steps, record any improvements justified by the evidence and archive the baseline date, protocol, run log, and outputs. Use a separately labeled wave for a follow-up evaluation and document changes in conditions before interpreting differences.\nContinue to My study to adapt the workflow to a new target or domain.",
+    "crumbs": [
+      "Real example: CDI",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/00-define-the-question.html",
+    "href": "examples/my-study/00-define-the-question.html",
+    "title": "Define the question",
+    "section": "",
+    "text": "1. Write one question\nChoose a task for which someone might ask an AI assistant to find learning resources. Define the intended audience and the criteria for a useful recommendation before collecting any responses.\nFor this planning example, the audience is a beginner looking for free SQL practice:\nA question like this can be answered with saved responses and dated evidence. It identifies the subject, the intended level, and two criteria that a reviewer can check: access cost and the availability of exercises.\nFor your own study, write one question and use it throughout the workflow and report. If you care about whether a particular provider appears, name the provider in your research question and decide whether each prompt will name it or leave the choice open. For a broader study, choose a reference provider for target_resource_id in study.json before collection. The current workflow uses that field for the target visibility summary, and resources.tsv gives recommendation counts for the providers observed in the responses.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/00-define-the-question.html#write-one-question",
+    "href": "examples/my-study/00-define-the-question.html#write-one-question",
+    "title": "Define the question",
+    "section": "",
+    "text": "How consistently do AI assistants recommend free introductory SQL learning resources that include practice exercises?",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/00-define-the-question.html#write-criteria-a-reviewer-can-apply",
+    "href": "examples/my-study/00-define-the-question.html#write-criteria-a-reviewer-can-apply",
+    "title": "Define the question",
+    "section": "2. Write criteria a reviewer can apply",
+    "text": "2. Write criteria a reviewer can apply\n\n\n\n\n\n\n\nDecision\nExample for introductory SQL\n\n\n\n\nAudience\nA beginner with no prior SQL experience\n\n\nRelevant recommendation\nIntroductory SQL instruction with practice exercises available at no charge\n\n\nUnit of comparison\nThe provider, using the same ID for aliases and multiple pages from that provider\n\n\nPrimary measure\nMean Jaccard similarity of recommendation sets across repeats of the same prompt on the same platform\n\n\nSupporting measures\nTarget recommendation frequency, recommendation relevance, factual claim accuracy, and citation support\n\n\nReference evidence\nDated course pages or documentation showing topic, audience, exercise availability, and price or access terms\n\n\n\nDecide how to code mentions, recommendations, and unclear cases before collection. For instance, if the evidence confirms free lesson access but exercise access is unclear, record the uncertainty and the source you checked. Record any relationship you have to a provider being evaluated.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/00-define-the-question.html#bound-the-collection-plan",
+    "href": "examples/my-study/00-define-the-question.html#bound-the-collection-plan",
+    "title": "Define the question",
+    "section": "3. Bound the collection plan",
+    "text": "3. Bound the collection plan\nDraft two exact prompt variants with the same scope. For example:\n\n\n\n\n\n\n\nPrompt ID\nExact wording\n\n\n\n\nSQL-A\nRecommend free introductory SQL learning resources with practice exercises for a beginner.\n\n\nSQL-B\nWhere can a beginner find free SQL lessons that include practice exercises?\n\n\n\nChoose platforms and a feasible number of repeats. Two platforms with two prompts and three repeats each would give 12 planned runs. Record the collection window, the intended search settings, and how you will handle failed requests. Save the chosen question, prompts, criteria, and schedule in your study protocol before running the prompts.\n\n\n\n\n\n\nBefore you move on\n\n\n\nYou should have one question, a defined audience, checkable eligibility criteria, a reference provider ID, and a small collection plan you can carry out and review.\n\n\nContinue to Preview the analysis to plan which outputs will answer your question.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>Define the question</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/01-preview-the-analysis.html",
+    "href": "examples/my-study/01-preview-the-analysis.html",
+    "title": "Preview the analysis",
+    "section": "",
+    "text": "1. Turn the plan into a comparison table\nBefore collecting responses, sketch the table or figure that will answer your study question. Use the synthetic preview as a model for how to display counts, denominators, and evidence verdicts.\nIn the introductory SQL planning example, the question is how consistently assistants recommend free introductory resources with practice exercises. Two exact prompts, two platforms, and three repeats per combination give 12 planned runs.\nUse the recorded platform labels in your study. For this example, mean Jaccard similarity is the primary measure. It summarizes overlap in the full recommendation sets across completed repeats of the same exact prompt on the same platform. Three completed responses produce up to three comparable pairs. Pairs with two empty sets are excluded.\nEligibility is a separate check. The default similarity calculation uses all coded recommendations in a group. Use the relevance records to assess whether those resources meet the SQL criteria. If you plan to calculate similarity among relevant recommendations only, document that as a separate calculation before collection.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Preview the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/01-preview-the-analysis.html#turn-the-plan-into-a-comparison-table",
+    "href": "examples/my-study/01-preview-the-analysis.html#turn-the-plan-into-a-comparison-table",
+    "title": "Preview the analysis",
+    "section": "",
+    "text": "Exact prompt ID\nPlatform\nScheduled runs\nCompleted runs\nComparable pairs\nMean Jaccard similarity\n\n\n\n\nSQL-A\nPlatform A\n3\nAfter review\nAfter review\nAfter review\n\n\nSQL-B\nPlatform A\n3\nAfter review\nAfter review\nAfter review\n\n\nSQL-A\nPlatform B\n3\nAfter review\nAfter review\nAfter review\n\n\nSQL-B\nPlatform B\n3\nAfter review\nAfter review\nAfter review",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Preview the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/01-preview-the-analysis.html#match-each-measure-to-an-output",
+    "href": "examples/my-study/01-preview-the-analysis.html#match-each-measure-to-an-output",
+    "title": "Preview the analysis",
+    "section": "2. Match each measure to an output",
+    "text": "2. Match each measure to an output\n\n\n\n\n\n\n\n\nMeasure\nWhere to look\nWhat to report\n\n\n\n\nRecommendation-set consistency\nvisibility.tsv and consistency.svg\nMean similarity and the number of comparable pairs by exact prompt and platform\n\n\nTarget recommendation frequency\nvisibility.tsv and visibility.svg\nCompleted responses recommending the reference provider out of all completed responses in the group\n\n\nOther provider recommendations\nresources.tsv\nRecommendation counts and denominators for observed providers by prompt and platform\n\n\nRelevance, factual claims, and citation support\nevidence.tsv\nCounts by measure, verdict, provider, prompt, and platform, including unclear verdicts\n\n\nOverall coverage and factual claim counts\nsummary.json and claims.svg\nRun statuses in the summary and overall claim verdict counts in the figure\n\n\n\nIf your question is about a named provider’s discoverability, you may use target recommendation frequency as your primary measure. Keep prompts that name the provider separate from prompts that leave the choice open.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Preview the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/01-preview-the-analysis.html#decide-how-to-show-incomplete-evidence",
+    "href": "examples/my-study/01-preview-the-analysis.html#decide-how-to-show-incomplete-evidence",
+    "title": "Preview the analysis",
+    "section": "3. Decide how to show incomplete evidence",
+    "text": "3. Decide how to show incomplete evidence\n\nPlanned runs stay visible in the schedule. Use completed, reviewed responses for rates and report failed and pending counts separately.\nA completed, reviewed response with an empty recommendation set counts in the response denominator. A pair containing that response and a nonempty set has zero similarity.\nA blank rate or mean indicates that a calculation has no eligible denominator. Display it as unavailable.\nUse an unclear verdict when available evidence cannot resolve a claim, relevance judgment, or citation check. Report the unclear count alongside the other verdicts.\n\nBefore moving on, write down your primary measure, comparison groups, denominator, and the output file you will use. Then continue to Meet the data to prepare the input tables.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>Preview the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/02-meet-the-data.html",
+    "href": "examples/my-study/02-meet-the-data.html",
+    "title": "Meet the data",
+    "section": "",
+    "text": "1. Set up the study files\nPrepare the tables for your study before collecting responses. In your own copy of the project, use data/my-study/ as the working input folder. The bundled tables start with headers only. Keep a clean copy of the templates so you can reuse them for another study.\nIn study.json, set study to your study label and replace SET_TARGET in target_resource_id with the stable ID of the reference provider you chose. Use that same ID wherever the provider appears in a coded table.\nCopy templates/protocol.md, templates/resources.tsv, and templates/review-log.tsv into your study materials. In the resource registry, record a canonical provider ID, its name, aliases, and the evidence for inclusion. Keep the original names and URLs in the saved responses so your coding decisions can be traced.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Meet the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/02-meet-the-data.html#turn-the-plan-into-prompts-and-scheduled-runs",
+    "href": "examples/my-study/02-meet-the-data.html#turn-the-plan-into-prompts-and-scheduled-runs",
+    "title": "Meet the data",
+    "section": "2. Turn the plan into prompts and scheduled runs",
+    "text": "2. Turn the plan into prompts and scheduled runs\nAdd one row per exact prompt to prompts.tsv. For the SQL planning example, SQL-A and SQL-B are two variants in the same category. Enter the wording from your protocol in the text column.\nIn runs.tsv, add one row for each planned prompt, platform, and repetition. The SQL design in the preview would produce 12 rows. The first planned row could look like this, with Platform A replaced by the platform you choose:\n\n\n\n\n\n\n\n\n\n\n\nrun_id\nprompt_id\nplatform\nrepeat\nstatus\nreview_status\n\n\n\n\nSQL-A-P1-R1\nSQL-A\nPlatform A\n1\npending\npending\n\n\n\nKeep all the columns in the supplied TSV. Fill in collection metadata when the run takes place. Give every run a unique ID and keep the prompt, platform, and repeat combination unique.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Meet the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/02-meet-the-data.html#save-each-response-and-document-its-context",
+    "href": "examples/my-study/02-meet-the-data.html#save-each-response-and-document-its-context",
+    "title": "Meet the data",
+    "section": "3. Save each response and document its context",
+    "text": "3. Save each response and document its context\n\nSubmit the exact prompt under the conditions in your protocol. Preserve the first response, including source URLs and which claims they accompany.\nSave its text under data/my-study/raw/. For the example run, store raw/SQL-A-P1-R1.txt in the run’s raw_path field. This path is relative to the study input folder.\nRecord the timestamp and time zone, model label, search mode, and any deviations in the run log. Mark the saved response as completed and keep review_status as pending during coding. Record failed attempts and their reasons in the log.\n\nCollect dated reference evidence for the claims you evaluate. For the SQL example, course pages can document beginner level, pricing, and exercise access. Save the relevant excerpt, source, and access date. Review saved material for personal or account information before sharing it.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Meet the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/02-meet-the-data.html#link-the-reviewed-records",
+    "href": "examples/my-study/02-meet-the-data.html#link-the-reviewed-records",
+    "title": "Meet the data",
+    "section": "4. Link the reviewed records",
+    "text": "4. Link the reviewed records\n\n\n\n\n\n\n\n\nTable\nOne row represents\nKey link\n\n\n\n\nmentions.tsv\nOne distinct provider mentioned in a completed response, with recommendation and relevance codes\nrun_id and resource_id\n\n\nclaims.tsv\nOne independently assessable factual claim, with a verdict and supporting evidence notes\nrun_id and a unique claim_id\n\n\ncitations.tsv\nOne relationship between a cited URL and the claim it accompanies, with its own verdict\nrun_id, claim_id, and a unique citation_id\n\n\n\nIf a response recommends nothing, check whether it still mentions resources or makes factual claims. A completed response can have no recommendation records. Mark the run reviewed once all in-scope coding has been checked against the saved response and reference evidence.\nUse Inputs and checks for the full field definitions and the CDI collection example for a second walk-through. Continue to Check the data before generating results.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>Meet the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/03-check-the-data.html",
+    "href": "examples/my-study/03-check-the-data.html",
+    "title": "Check the data",
+    "section": "",
+    "text": "1. Reconcile the planned and completed runs\nBefore running the analysis, reconcile the run log with your study plan and check that coded records agree with the original responses and reference evidence.\nOpen data/my-study/study.json and confirm that target_resource_id contains the provider ID you chose. The starter value is SET_TARGET. Then compare runs.tsv and prompts.tsv with your frozen protocol.\nFor the SQL planning example, two exact prompts, two platforms, and three repeats would produce 12 planned rows. Check the total for your own design and confirm that each prompt–platform combination has the expected repeats.\nA completed, reviewed response that recommends no providers still counts in the response denominator. Failed and pending runs remain visible in the coverage counts.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Check the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/03-check-the-data.html#reconcile-the-planned-and-completed-runs",
+    "href": "examples/my-study/03-check-the-data.html#reconcile-the-planned-and-completed-runs",
+    "title": "Check the data",
+    "section": "",
+    "text": "Run status\nWhat to check\n\n\n\n\nCompleted\nThe original response is available at raw_path. The timestamp, model label, and search mode are recorded. Set review_status to reviewed after checking the coding.\n\n\nFailed\nThe run log includes the reason. The coded tables have no records for that run.\n\n\nPending\nKeep the run in the schedule. Add coded records after collecting its response.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Check the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/03-check-the-data.html#check-the-coding-against-the-original-response",
+    "href": "examples/my-study/03-check-the-data.html#check-the-coding-against-the-original-response",
+    "title": "Check the data",
+    "section": "2. Check the coding against the original response",
+    "text": "2. Check the coding against the original response\nStart with one completed run. If you used the SQL plan, you might start with SQL-A-P1-R1. Match its exact prompt and original response to the coded records.\n\nMentions. Check that provider aliases use a consistent ID and each provider has at most one row per run. Apply the recommendation and relevance criteria to the exact prompt. For example, check both free access and availability of exercises before judging a SQL recommendation relevant.\nClaims. Check that each claim can be evaluated separately. Open the dated reference evidence and confirm that it supports the recorded verdict. Keep unclear cases visible.\nCitations. Match the URL to the claim it accompanies in that same response. Record whether it supports the claim and document access limitations.\nReview. Log corrections and disagreements. Use a second reviewer for a specified sample when feasible. Check coding completeness before marking a run reviewed, including when there are no recommendations to record.\n\nRecord deviations from the plan, such as a changed search setting or model label. Use those records to judge which comparisons are appropriate.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Check the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/03-check-the-data.html#run-the-automated-checks",
+    "href": "examples/my-study/03-check-the-data.html#run-the-automated-checks",
+    "title": "Check the data",
+    "section": "3. Run the automated checks",
+    "text": "3. Run the automated checks\nFrom the project root, with the virtual environment active, run:\npython scripts/python/run_workflow.py data/my-study results/my-study-check\nThe script checks IDs and table relationships, allowed codes, the presence of completed-run metadata and raw response files, and review status. It writes a separate set of outputs under results/my-study-check/ after validation. Read summary.json and reconcile the completed count with your run log.\nThe untouched starter tables can pass validation with zero completed runs and no rows in visibility.tsv. Check for the expected run coverage and review evidence before interpreting your outputs.\nIf a check fails, use the message and record ID to find the input, inspect the original response or source, and document the correction before rerunning. See Inputs and checks for validation rules, then continue to Run the analysis.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>Check the data</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/04-run-the-analysis.html",
+    "href": "examples/my-study/04-run-the-analysis.html",
+    "title": "Run the analysis",
+    "section": "",
+    "text": "1. Generate the tables and figures\nUse the reviewed inputs from Check the data to calculate the measures chosen in Preview the analysis. Begin with the primary measure that answers your study question.\nFrom the project root, with the virtual environment active, run:\nIf you use a different study folder, update the input and output paths. The plotting script reads the results folder produced by the first command.\nThe starter tables have no collected responses. With these inputs, the scripts produce an empty comparison table and figures showing that reviewed observations are unavailable.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>Run the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/04-run-the-analysis.html#generate-the-tables-and-figures",
+    "href": "examples/my-study/04-run-the-analysis.html#generate-the-tables-and-figures",
+    "title": "Run the analysis",
+    "section": "",
+    "text": "python scripts/python/run_workflow.py data/my-study results/my-study\npython scripts/python/plot_results.py results/my-study assets/figures/my-study\n\n\n\n\n\n\n\n\nOutput\nUse\n\n\n\n\nsummary.json\nCheck overall run coverage and verdict counts.\n\n\nvisibility.tsv\nRead target mention and recommendation counts, rates, and mean recommendation-set similarity by platform and exact prompt.\n\n\nresources.tsv\nCompare recommendation counts for providers within the same platform and prompt.\n\n\nevidence.tsv\nRead relevance, claim, and citation verdict counts by provider, platform, prompt, and measure.\n\n\nvisibility.svg\nPlot reference-provider recommendation frequency.\n\n\nconsistency.svg\nPlot mean pairwise recommendation-set similarity.\n\n\nclaims.svg\nPlot overall factual claim verdict counts.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>Run the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/04-run-the-analysis.html#read-the-measure-that-answers-your-question",
+    "href": "examples/my-study/04-run-the-analysis.html#read-the-measure-that-answers-your-question",
+    "title": "Run the analysis",
+    "section": "2. Read the measure that answers your question",
+    "text": "2. Read the measure that answers your question\nFor the introductory SQL example, open visibility.tsv and start with SQL-A on your first platform. Confirm the scheduled and completed counts, then read mean_jaccard with comparable_pairs. The first describes overlap in the full recommendation sets across repeated responses. The second tells you how many pairs contributed to that mean.\nRepeat the same reading for SQL-B on the same platform. Record the exact prompt IDs, completed counts, and pair counts when describing a difference. Compare results across groups with comparable settings. The workflow groups results by platform and exact prompt, so review the run log if model or search settings varied within a group.\nUse evidence.tsv to examine whether the recommendations met the SQL criteria. Keep relevance, factual accuracy, and citation support as separate measures. If your primary question is about whether a particular provider appears, use the target mention or recommendation count and the completed-response denominator. Report direct prompts separately from prompts that leave the provider open.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>Run the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/04-run-the-analysis.html#preserve-what-you-need-to-verify-the-results",
+    "href": "examples/my-study/04-run-the-analysis.html#preserve-what-you-need-to-verify-the-results",
+    "title": "Run the analysis",
+    "section": "3. Preserve what you need to verify the results",
+    "text": "3. Preserve what you need to verify the results\nKeep the input version, run log, script version or Git commit, and generated tables for the study. For each figure in your report, note which table and rows support it. If you calculate an additional measure, document its unit, denominator, and handling of missing or unclear records so another person can reproduce it.\nContinue to Verify and explain to reproduce selected calculations and check them against the original responses.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>Run the analysis</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/05-verify-and-explain.html",
+    "href": "examples/my-study/05-verify-and-explain.html",
+    "title": "Verify and explain",
+    "section": "",
+    "text": "1. Verify the saved outputs\nCheck a result against the saved responses, then explain how it answers your original question. Keep the calculation, the evidence supporting the coding, and the interpretation visible in your notes.\nFrom the project root, after running the workflow, use:\nAdjust the paths if you used a different study folder. The script recomputes selected counts, evidence verdict totals, recommendation rates, and pairwise similarities from the encoded inputs. A pass shows agreement for the checked calculations. The empty starter tables can also pass, so check the number of completed runs before drawing conclusions.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/05-verify-and-explain.html#verify-the-saved-outputs",
+    "href": "examples/my-study/05-verify-and-explain.html#verify-the-saved-outputs",
+    "title": "Verify and explain",
+    "section": "",
+    "text": "python scripts/python/verify_results.py data/my-study results/my-study",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/05-verify-and-explain.html#reproduce-a-result-by-hand",
+    "href": "examples/my-study/05-verify-and-explain.html#reproduce-a-result-by-hand",
+    "title": "Verify and explain",
+    "section": "2. Reproduce a result by hand",
+    "text": "2. Reproduce a result by hand\nChoose one exact prompt and platform with completed, reviewed runs. In the SQL example, you could use SQL-A on your first platform.\n\nList the completed run IDs from runs.tsv. Open the saved responses and write down the distinct providers recommended in each.\nCount the runs recommending your reference provider. Divide by the number of completed runs, including reviewed responses that recommend no resources. Compare the count and rate with visibility.tsv.\nFor each pair of responses, divide the number of providers they share by the number of distinct providers across both responses. Skip pairs with two empty sets. Compute the mean of the remaining pair scores and compare it and the pair count with mean_jaccard and comparable_pairs.\nSave the run IDs, sets, calculation, and comparison with the output row. If there are no comparable pairs, record similarity as unavailable.\n\nFor a worked numerical calculation, see Verify and explain in the synthetic example.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/05-verify-and-explain.html#check-a-sample-of-the-evidence-judgments",
+    "href": "examples/my-study/05-verify-and-explain.html#check-a-sample-of-the-evidence-judgments",
+    "title": "Verify and explain",
+    "section": "3. Check a sample of the evidence judgments",
+    "text": "3. Check a sample of the evidence judgments\nTrace selected records back to the original text and dated evidence. For the SQL example, verify that an item coded relevant has beginner-level SQL instruction and free exercises. When exercise access cannot be determined from the available evidence, review whether unclear is the appropriate verdict.\nCheck whether each selected claim agrees with its independent reference evidence. For citations, check whether the URL in the response supports the particular claim it accompanies. Record disagreements and corrections in the review log. If you change the input tables, regenerate the results and rerun verification.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/05-verify-and-explain.html#explain-the-result-within-the-studys-scope",
+    "href": "examples/my-study/05-verify-and-explain.html#explain-the-result-within-the-studys-scope",
+    "title": "Verify and explain",
+    "section": "4. Explain the result within the study’s scope",
+    "text": "4. Explain the result within the study’s scope\nUse your primary measure to answer the question and cite the relevant prompt, platform, and denominator. For the SQL planning example, a reporting sentence could take this form:\n\nFor [exact prompt] on [platform], the mean recommendation-set similarity was [value] across [number] comparable pairs drawn from [number] completed responses.\n\nThen describe relevance using the separate verdict counts. Similarity captures overlap in the recommendation sets. Relevance captures whether the providers fit the criteria. If you compare variants or platforms, document differences in wording, settings, and collection dates that might affect the comparison. Limit conclusions to the studied prompts, conditions, and reviewed evidence.\nContinue to Write the report.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>Verify and explain</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/06-write-the-report.html",
+    "href": "examples/my-study/06-write-the-report.html",
+    "title": "Write the report",
+    "section": "",
+    "text": "1. Create the report\nWrite a report that answers the question you defined at the start and gives another researcher enough detail to trace and recalculate your main result.\nFrom the project root, copy the shared template:\nGive the report a title that identifies the topic and evaluation. Under Question, use the same question as in Define the question. Under Design and collection, describe the audience, eligibility criteria, exact prompts, platforms and model labels, search settings, collection window, and planned and completed repeats. Record your protocol and script versions and explain any deviations or exclusions.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>24</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/06-write-the-report.html#create-the-report",
+    "href": "examples/my-study/06-write-the-report.html#create-the-report",
+    "title": "Write the report",
+    "section": "",
+    "text": "mkdir -p reports\ncp -n templates/report.qmd reports/my-study-report.qmd",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>24</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/06-write-the-report.html#present-the-findings-with-evidence",
+    "href": "examples/my-study/06-write-the-report.html#present-the-findings-with-evidence",
+    "title": "Write the report",
+    "section": "2. Present the findings with evidence",
+    "text": "2. Present the findings with evidence\nStart with the primary measure you selected in Preview the analysis. Give the exact prompt and platform, the applicable counts, and the output file or figure that supports the finding.\n\n\n\n\n\n\n\nFinding\nWhat to show\n\n\n\n\nRecommendation consistency\nMean Jaccard similarity, number of comparable pairs, number of completed responses, and the group from visibility.tsv.\n\n\nResource visibility\nMention or recommendation counts and completed-response denominators from visibility.tsv or resources.tsv, as appropriate. Identify whether the prompt named the provider.\n\n\nRelevance, factual accuracy, and citation support\nVerdict counts and denominators for each measure from evidence.tsv. Include unclear cases and refer to selected coded records and dated evidence.\n\n\n\nFor the SQL planning example, a sentence answering the primary question could take this form:\n\nFor [exact prompt ID] on [platform], the mean recommendation-set similarity was [value] across [number] comparable pairs from [number] completed responses. Of [number] coded recommendations in this group, [number] met the criteria for free beginner SQL instruction with practice exercises, and [number] remained unclear.\n\nReplace the brackets with verified results. Where a measure is unavailable, report why and show the available coverage counts.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>24</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/06-write-the-report.html#show-what-you-independently-checked",
+    "href": "examples/my-study/06-write-the-report.html#show-what-you-independently-checked",
+    "title": "Write the report",
+    "section": "3. Show what you independently checked",
+    "text": "3. Show what you independently checked\nUnder Independent verification, identify one exact prompt and platform you checked, the run IDs included, and the calculation you reproduced. For an evidence audit, identify the coded records and dated sources you reviewed. Describe any corrections and whether you regenerated and rechecked the outputs afterward.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>24</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/06-write-the-report.html#explain-the-results-within-the-studys-scope",
+    "href": "examples/my-study/06-write-the-report.html#explain-the-results-within-the-studys-scope",
+    "title": "Write the report",
+    "section": "4. Explain the results within the study’s scope",
+    "text": "4. Explain the results within the study’s scope\nSeparate the observation from its interpretation. For example, a higher similarity score describes greater overlap in the recommendations for the sampled responses. Explain separately what the relevance checks say about whether those resources meet the learner’s needs.\nState the limitations that affect your interpretation, such as limited repeats, missing responses, inaccessible sources, changes in model or search settings, or a narrow collection window. Keep comparisons tied to the prompts and conditions actually studied.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>24</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "examples/my-study/06-write-the-report.html#document-investigator-involvement-ai-use-and-access",
+    "href": "examples/my-study/06-write-the-report.html#document-investigator-involvement-ai-use-and-access",
+    "title": "Write the report",
+    "section": "5. Document investigator involvement, AI use, and access",
+    "text": "5. Document investigator involvement, AI use, and access\nDisclose any relationship you have with evaluated providers and describe the review process. If AI assisted with coding, writing, or editing, record its role and the checks you performed. State where readers can access the prompt list, coded tables, protocol, and outputs. Explain any privacy restrictions on sharing the original responses or supporting records.\nUnder Next steps, note what the evidence suggests examining in a future study. Archive the baseline and label any later collection as a separate wave. Record changes to the prompts, platforms, or settings so readers can assess comparability.\nCDI mentorship. Bring your question, input structure, preliminary outputs, and one independently verified result to a mentorship discussion.",
+    "crumbs": [
+      "My study",
+      "<span class='chapter-number'>24</span>  <span class='chapter-title'>Write the report</span>"
+    ]
+  },
+  {
+    "objectID": "99-inputs-and-checks.html",
+    "href": "99-inputs-and-checks.html",
+    "title": "Appendix A — Inputs and checks",
+    "section": "",
+    "text": "1. Input files\nUse this appendix as a technical reference when preparing input files, running the workflow, independently verifying results, and adapting the methodology to a new study.\nEach study has its own folder under data/. All input tables are tab-separated UTF-8 text files with a header row. Keep the original column names and use consistent identifiers across tables.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Inputs and checks</span>"
+    ]
+  },
+  {
+    "objectID": "99-inputs-and-checks.html#input-files",
+    "href": "99-inputs-and-checks.html#input-files",
+    "title": "Appendix A — Inputs and checks",
+    "section": "",
+    "text": "File\nUnit of observation\n\n\n\n\nstudy.json\nStudy configuration\n\n\nprompts.tsv\nOne exact prompt\n\n\nruns.tsv\nOne scheduled execution of a prompt\n\n\nmentions.tsv\nOne distinct resource mentioned in a completed response\n\n\nclaims.tsv\nOne atomic factual claim\n\n\ncitations.tsv\nOne citation–claim relationship\n\n\nraw/\nOriginal response files\n\n\n\n\nStudy configuration\nThe configuration identifies the study and its target resource. For example, the synthetic study uses:\n{\n  \"study\": \"synthetic\",\n  \"target_resource_id\": \"FICTIVE\"\n}\nUse a consistent resource identifier for the target throughout the coded tables, such as CDI for the CDI evaluation.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Inputs and checks</span>"
+    ]
+  },
+  {
+    "objectID": "99-inputs-and-checks.html#data-dictionary",
+    "href": "99-inputs-and-checks.html#data-dictionary",
+    "title": "Appendix A — Inputs and checks",
+    "section": "2. Data dictionary",
+    "text": "2. Data dictionary\n\nprompts.tsv\n\n\n\nColumn\nDescription\n\n\n\n\nprompt_id\nUnique identifier for the exact prompt\n\n\ncategory\nConceptual group of related prompts\n\n\nvariant\nWording variant within the category, such as A or B\n\n\ntext\nComplete prompt as submitted\n\n\n\nDo not silently change prompt wording after collection starts.\n\n\nruns.tsv\n\n\n\n\n\n\n\nColumn\nDescription\n\n\n\n\nrun_id\nUnique execution identifier\n\n\nprompt_id\nMatching prompt identifier\n\n\nplatform\nAI assistant or simulated system\n\n\nrepeat\nRepetition identifier within the prompt and platform\n\n\nstatus\ncompleted, failed, or pending\n\n\ntimestamp\nCollection date and time, including time zone\n\n\nmodel\nModel label as displayed or documented\n\n\nsearch_mode\nSearch configuration or mode used\n\n\nraw_path\nPath to the original response, relative to the study folder\n\n\nnotes\nSettings, deviations, collection context or failure details\n\n\nreview_status\npending or reviewed\n\n\n\nThe combination of prompt, platform, and repeat must also be unique.\nA completed run is an executed prompt with a preserved response. Mark the review status as reviewed only after checking that all in-scope records have been coded. This includes genuinely empty responses with no resources to code. The analysis rejects completed but unreviewed runs.\nA failed or pending run is not evidence that a resource was absent.\n\n\nmentions.tsv\n\n\n\n\n\n\n\nColumn\nDescription\n\n\n\n\nrun_id\nMatching completed run\n\n\nresource_id\nStable identifier for the resource\n\n\nrecommended\nyes if recommended, otherwise no\n\n\nrank\nFirst recommendation position as a positive integer when ordered. Leave blank for unranked mentions or recommendations.\n\n\nrelevance\nrelevant, not_relevant, or unclear\n\n\n\nKeep one row per run and resource. Normalize aliases consistently so multiple mentions of the same provider do not inflate its frequency. A mention is not necessarily a recommendation. Relevance is assessed against the requirements of the prompt.\n\n\nclaims.tsv\n\n\n\n\n\n\n\nColumn\nDescription\n\n\n\n\nclaim_id\nUnique claim identifier\n\n\nrun_id\nMatching completed run\n\n\nresource_id\nResource described by the claim\n\n\nclaim\nOne independently assessable factual statement\n\n\nverdict\nsupported, contradicted, or unclear\n\n\nevidence\nDated source, relevant evidence, and basis for the verdict\n\n\nreviewer\nReviewer identifier\n\n\n\nSplit compound statements into atomic claims. A factual claim should be supported or contradicted using independent reference evidence, not merely another AI response.\n\n\ncitations.tsv\n\n\n\n\n\n\n\nColumn\nDescription\n\n\n\n\ncitation_id\nUnique citation–claim record identifier\n\n\nrun_id\nMatching completed run\n\n\nclaim_id\nRelated claim within the same run\n\n\nurl\nOriginal URL cited in the response\n\n\nverdict\nsupports, does_not_support, or unclear\n\n\nevidence\nSource existence, access conditions, and claim-specific evidence\n\n\nreviewer\nReviewer identifier\n\n\n\nA single source may be cited for several claims. Evaluate each citation–claim relationship separately, even when the URL is the same. Record missing citations as absence of a citation, not as fabricated URLs. An inaccessible source may require an unclear verdict.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Inputs and checks</span>"
+    ]
+  },
+  {
+    "objectID": "99-inputs-and-checks.html#relationships-between-inputs",
+    "href": "99-inputs-and-checks.html#relationships-between-inputs",
+    "title": "Appendix A — Inputs and checks",
+    "section": "3. Relationships between inputs",
+    "text": "3. Relationships between inputs\nprompts.tsv\n    |\n    +-- runs.tsv\n          |\n          +-- raw/ (original response per completed run)\n          |\n          +-- mentions.tsv\n          |\n          +-- claims.tsv\n                |\n                +-- citations.tsv\nAll coded records must refer to a completed run. Every citation must refer to a claim from that same run. The run ID allows a reviewer to trace coded records back to the original response.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Inputs and checks</span>"
+    ]
+  },
+  {
+    "objectID": "99-inputs-and-checks.html#validation-checks",
+    "href": "99-inputs-and-checks.html#validation-checks",
+    "title": "Appendix A — Inputs and checks",
+    "section": "4. Validation checks",
+    "text": "4. Validation checks\n\n\n\n\n\n\n\nCheck\nPerformed by the workflow\n\n\n\n\nNonblank and unique keys for prompts, runs, claims, citations, and run/resource pairs\nYes\n\n\nUnique prompt/platform/repetition combination\nYes\n\n\nValid prompt and run links\nYes\n\n\nAllowed run statuses and review statuses\nYes\n\n\nNonempty original response file within study folder for completed runs\nYes\n\n\nNonempty timestamp, model, search mode, and raw response path for completed runs\nYes\n\n\nCompleted runs marked reviewed\nYes\n\n\nAllowed recommendation and relevance labels, and positive integer ranks only on recommendations\nYes\n\n\nAllowed claim and citation verdicts, evidence and reviewer fields\nYes\n\n\nCitation linked to a claim in the same run\nYes\n\n\n\nA successful validation does not establish factual truth. Human reviewers must additionally check:\n\nExact prompts and collection settings against the frozen protocol.\nCompleteness and fidelity of coding against the original responses.\nResource aliases, claim boundaries, and interpretation of rank.\nActual source existence, claim accuracy, citation support, and relevance.\nConsistency of review judgments and disclosure of disagreements.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Inputs and checks</span>"
+    ]
+  },
+  {
+    "objectID": "99-inputs-and-checks.html#evaluation-measures",
+    "href": "99-inputs-and-checks.html#evaluation-measures",
+    "title": "Appendix A — Inputs and checks",
+    "section": "5. Evaluation measures",
+    "text": "5. Evaluation measures\nUse comparable groups defined by platform and exact prompt. Report counts and denominators with all proportions.\n\n\n\n\n\n\n\n\nMeasure\nNumerator\nDenominator\n\n\n\n\nTarget mention rate\nCompleted responses mentioning target\nCompleted responses\n\n\nTarget recommendation rate\nCompleted responses recommending target\nCompleted responses\n\n\nRelevance proportion\nRecommendations with selected relevance verdict\nAll coded recommendations in the group\n\n\nClaim support proportion\nClaims with supported verdict\nAll reviewed claims in the group\n\n\nCitation support proportion\nCitation–claim links with supports verdict\nAll reviewed citation–claim links in the group\n\n\n\nUnclear verdicts remain in their respective denominators. Report them separately. A blank rate represents an unavailable denominator, not zero percent.\n\nRecommendation consistency\nFor two completed repeated responses with recommendation sets \\(A\\) and \\(B\\), the Jaccard similarity is:\n\\[\nJ(A,B)=\\frac{|A\\cap B|}{|A\\cup B|}\n\\]\nFor example, if \\(A\\) contains FICTIVE and OTHER, and \\(B\\) contains only OTHER, the intersection contains one resource and the union contains two resources. The similarity is \\(1/2=0.5\\).\nIdentical nonempty sets have similarity 1; disjoint nonempty sets have similarity 0. Pairs where both sets are empty are excluded because the union is empty.\nThe workflow calculates the mean of comparable pairwise similarities within each platform and exact prompt. This describes observed recommendation-set consistency, not the accuracy of those recommendations or overall AI reliability.\n\n\nPrompt sensitivity\nCompare results from related prompt variants within the same platform and comparable settings. Use the stratified results in visibility.tsv; the current script does not calculate a dedicated prompt-sensitivity statistic. Differences are descriptive and do not establish a causal effect of wording.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Inputs and checks</span>"
+    ]
+  },
+  {
+    "objectID": "99-inputs-and-checks.html#output-files",
+    "href": "99-inputs-and-checks.html#output-files",
+    "title": "Appendix A — Inputs and checks",
+    "section": "6. Output files",
+    "text": "6. Output files\n\n\n\n\n\n\n\nOutput\nContents\n\n\n\n\nsummary.json\nTarget, run status counts, visibility counts, relevance and evidence verdict counts\n\n\nvisibility.tsv\nScheduled and completed runs, target counts and rates, comparable pair count, and mean Jaccard similarity\n\n\nresources.tsv\nObserved resources and target, with recommendation counts and rates by prompt and platform\n\n\nevidence.tsv\nRelevance, claim and citation verdict counts by prompt, platform, resource and measure\n\n\nvisibility.svg\nTarget recommendation frequency\n\n\nclaims.svg\nOverall factual claim verdict counts\n\n\nconsistency.svg\nMean pairwise recommendation-set similarity\n\n\n\nThe evidence table contains observed verdict counts. An absent verdict row means no recorded instance of that verdict, not proof that coding was complete. Compute proportions within the same measure and comparison group; do not combine claim, citation, and relevance denominators.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Inputs and checks</span>"
+    ]
+  },
+  {
+    "objectID": "99-inputs-and-checks.html#independent-verification",
+    "href": "99-inputs-and-checks.html#independent-verification",
+    "title": "Appendix A — Inputs and checks",
+    "section": "7. Independent verification",
+    "text": "7. Independent verification\nFrom the main project folder, run:\npython scripts/python/verify_results.py data/synthetic results/synthetic\nUse the corresponding input and output directories for the other examples. The verification script independently reproduces selected overall counts, verdict counts, stratified recommendation rates and Jaccard similarities. It does not independently audit every output table, verify cited websites, or establish coding completeness.\nFor a defensible study, independently recalculate selected results from the original coded tables and manually verify a sample of the evidence against the original responses and reference sources. Document discrepancies and rerun the analysis after transparent corrections.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Inputs and checks</span>"
+    ]
+  },
+  {
+    "objectID": "99-inputs-and-checks.html#humanaihuman-workflow",
+    "href": "99-inputs-and-checks.html#humanaihuman-workflow",
+    "title": "Appendix A — Inputs and checks",
+    "section": "8. Human–AI–Human workflow",
+    "text": "8. Human–AI–Human workflow\n\n\n\n\n\n\n\n Human judgment before, during, and after the evaluation of AI responses. \n\n\n\nThe analytical workflow may be reproducible without the original AI responses being exactly reproducible. Model versions, retrieval systems, personalization, wording, and collection time may affect the responses obtained. Preserve the original evidence and disclose these limitations in the report.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Inputs and checks</span>"
+    ]
+  }
+]
