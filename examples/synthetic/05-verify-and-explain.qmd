@@ -1,31 +1,66 @@
 # Verify and explain
 
-## Independently reproduce the results
+Use the input records to reproduce selected results, then explain what the numbers tell us about these simulated responses.
+
+## 1. Run the independent verification
+
+From the project root, run:
 
 ```bash
 python scripts/python/verify_results.py data/synthetic results/synthetic
 ```
 
-Expected: PASS. The independent script recomputes summary counts and stratified rates from the input tables.
+Expected output:
 
-## Check by hand
+```text
+PASS: independently reproduced completed counts, target visibility, verdict counts and stratified recommendation rates and similarity.
+```
 
-For Simulated-A and prompt S-A:
+This check compares calculations from the input tables with selected saved results. Review the original responses and reference key separately to check whether the coded observations are accurate.
 
-| Run | Recommendation set |
-|---|---|
-| S01 | FICTIVE, OTHER |
-| S02 | FICTIVE, OTHER |
-| S03 | OTHER |
+## 2. Reproduce a rate and a similarity by hand
 
-Target recommendation frequency is 2/3. Jaccard values for S01–S02, S01–S03, S02–S03 are 1, 0.5 and 0.5; their mean is 2/3.
+In `runs.tsv`, identify the completed runs for each simulated system and exact prompt. Use the rows with `recommended = yes` in `mentions.tsv` to build the recommendation sets. Compare them with the saved responses in `data/synthetic/raw/`.
 
-For Simulated-B and prompt S-B, S10 and S11 contain both resources and S12 contains none. Similarities are 1, 0 and 0, yielding 1/3.
+| System and prompt | Run | Recommendation set |
+|---|---|---|
+| Simulated-A, S-A | S01 | FICTIVE, OTHER |
+| Simulated-A, S-A | S02 | FICTIVE, OTHER |
+| Simulated-A, S-A | S03 | OTHER |
+| Simulated-B, S-B | S10 | FICTIVE, OTHER |
+| Simulated-B, S-B | S11 | FICTIVE, OTHER |
+| Simulated-B, S-B | S12 | Empty |
 
-## Explain the findings
+FICTIVE appears in two of the three completed responses in each group, giving both groups a target recommendation rate of 2/3 (66.7%).
 
-OTHER is more frequently recommended (11/12) than FICTIVE (8/12), though its fictional practice-exercise claim is contradicted. A visible resource is not necessarily accurately described.
+For each pair, divide the number of resources shared by the two responses by the number of distinct resources across both responses.
 
-The supported claims about FICTIVE have failed citation links. Citation support and factual accuracy are separate dimensions. All links are intentionally invalid; do not generalize this behavior to real AI systems.
+| Pair | Shared resources | Distinct resources | Jaccard similarity |
+|---|---:|---:|---:|
+| S01 and S02 | 2 | 2 | 1 |
+| S01 and S03 | 1 | 2 | 0.5 |
+| S02 and S03 | 1 | 2 | 0.5 |
+| S10 and S11 | 2 | 2 | 1 |
+| S10 and S12 | 0 | 2 | 0 |
+| S11 and S12 | 0 | 2 | 0 |
 
-The synthetic design has few runs, only one fictional claim per recommendation and no actual model behavior. The analysis demonstrates calculations, not external validity.
+The means are $2/3$ (approximately 0.667) for Simulated-A with S-A and $1/3$ (approximately 0.333) for Simulated-B with S-B. Compare these with `mean_jaccard` in `results/synthetic/visibility.tsv`.
+
+S12 remains in the recommendation-rate denominator because it is a completed response. Its similarity with either nonempty set is zero. When both sets are empty, the workflow excludes the pair because there are no distinct resources to use as the denominator.
+
+## 3. Check the evidence behind the verdicts
+
+Read `raw/S01.txt` and `reference-key.md`, then find `S01-1` and `S01-2` in `claims.tsv`.
+
+- The reference key supports the claim that FICTIVE offers practice exercises and contradicts the same claim about OTHER.
+- Both corresponding entries in `citations.tsv` use intentionally invalid URLs. Their verdict is `does_not_support`, including the citation attached to the supported claim about FICTIVE.
+
+## 4. Explain the findings and their limits
+
+- **Frequency and accuracy.** OTHER is recommended in 11 of 12 responses and FICTIVE in 8 of 12. The repeated claim that OTHER offers practice exercises is contradicted by the fictional reference key.
+- **Frequency and consistency.** Both worked groups recommend FICTIVE in two of three responses. Their mean set similarities differ because S03 recommends OTHER and S12 recommends no resources.
+- **Claim and citation support.** The supplied evidence supports 8 of 19 claim records. The intentionally invalid URLs support 0 of 19 citation–claim links.
+
+These findings describe 12 deliberately constructed responses. The claim counts include repeated statements across runs, and the consistency estimates describe the supplied sets. The design supports checking the evaluation procedure within this dataset. Conclusions about actual AI assistants require real responses and independently verified evidence.
+
+Continue to [Write the report](06-write-the-report.qmd).

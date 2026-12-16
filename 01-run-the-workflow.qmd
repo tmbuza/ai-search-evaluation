@@ -1,7 +1,73 @@
 # Run the workflow
 
-Freeze the prompt set, target resources, platform settings, rubrics, and collection schedule before collecting responses. Record changes as a new study wave. Preserve the complete original response separately from the coded data.
+The purpose of this workflow is to move from a clear evaluation question to a result that can be understood, checked, explained, and defended.
 
-Do not count failed or uncollected runs as non-discovery. Do not treat uncertain or unverified statements as false. Compare only comparable prompts and settings, and retain the denominators.
+Unlike conventional AI-assisted data analysis, the AI responses themselves are the data under evaluation. Python summarizes these data; human judgment establishes the evaluation criteria and verifies the evidence.
 
-The synthetic example runs without network access. The CDI and my-study inputs are intentionally empty until observations are collected.
+## One workflow for every study
+
+| Step | What to do | Expected outcome |
+|---|---|---|
+| **1. Define the question** | Establish the evaluation question, target resources, prompts, platform settings, and assessment criteria. | A documented evaluation protocol. |
+| **2. Preview the analysis** | Examine the expected tables, figures, and measures before running the workflow. | An understanding of the intended outputs. |
+| **3. Meet the data** | Collect and preserve responses, then structure the resource recommendations, factual claims, and citations. | Original responses and linked input tables. |
+| **4. Check the data** | Check data completeness, identifiers, collection conditions, and evidence coding. | Validated inputs ready for analysis. |
+| **5. Run the analysis** | Use Python to calculate evaluation measures and generate outputs. | Summary tables and figures. |
+| **6. Verify and explain** | Independently check selected calculations and compare coded judgments with original responses and reference evidence. | Verified findings with defensible interpretations. |
+| **7. Write the report** | Document the question, methods, results, evidence, limitations, and AI use. | A reproducible evaluation report. |
+
+## From AI responses to evidence
+
+The workflow distinguishes between three stages:
+
+1. **Collect:** Submit predefined prompts to AI assistants under documented conditions. Preserve the complete responses, including their recommendations and citations.
+2. **Evaluate:** Identify resources, factual claims, and citation–claim relationships. Apply predefined relevance criteria and check claims and citations against independent evidence.
+3. **Analyze:** Use Python to summarize the coded observations and compare results across comparable prompts, platforms, and repetitions.
+
+Keep the original responses separate from the coded data. This allows another reviewer to trace a reported result back to its source.
+
+The synthetic example provides original simulated responses, a fictional reference key, and prepared input tables. No network access is required. The CDI and my-study examples require collection and review of real responses before meaningful results can be calculated.
+
+## Run the Python scripts
+
+From the main project folder, with the virtual environment activated, the synthetic example uses:
+
+```bash
+python scripts/python/run_workflow.py data/synthetic results/synthetic
+python scripts/python/plot_results.py results/synthetic assets/figures/synthetic
+python scripts/python/verify_results.py data/synthetic results/synthetic
+```
+
+| Script | Purpose |
+|---|---|
+| `run_workflow.py` | Validate the coded inputs and calculate descriptive results. |
+| `plot_results.py` | Generate figures from the result tables. |
+| `verify_results.py` | Independently reproduce selected counts, rates, and recommendation-set similarities. |
+
+The same scripts are used for each worked example. Only the input and output folder paths change. Each worked example explains its commands and outputs in context.
+
+## Keep the evaluation defensible
+
+- Establish the question, prompts, platform settings, evaluation rubric, and collection schedule before collecting real responses.
+- Preserve original responses and record collection conditions. Avoid selecting only favorable responses.
+- Distinguish a failed or pending run from a completed response that contains no recommendations.
+- Complete human review of the coded records before analyzing a response.
+- Do not classify uncertain or inaccessible evidence as false.
+- Keep denominators visible and compare only meaningfully comparable prompts and settings.
+- Report changes in the protocol and evaluate subsequent collection waves separately.
+
+A successful Python verification confirms selected calculations, not the truth of AI-generated statements. Factual accuracy and citation support require independent evidence, and reviewers must check that the coding faithfully represents the original responses.
+
+::: {.callout-note}
+## Human → AI → Human
+
+**Human:** Define the question, design the evaluation, and establish the criteria.
+
+**AI:** Generate responses under the specified conditions.
+
+**Human:** Preserve and evaluate the responses, run the analysis, independently verify the evidence, and explain the findings and limitations.
+:::
+
+## Begin with the synthetic example
+
+Start with [Define the question](examples/synthetic/00-define-the-question.qmd). The synthetic worked example demonstrates the entire process using known reference evidence before you apply the same methodology to real AI responses.

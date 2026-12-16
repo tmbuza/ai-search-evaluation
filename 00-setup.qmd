@@ -1,15 +1,125 @@
 # Set up the project
 
-Open the extracted project folder containing `_quarto.yml` in VS Code. Install Python 3.10+ and Quarto. In the terminal:
+Prepare a working Python environment before starting the worked examples. The same environment will be used for the synthetic example, the CDI evaluation, and your own study.
+
+## 1. Install the required tools
+
+| Tool | Purpose |
+|---|---|
+| [Python](https://www.python.org/downloads/) (3.10 or later) | Run the evaluation scripts |
+| [VS Code](https://code.visualstudio.com/) | Open project files and run terminal commands |
+| [Quarto](https://quarto.org/docs/get-started/) | Preview the guide locally and render reports |
+
+Install any tools that are not already available. Quarto is needed for rendering, not for running the Python analysis.
+
+No AI API key or paid API access is required for the workflow. Real responses are collected manually through the AI assistants being evaluated; access conditions may differ by platform.
+
+## 2. Open the main project folder
+
+1. Download the complete project ZIP from the project repository on GitHub and extract it.
+2. In VS Code, choose **File → Open Folder** and select `ai-search-evaluation`.
+3. Check that the following files and folders are directly inside the selected folder:
+
+```text
+ai-search-evaluation/
+├── _quarto.yml
+├── requirements.txt
+├── data/
+├── examples/
+├── scripts/
+├── templates/
+└── tests/
+```
+
+4. Choose **Terminal → New Terminal**.
+
+This is the **main project folder**. Run all guide commands here. If extraction creates an extra outer folder, open the inner folder containing the files above.
+
+## 3. Create and activate a Python environment
+
+A virtual environment keeps the project's Python environment separate from other projects.
+
+**macOS or Linux**
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
+```
+
+**Windows (PowerShell)**
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Run only the commands for your operating system. Once activated, the terminal prompt will usually begin with `(.venv)`.
+
+If the environment already exists, activate it rather than creating it again.
+
+## 4. Prepare the Python environment
+
+With the virtual environment active, run:
+
+```bash
 python -m pip install -r requirements.txt
-python scripts/python/run_workflow.py data/synthetic results/synthetic
-python scripts/python/verify_results.py data/synthetic results/synthetic
+```
+
+The current workflow uses Python's standard library, so no third-party analysis packages are required. The requirements file is retained to document the project environment and accommodate future dependencies.
+
+## 5. Verify the setup
+
+Check the Python interpreter:
+
+```bash
+python --version
+python -c "import sys; print(sys.executable)"
+```
+
+Python should report version 3.10 or later. The interpreter path should point to the project's `.venv` directory.
+
+Run the bundled test:
+
+```bash
+python -m unittest discover -s tests
+```
+
+The test runs the synthetic workflow in a temporary output directory and checks known results. A successful test ends with:
+
+```text
+OK
+```
+
+This confirms that the bundled workflow can run in the selected environment. It does not replace the independent evaluation and evidence checks in the worked examples.
+
+If you plan to render reports or preview the guide, also check:
+
+```bash
+quarto --version
+```
+
+To preview the guide locally:
+
+```bash
 quarto preview
 ```
 
-On Windows, activate with `.venv\Scripts\activate`. No AI API key is needed. Collect real responses manually in fresh chats.
+Press Ctrl+C in the terminal to stop the preview.
+
+## 6. Return to the project later
+
+Open the same project folder in VS Code and activate the existing virtual environment:
+
+```bash
+source .venv/bin/activate
+```
+
+On Windows, use the PowerShell activation command from Step 3.
+
+There is no need to recreate the environment or reinstall dependencies each time.
+
+::: {.callout-note}
+## Ready to begin
+
+Once the setup checks pass, continue to [Run the workflow](01-run-the-workflow.qmd). The synthetic example provides a controlled environment for learning the evaluation methodology before collecting and evaluating real AI responses.
+:::

@@ -1,34 +1,50 @@
 # Run the analysis
 
-## Run the analysis
+Reproduce the tables and figures from [Preview the analysis](01-preview-the-analysis.qmd) using the reviewed inputs in `data/synthetic/`.
+
+## 1. Generate the result tables
+
+Run the following command from the project root with the virtual environment active:
 
 ```bash
 python scripts/python/run_workflow.py data/synthetic results/synthetic
+```
+
+The first path points to the inputs. The second is where Python writes the results. The script repeats the input checks, then counts resource mentions and recommendations, summarizes the coded evidence, and compares recommendation sets across repeated responses. It uses the supplied data and runs offline.
+
+| File in `results/synthetic/` | What to look for |
+|---|---|
+| `summary.json` | Overall counts, including 12 completed responses and 8 recommending FICTIVE |
+| `visibility.tsv` | Target counts and rates, plus mean Jaccard similarity, for each simulated system and exact prompt |
+| `resources.tsv` | Recommendation counts and rates for FICTIVE and OTHER in each group |
+| `evidence.tsv` | Relevance, claim, and citation verdict counts by resource, simulated system, and prompt |
+
+## 2. Read one comparison group
+
+In `visibility.tsv`, find the row for `Simulated-B` and `S-B`.
+
+| Field | Expected value | Interpretation |
+|---|---:|---|
+| `completed` | 3 | All three responses are included, including S12 with no recommendations. |
+| `target_recommendations` | 2 | Two responses recommend FICTIVE. |
+| `recommendation_rate` | 0.6667 (rounded) | Two of three completed responses recommend the target. |
+| `comparable_pairs` | 3 | Three pairs have at least one resource in their combined recommendation set. |
+| `mean_jaccard` | 0.3333 (rounded) | On average, one third of the resources in a pair's combined set appear in both responses. |
+
+Across all groups, FICTIVE is recommended in 8 of 12 responses (66.7%). Claim support uses a different denominator. In `summary.json`, 8 of 19 reviewed claims are supported (42.1%). Keep unclear verdicts in the denominator when reporting verdict proportions. A blank rate indicates that its denominator is unavailable.
+
+## 3. Generate the figures
+
+```bash
 python scripts/python/plot_results.py results/synthetic assets/figures/synthetic
 ```
 
-Python reads the tables, validates them, counts target mentions and recommendations, summarizes evidence verdicts and compares sets of recommendations across repeated runs. No API key is required.
+This command reads the results and regenerates the SVGs used in the preview:
 
-## Meet the outputs
-
-| Output | Use |
+| Figure | What it shows |
 |---|---|
-| summary.json | Overall run coverage and verdict counts |
-| visibility.tsv | Counts and rates by exact prompt and platform |
-| resources.tsv | Recommendation frequency for each observed resource |
-| evidence.tsv | Claim, citation and relevance counts by prompt/system/resource |
-| visibility.svg | Target recommendation frequency |
-| claims.svg | Claim verdict counts |
-| consistency.svg | Mean pairwise Jaccard similarity |
+| `visibility.svg` | Target recommendation frequency by prompt and system |
+| `claims.svg` | Counts of supported, contradicted, and unclear claims |
+| `consistency.svg` | Mean pairwise Jaccard similarity by prompt and system |
 
-## Understand the calculations
-
-Recommendation frequency = completed responses recommending the resource ÷ completed responses in the same stratum.
-
-The target is recommended in eight responses out of twelve: 8 ÷ 12 = 0.667.
-
-Claim support = supported claims ÷ all reviewed claims (including unclear). Here 8 ÷ 19 = 0.421. Report unclear separately; do not turn uncertainty into error.
-
-For recommendation sets A and B, Jaccard similarity is the size of their intersection divided by the size of their union. If both are empty, the pair is excluded and the number of excluded pairs is inferable from the pair denominator.
-
-A blank rate means no denominator, not zero.
+Open the generated files in `assets/figures/synthetic/` and compare them with the preview. In [Verify and explain](05-verify-and-explain.qmd), independently reproduce selected results and explain the difference between recommending FICTIVE and agreeing on the full set of resources.

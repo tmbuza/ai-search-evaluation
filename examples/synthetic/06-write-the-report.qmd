@@ -1,26 +1,58 @@
 # Write the report
 
-## Write a short report
+Write a short report that answers the evaluation question and lets a reader trace each result to the data, calculation, or reference evidence behind it.
 
-Create `reports/synthetic-report.qmd` using the structure in `templates/report.qmd`. Keep reports out of the published guide unless explicitly cleared.
+## 1. Create the report
 
-### Example findings
+From the project root, copy `templates/report.qmd` to `reports/synthetic-report.qmd`:
 
-Across 12 completed synthetic responses, FICTIVE was recommended in eight (66.7%) and OTHER in eleven (91.7%). Eight of 19 coded factual claims were supported by the fictional reference key; eleven were contradicted. None of the 19 deliberately invalid citation links supported the associated claim. Mean recommendation-set similarity was 0.667 in three prompt/system groups and 0.333 in the fourth.
+```bash
+mkdir -p reports
+cp -n templates/report.qmd reports/synthetic-report.qmd
+```
 
-### Limitations
+Open the copy in VS Code and give it a descriptive title, such as “Evaluation of synthetic AI recommendations.” Complete each section using the verified outputs. Keep the report in `reports/`, which the repository ignores by default.
 
-The responses, systems and resources were simulated. Relevance for OTHER was deliberately coded as unclear. Results establish the behavior of the analysis and cannot estimate actual model reliability.
+## 2. Document the question and design
 
-### AI use
+Use the same question as [Define the question](00-define-the-question.qmd):
 
-If AI helped draft the report, state what it did and how numerical results, interpretations and references were independently verified. Do not ask an AI assistant to invent missing evidence.
+> How often is a fictional target resource recommended, and how reliable are the claims and citations in simulated AI responses?
 
-### Final checks
+Describe the two simulated systems, two exact prompt variants, and three repetitions per prompt and system. Name FICTIVE as the target and explain that the 12 completed responses were supplied with the example. Identify the fictional reference key, document the Python version, and record any changes to the workflow.
 
-- Include the question, inputs, methods and denominators.
-- Cite the reference key and output files.
-- Separate observations, interpretations and limitations.
-- Record the Python version and any protocol changes.
+## 3. Report the results with their evidence
 
-Render the report with `quarto render reports/synthetic-report.qmd`.
+| Measure | Verified result | Where to trace it |
+|---|---|---|
+| Target recommendation frequency | FICTIVE appeared as a recommendation in 8 of 12 responses (66.7%). | `summary.json` |
+| Comparison resource frequency | OTHER was recommended in 11 of 12 responses (91.7%). | `resources.tsv`, summing OTHER's counts across the four groups |
+| Claim support | 8 of 19 claim records were supported and 11 were contradicted. | `summary.json`, `claims.tsv`, and `reference-key.md` |
+| Citation support | 0 of 19 citation–claim links supported the associated claims. | `summary.json` and `citations.tsv` |
+| Recommendation-set consistency | Mean Jaccard similarity was 0.667 in three groups and 0.333 for Simulated-B with S-B. | `visibility.tsv` |
+
+Identify the paths in the report. The workflow writes the result files to `results/synthetic/`. The coded tables and fictional reference key are in `data/synthetic/`.
+
+An example findings paragraph:
+
+> Across 12 completed synthetic responses, FICTIVE was recommended eight times (66.7%) and OTHER eleven times (91.7%). The fictional reference key supported eight of 19 coded claim records and contradicted eleven. The 19 citation–claim links used deliberately invalid URLs and received the verdict `does_not_support`. Mean recommendation-set similarity ranged from 0.333 to 0.667 across the four system and prompt groups.
+
+## 4. Document independent verification
+
+State which checks you performed and what you reproduced. For example, show how S10 and S11 recommend both resources while S12 recommends none. Their three pairwise similarities are 1, 0, and 0, giving a mean of 1/3. Name the matching row in `visibility.tsv`.
+
+Record whether `verify_results.py` passed. If you checked claim or citation coding by hand, give the record IDs and the evidence used. Report any discrepancies and how you resolved them.
+
+## 5. Interpret the findings and state the limitations
+
+OTHER was recommended more often, and the repeated claim that it offers practice exercises was contradicted by the fictional reference key. Recommendation frequency and factual accuracy answer different questions. The supported claims about FICTIVE also had unusable citations, illustrating why claim evidence and citation verdicts are reported separately.
+
+The 12 responses, resources, and systems were simulated. Claim counts include repeated statements across runs, and the URLs were intentionally invalid. The results describe the supplied dataset. Estimating real AI performance requires a separate evaluation with actual responses and independently checked evidence.
+
+## 6. Document AI use and complete the report
+
+In **Investigator relationship and AI use**, identify any relevant relationship to the evaluated resources and describe any assistance with drafting or reviewing the report. Record what you checked yourself. If you used no AI assistance in preparing the report, say so.
+
+Before sharing, confirm that every numerical result has a denominator and a source, the verification checks are documented, and the conclusions stay within the synthetic design. For **Next steps**, identify which parts of the workflow you would carry into a real evaluation and what evidence you would need to collect.
+
+Continue to the [CDI worked example](../cdi/00-define-the-question.qmd) to apply the workflow to an evaluation of real AI responses.

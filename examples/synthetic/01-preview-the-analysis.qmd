@@ -1,24 +1,72 @@
 # Preview the analysis
 
-## Expected results
+Before running the workflow, examine the results that the supplied synthetic data are designed to produce.
 
-The following figures were generated from the bundled synthetic data. They are not observations of actual AI systems.
+The figures below were generated from the bundled data using the Python workflow. They are not observations from actual AI assistants.
 
-![Target recommendation frequency by prompt and simulated system.](../../assets/figures/synthetic/visibility.svg){fig-alt="All four groups recommend the fictional target in two out of three responses."}
+## 1. Resource discoverability and recommendations
 
-![Claim evidence verdicts.](../../assets/figures/synthetic/claims.svg){fig-alt="Eight supported and eleven contradicted claims."}
+![Recommendation frequency of FICTIVE by exact prompt and simulated system.](../../assets/figures/synthetic/visibility.svg){#fig-synthetic-visibility fig-alt="All four prompt and system groups recommend FICTIVE in two out of three completed responses."}
 
-![Recommendation-set similarity by prompt and simulated system.](../../assets/figures/synthetic/consistency.svg){fig-alt="Mean Jaccard similarity is two thirds in three groups and one third in the fourth."}
+Each group contains three completed responses. FICTIVE is recommended in two of those responses, giving the same recommendation frequency of 66.7% in all four groups.
 
-| Check | Expected result |
+Across the entire dataset:
+
+| Resource | Responses recommending resource | Recommendation frequency |
+|---|---:|---:|
+| FICTIVE | 8 of 12 | 66.7% |
+| OTHER | 11 of 12 | 91.7% |
+
+A response can recommend more than one resource. These frequencies therefore do not need to sum to 100%.
+
+OTHER is recommended more frequently than the target resource. Does that mean its description is more accurate? The next figure addresses a different evaluation dimension.
+
+## 2. Factual accuracy
+
+![Evidence verdicts for all 19 reviewed factual claims.](../../assets/figures/synthetic/claims.svg){#fig-synthetic-claims fig-alt="Eight claims are supported, eleven are contradicted, and none are unclear."}
+
+Of the 19 factual claims evaluated against the fictional reference key, eight (42.1%) are supported and eleven (57.9%) are contradicted.
+
+The eight claims about FICTIVE are supported, whereas the eleven claims about OTHER are contradicted. The more frequently recommended resource is not the more accurately described resource in this controlled dataset.
+
+Two related outcomes should be kept separate:
+
+- **Relevance:** Eight of the 19 resource recommendations are coded relevant; the other eleven are unclear.
+- **Citation support:** None of the 19 citation–claim relationships supports its associated claim. The URLs were intentionally constructed to be invalid.
+
+A supported factual claim can still have a citation that fails to support it. The claim and citation verdicts measure different properties.
+
+## 3. Recommendation consistency
+
+![Mean pairwise Jaccard similarity of recommendation sets within each exact prompt and simulated system.](../../assets/figures/synthetic/consistency.svg){#fig-synthetic-consistency fig-alt="Three groups have a mean Jaccard similarity of approximately 0.667 and Simulated-B with prompt S-B has a mean of approximately 0.333."}
+
+Three groups have mean recommendation-set similarity of approximately 0.667. The Simulated-B group for prompt S-B has a lower mean of approximately 0.333 because one completed response recommends no resources.
+
+This is an important distinction: the four groups have identical target recommendation frequencies, but their overall recommendation sets are not equally consistent.
+
+The calculation of Jaccard similarity will be independently reproduced in the verification chapter.
+
+## 4. Expected results at a glance
+
+| Output measure | Expected result |
 |---|---:|
-| Completed responses | 12 |
-| Responses recommending FICTIVE | 8/12 |
-| Responses recommending OTHER | 11/12 |
-| Supported claims | 8/19 |
-| Contradicted claims | 11/19 |
-| Citation–claim links that do not support the claim | 19/19 |
+| Scheduled and completed responses | 12 of 12 |
+| Responses mentioning FICTIVE | 8 of 12 (66.7%) |
+| Responses recommending FICTIVE | 8 of 12 (66.7%) |
+| Responses recommending OTHER | 11 of 12 (91.7%) |
+| Relevant recommendations | 8 of 19 (42.1%) |
+| Unclear-relevance recommendations | 11 of 19 (57.9%) |
+| Supported factual claims | 8 of 19 (42.1%) |
+| Contradicted factual claims | 11 of 19 (57.9%) |
+| Supported citation–claim relationships | 0 of 19 (0%) |
+| Citation–claim relationships that do not support the claim | 19 of 19 (100%) |
 
-Every group has the same target recommendation frequency. Yet the last group is less consistent because one response recommends nothing. The response is complete, not missing, and stays in the denominator.
+The denominators differ because the measures evaluate different units: responses, resource recommendations, claims, or citation–claim relationships.
 
-These results establish what the workflow should reproduce.
+::: {.callout-note}
+## What should we learn from these results?
+
+Discoverability, recommendation frequency, factual accuracy, citation reliability, and consistency are distinct evaluation dimensions. A resource may be highly visible while being inaccurately described. The synthetic example demonstrates these distinctions using known evidence; it does not establish the reliability of any real AI platform.
+:::
+
+Continue to [Meet the data](02-meet-the-data.qmd) to examine the input records behind these results.

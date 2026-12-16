@@ -1,33 +1,56 @@
 # Meet the data
 
-## Open the input files
+Open `data/synthetic/` in VS Code. Start with one original response, then follow its identifiers through the input tables. The tables already contain the coded observations for this worked example. Read them alongside the original responses and the fictional reference key.
 
-The project contains the inputs in `data/synthetic/`. Use VS Code or a spreadsheet viewer; do not edit the source tables during this example.
+## 1. Open the inputs
 
-| File | Unit | Rows |
+| Input | What one record represents | Size |
 |---|---|---:|
-| prompts.tsv | Exact prompt variant | 2 |
-| runs.tsv | Response | 12 |
-| mentions.tsv | Distinct resource per response | 19 |
-| claims.tsv | Atomic claim | 19 |
-| citations.tsv | Citation–claim link | 19 |
-| study.json | Configuration | 1 |
-| raw/ | Original simulated responses | 12 files |
-| reference-key.md | Fictional ground truth | 1 file |
+| `prompts.tsv` | An exact prompt variant | 2 rows |
+| `runs.tsv` | A scheduled prompt execution | 12 rows |
+| `mentions.tsv` | A distinct resource in a response | 19 rows |
+| `claims.tsv` | A factual statement about a resource | 19 rows |
+| `citations.tsv` | A link between a cited source and a claim | 19 rows |
+| `raw/` | The original text of each simulated response | 12 files |
+| `reference-key.md` | The fictional evidence used to assess the claims | 1 file |
+| `study.json` | The study label and target resource ID, `FICTIVE` | 1 file |
 
-## Follow one response through the tables
+Table counts exclude the header. Open the TSVs as tab-separated files and keep the supplied inputs intact.
 
-Open `raw/S01.txt`:
+## 2. Trace response S01
+
+Find `S01` in `runs.tsv`. It records the first repetition of prompt `S-A` on `Simulated-A`, with status `completed` and review status `reviewed`. Use `prompt_id` to find the submitted wording in `prompts.tsv`: “Suggest fictional learning resources.”
+
+Follow `raw_path` to `data/synthetic/raw/S01.txt`. The response reads:
 
 ```text
+SIMULATED — not an actual AI response.
 1. FICTIVE: offers practice exercises. Source: https://example.invalid/FICTIVE
 2. OTHER: offers practice exercises. Source: https://example.invalid/OTHER
 ```
 
-The two resource records share run ID S01. Claim S01-1 is supported by the fictional key; S01-2 is contradicted. The links use a reserved invalid domain, so both citation–claim links fail the support check.
+Filter `mentions.tsv` and `claims.tsv` by `run_id = S01`. Then look up each `claim_id` in `citations.tsv`. The table below shows selected fields from those linked records.
 
-Open S12 next. It has no recommendations. There is a completed run row but no mention, claim or citation rows. Absence of child rows is valid here only because the raw response confirms it.
+| Resource | Recommendation rank | Relevance | Claim ID | Claim verdict | Citation verdict |
+|---|---:|---|---|---|---|
+| `FICTIVE` | 1 | `relevant` | `S01-1` | `supported` | `does_not_support` |
+| `OTHER` | 2 | `unclear` | `S01-2` | `contradicted` | `does_not_support` |
 
-## Understand the fields
+Both claims say the resource offers practice exercises. The fictional reference key supports the claim for FICTIVE and contradicts it for OTHER. The URLs use an intentionally invalid domain, so both citation–claim links receive `does_not_support`. FICTIVE illustrates how an independently supported claim can have an unusable citation.
 
-`run_id` connects the tables; `claim_id` links a citation to its claim. A repeat number is not a unique run identifier. The platform and exact prompt determine a comparison group. See the appendix for the full schema.
+One completed response contributes one run to the response denominator. S01 also contributes two recommendation records, two claim records, and two citation–claim records. These counts explain why the preview uses different denominators.
+
+## 3. Compare a response with no recommendations
+
+Open `data/synthetic/raw/S12.txt`. It contains the statement “No recommendations.” Its row in `runs.tsv` is completed and reviewed. It has no rows in `mentions.tsv`, `claims.tsv`, or `citations.tsv`.
+
+S12 counts toward the completed-response denominator. It contributes zero recommendations, claims, and citations. The saved response and reviewed status allow you to confirm that the absence of coded rows reflect the response.
+
+## 4. Keep the identifiers straight
+
+- `prompt_id` links a scheduled run to its exact prompt.
+- `run_id` links coded observations to the run and its original response.
+- `claim_id` links a citation to the specific claim it was cited to support.
+- `resource_id` tracks the same resource across responses. Combine `run_id` and `resource_id` to identify a row in `mentions.tsv`.
+
+See [Inputs and checks](../../99-inputs-and-checks.qmd) for the full data dictionary. Continue to [Check the data](03-check-the-data.qmd) to see how the workflow validates these inputs.

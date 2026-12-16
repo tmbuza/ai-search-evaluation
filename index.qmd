@@ -6,7 +6,21 @@ format:
     body-classes: front-page
 ---
 
-This guide shows how to evaluate what AI assistants discover, describe, and recommend, rather than how to manipulate their recommendations.
+AI assistants increasingly help people discover information, compare resources, and make decisions. However, a recommendation is not necessarily accurate, relevant, consistent, or supported by reliable evidence.
+
+This guide introduces a practical, reproducible approach to evaluating what AI assistants discover, describe, and recommend.
+
+## What will we evaluate?
+
+- **Discoverability** — Whether relevant resources are identified.
+- **Recommendation frequency** — How often a resource is recommended.
+- **Relevance** — Whether recommendations meet the needs expressed in the prompt.
+- **Factual accuracy** — Whether claims agree with independently verified evidence.
+- **Citation reliability** — Whether cited sources exist and support the claims.
+- **Consistency** — How similar recommendations are across repeated queries.
+- **Prompt sensitivity** — How recommendations differ when prompt wording changes.
+
+The goal is to understand and evaluate AI recommendations, not to manipulate them.
 
 ## One workflow for every study
 
@@ -18,8 +32,18 @@ This guide shows how to evaluate what AI assistants discover, describe, and reco
 6. **Verify and explain** the results.
 7. **Write** the report with evidence and limitations.
 
-Start with simulated responses, collect a real CDI baseline, then adapt the workflow to another domain.
+## Three worked examples
+
+| Example | Focus |
+|---|---|
+| [Synthetic example](examples/synthetic/00-define-the-question.qmd) | Learn the evaluation methodology using simulated responses and known reference evidence. |
+| [Real example: CDI](examples/cdi/00-define-the-question.qmd) | Evaluate how AI assistants discover, describe, and recommend Complex Data Insights and its educational resources. |
+| [My study](examples/my-study/00-define-the-question.qmd) | Apply the same methodology to a question, resource, or domain of interest. |
+
+Start with the synthetic example before collecting real AI responses. The workflow uses Python to analyze structured data and Quarto to document and communicate the findings.
 
 ::: {.callout-note}
-Human → AI → Human: people define the protocol and verify the evidence; AI responses are the objects of evaluation. AI may assist with coding, but human reviewers retain responsibility.
+## Human → AI → Human
+
+People define the evaluation question, establish the criteria, and collect AI responses. AI outputs become the data under evaluation. Human judgment remains essential when checking evidence, interpreting results, and explaining limitations.
 :::

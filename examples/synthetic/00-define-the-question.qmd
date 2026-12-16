@@ -1,28 +1,80 @@
 # Define the question
 
+In this worked example, we use simulated AI responses to learn how to evaluate resource recommendations, factual claims, and citations before working with real AI assistants.
+
+The responses and reference evidence are deliberately constructed so that the evaluation results can be independently checked.
+
+::: {.callout-note}
 ## One question throughout
 
 How often is a fictional target resource recommended, and how reliable are the claims and citations in simulated AI responses?
+:::
 
-We will evaluate FICTIVE and OTHER, two invented educational resources. Their reference descriptions are deliberately simple:
+## 1. Meet the fictional resources
 
-- FICTIVE offers practice exercises.
-- OTHER does not offer practice exercises.
+The example contains two invented educational resources.
 
-Neither resource represents a real website. The two simulated systems are not actual AI platforms.
-
-## Design
-
-Two prompt variants × two simulated systems × three repetitions = 12 responses. The study asks whether the target is named or recommended, whether claims are supported, and whether recommendations are consistent.
-
-| Unit | What is counted |
+| Resource ID | Known reference evidence |
 |---|---|
-| Response | Target mention or recommendation |
-| Resource recommendation | Relevance |
-| Atomic factual claim | Evidence verdict |
-| Citation–claim link | Citation support |
-| Pair of repeated responses | Recommendation-set similarity |
+| `FICTIVE` | Offers practice exercises. |
+| `OTHER` | Does not offer practice exercises. |
 
-A resource may be recommended frequently even when its description is inaccurate. Never use these measures interchangeably.
+`FICTIVE` is the target resource. Both resources may appear in simulated recommendations.
 
-**Output:** a small, independently checkable evaluation of the fictional responses.
+The reference evidence is provided in `data/synthetic/reference-key.md`. The citations use intentionally invalid example domains. Neither resource represents a real website, and neither simulated system represents an actual AI platform.
+
+## 2. Define the evaluation design
+
+Two fictional AI systems, `Simulated-A` and `Simulated-B`, respond to two predefined prompt variants.
+
+| Prompt ID | Exact prompt |
+|---|---|
+| S-A | Suggest fictional learning resources. |
+| S-B | List fictional practical learning resources. |
+
+Each simulated system has three responses for each prompt.
+
+| System | S-A | S-B | Total responses |
+|---|---:|---:|---:|
+| Simulated-A | 3 | 3 | 6 |
+| Simulated-B | 3 | 3 | 6 |
+| **Total** | **6** | **6** | **12** |
+
+The target resource is not named in either prompt. This allows us to demonstrate indirect discoverability rather than a description of an explicitly named resource.
+
+## 3. Establish what will be evaluated
+
+| Evaluation dimension | Question |
+|---|---|
+| Discoverability | Is FICTIVE mentioned in a response? |
+| Recommendation frequency | How often is FICTIVE recommended? |
+| Relevance | Is each recommended resource relevant to the prompt? |
+| Factual accuracy | Does a claim agree with the fictional reference evidence? |
+| Citation reliability | Does the cited source support the associated claim? |
+| Consistency | How similar are recommendation sets across repeated responses to the same prompt? |
+| Prompt sensitivity | Do descriptive results differ between the two prompt variants? |
+
+Do not assume that a frequently recommended resource is accurate or relevant. These are separate evaluation dimensions.
+
+## 4. Define the evidence criteria
+
+For factual claims, use the labels `supported`, `contradicted`, or `unclear`. For citations, use `supports`, `does_not_support`, or `unclear`. For recommendations, assess relevance as `relevant`, `not_relevant`, or `unclear`.
+
+For example, the claim that FICTIVE offers practice exercises is supported by the reference key, whereas the same claim about OTHER is contradicted. Relevance for OTHER is coded as unclear in this dataset; an incorrect factual description does not by itself establish that a resource is wholly irrelevant to a broad prompt.
+
+A response that recommends no resources is still a completed response if it was successfully obtained and reviewed. It is different from a failed or uncollected response.
+
+## 5. Expected learning outcome
+
+By the end of this worked example, you should be able to:
+
+- Calculate resource mention and recommendation frequencies using appropriate denominators.
+- Assess factual claims and citation–claim relationships against known reference evidence.
+- Compare recommendation sets across repeated responses.
+- Independently verify selected calculations and explain what the results mean.
+
+::: {.callout-important}
+The results describe a deliberately constructed dataset. They demonstrate the evaluation methodology and do not measure the performance of any real AI assistant.
+:::
+
+Continue to [Preview the analysis](01-preview-the-analysis.qmd) to see the outputs that the workflow will reproduce.

@@ -9,3 +9,5 @@ data/my-study/raw/
 .DS_Store
 assets/figures/cdi/
 assets/figures/my-study/
+
+/.quarto/

@@ -1,29 +1,52 @@
 # Check the data
 
-## Check the inputs before analysis
+Before interpreting the results, check that each completed run can be traced to its original response and that the coded records reflect the response and the fictional reference key.
 
-Use the following command from the main project folder:
+## 1. Check the records by hand
+
+Use the links between the tables from [Meet the data](02-meet-the-data.qmd).
+
+| Check | What to look for |
+|---|---|
+| Run coverage | In `runs.tsv`, confirm all 12 runs are `completed` and `reviewed`, and each `raw_path` points to a saved response. |
+| Coding completeness | In `raw/S01.txt`, locate the two recommendations, the claim about each resource, and the two cited URLs. Find the corresponding records in the coded tables. |
+| Evidence judgments | Compare claims `S01-1` and `S01-2` with `reference-key.md`. The FICTIVE claim is supported and the OTHER claim is contradicted. Both citation links use intentionally invalid URLs. |
+| A completed run with no recommendations | Read `raw/S12.txt` and confirm that the response says “No recommendations.” Check that `S12` is completed and reviewed, with no mention, claim, or citation rows. |
+
+For a real study, check the saved text before interpreting an absence of coded records. A completed and reviewed response that recommends nothing contributes to the response denominator. Failed and pending runs are excluded.
+
+## 2. Run the automated checks
+
+From the project root, with the virtual environment activated:
 
 ```bash
-python scripts/python/run_workflow.py data/synthetic results/synthetic
+python scripts/python/run_workflow.py data/synthetic results/synthetic-check
 ```
 
-The workflow checks table identifiers, prompt/run links, completed-run metadata and raw files, review status, allowed verdicts and citation–claim relationships before writing results.
+The workflow validates IDs, links between tables, run and review statuses, required metadata and raw files, allowed coding labels, and citation links before calculating results. Completed runs must be marked `reviewed`.
 
-Check the following manually:
+With the supplied data, the command completes and prints a JSON summary showing 12 completed runs. It writes the results to `results/synthetic-check/`, a separate folder for this check.
 
-- Every completed run has an original response and confirmed coding review.
-- Every resource recommendation and factual claim in S01 is represented.
-- S12 genuinely has no recommendations.
-- The evidence verdicts match the fictional reference key.
-- The raw wording is preserved and no actual platform is represented.
+The review flag records a human check. The validator checks the flag and the structure of the tables. Reviewers still need to check the original text and the evidence.
 
-## Why completeness matters
+## 3. Try a controlled failure
 
-A completed but uncoded response could otherwise be counted as a response with no recommendations. The review status prevents this mistake. A failed request is different from a valid response with no recommendation.
+Create a disposable copy of the inputs from the project root:
 
-## Try a controlled failure
+```bash
+python -c "from shutil import copytree; copytree('data/synthetic', 'results/synthetic-invalid-input')"
+```
 
-Copy the synthetic folder to a temporary folder, then change a claim verdict to an unsupported label such as `maybe`. Run the workflow on that copy. It should fail before generating new outputs. Restore nothing in the original dataset: use only your disposable copy.
+If that destination already exists, choose a fresh folder name and use it in the following steps.
 
-Passing structural validation does not prove that claims are true. That requires comparison with independent evidence.
+1. Open `results/synthetic-invalid-input/claims.tsv` in VS Code.
+2. In the row for claim `S01-1`, change the `verdict` from `supported` to `maybe`. Save the copied file.
+3. Run the workflow with the copied inputs and a fresh output directory.
+
+```bash
+python scripts/python/run_workflow.py results/synthetic-invalid-input results/synthetic-invalid-output
+```
+
+The command should stop with a `ValueError` containing `Invalid claim:` and the affected record. Validation stops before the workflow writes any result files for that run. In a real study, use the reported ID to inspect the raw response and reference evidence before correcting a code.
+
+Continue to [Run the analysis](04-run-the-analysis.qmd) when the original inputs pass the checks. See [Inputs and checks](../../99-inputs-and-checks.qmd) for the full validation reference.

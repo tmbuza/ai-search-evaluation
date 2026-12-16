@@ -9,7 +9,7 @@ project:
     - 99-inputs-and-checks.qmd
 book:
   title: "AI Search, Discoverability, and Recommendation Evaluation"
-  author: "Complex Data Insights (CDI)"
+  author: "Teresia Mrema Buza | Complex Data Insights (CDI)"
   chapters:
     - index.qmd
     - 00-setup.qmd
